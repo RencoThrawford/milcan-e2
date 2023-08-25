@@ -2,7 +2,7 @@
 @persist [MilOL_AIMERMAT]:string [MilOL_RED MilOL_BLUE MilOL_GREEN MilOL_BLACK MilOL_WHITE]:vector4
 @persist [MilOL_SCOPEGLASS]:string [MilOL_SCOPECOL]:vector4
 @persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
-@persist [MilOL_AIMERI]:number [MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
+@persist [MilOL_AIMERI]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
 @persist [MilOL_VERSION]:string # Misc
 @strict
 #[
@@ -107,136 +107,133 @@ function number milOLCreateDayAimer(Gunner:entity, SIndex:number)
     local HIndex = SIndex
     local Indexes = array()
 
-    if(MilOL_SCOPEPARENT:isValid())
-    {
-        #//MAIN\\#
-        #Middle V
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-0.04,0,2)),vec(0.006,0.0001,0.006),MilOL_SCOPEPARENT:toWorld(ang(0,-45,90)),MilOL_RED,"models/mechanics/solid_steel/l_beam_4.mdl")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #//MAIN\\#
+    #Middle V
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-0.04,0,2)),vec(0.006,0.0001,0.006),MilOL_SCOPEPARENT:toWorld(ang(0,-45,90)),MilOL_RED,"models/mechanics/solid_steel/l_beam_4.mdl")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
-        #Middle Line
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-0.16,0,2)),vec(0.0006,0.026,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0,90,0)),MilOL_RED,"plane")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #Middle Line
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-0.16,0,2)),vec(0.0006,0.026,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0,90,0)),MilOL_RED,"plane")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
-        #Left Line
-        #holoCreate(HIndex,position,scale,angle,color,model)
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0.01,-0.22,2)),vec(0.0006,0.023,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"plane")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #Left Line
+    #holoCreate(HIndex,position,scale,angle,color,model)
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0.01,-0.22,2)),vec(0.0006,0.023,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"plane")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
-        #Right Line
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0.01,0.22,2)),vec(0.0006,0.023,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"plane")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #Right Line
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0.01,0.22,2)),vec(0.0006,0.023,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"plane")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
-        #Left Small Pip
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-0.06,0.085,2)),vec(0.004,0.005,0.005),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"models/Squad/sf_bars/sf_bar25x25x1.mdl")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #Left Small Pip
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-0.06,0.085,2)),vec(0.004,0.005,0.005),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"models/Squad/sf_bars/sf_bar25x25x1.mdl")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
-        #Right Small Pip
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-0.06,-0.085,2)),vec(0.004,0.005,0.005),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"models/Squad/sf_bars/sf_bar25x25x1.mdl")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #Right Small Pip
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-0.06,-0.085,2)),vec(0.004,0.005,0.005),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"models/Squad/sf_bars/sf_bar25x25x1.mdl")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
 
-        #//OUTER LINES\\#
-        #Middle
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(1,0,2)),vec(0.0006,0.01,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"plane")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #//OUTER LINES\\#
+    #Middle
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(1,0,2)),vec(0.0006,0.01,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"plane")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
-        #Left
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0.01,-2,2)),vec(0.0006,0.01,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0,90,0)),MilOL_RED,"plane")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #Left
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0.01,-2,2)),vec(0.0006,0.01,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0,90,0)),MilOL_RED,"plane")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
-        #Right
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0.01,2,2)),vec(0.0006,0.01,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0,90,0)),MilOL_RED,"plane")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
-
-
-        #//RANGE NUMBERS\\#
-        #Left Range Digit
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,0.2,2)),vec(0.01),MilOL_SCOPEPARENT:toWorld(ang(0,90,90)),MilOL_RED,"models/sprops/misc/alphanum/alphanum_0.mdl")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        holoBodygroup(HIndex,0,3)
-        Indexes:pushNumber(HIndex)
-        HIndex++
-
-        #Middle Range Digit
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,0,2)),vec(0.01),MilOL_SCOPEPARENT:toWorld(ang(0,90,90)),MilOL_RED,"models/sprops/misc/alphanum/alphanum_0.mdl")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        holoBodygroup(HIndex,0,3)
-        Indexes:pushNumber(HIndex)
-        HIndex++
-
-        #Right Range Digit
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,-0.2,2)),vec(0.01),MilOL_SCOPEPARENT:toWorld(ang(0,90,90)),MilOL_RED,"models/sprops/misc/alphanum/alphanum_0.mdl")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        holoBodygroup(HIndex,0,3)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #Right
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0.01,2,2)),vec(0.0006,0.01,0.0006),MilOL_SCOPEPARENT:toWorld(ang(0,90,0)),MilOL_RED,"plane")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
 
-        #//INDICATORS\\#
-        #Objective Indicator
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,0.4,2)),vec(0.008),MilOL_SCOPEPARENT:toWorld(ang(0,90,90)),MilOL_RED,"models/sprops/misc/alphanum/alphanum_arrow_b.mdl")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #//RANGE NUMBERS\\#
+    #Left Range Digit
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,0.2,2)),vec(0.01),MilOL_SCOPEPARENT:toWorld(ang(0,90,90)),MilOL_RED,"models/sprops/misc/alphanum/alphanum_0.mdl")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    holoBodygroup(HIndex,0,3)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
-        #Readiness Indicator
-        holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,-0.4,2)),vec(0.004),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"hq_sphere")
-        holoParent(HIndex,MilOL_SCOPEPARENT)
-        holoMaterial(HIndex,MilOL_AIMERMAT)
-        holoDisableShading(HIndex,1)
-        Indexes:pushNumber(HIndex)
-        HIndex++
+    #Middle Range Digit
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,0,2)),vec(0.01),MilOL_SCOPEPARENT:toWorld(ang(0,90,90)),MilOL_RED,"models/sprops/misc/alphanum/alphanum_0.mdl")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    holoBodygroup(HIndex,0,3)
+    Indexes:pushNumber(HIndex)
+    HIndex++
 
-        #Used 14 holos out of 20
-        Gunner:milOLVis(Indexes,0)
-        MilOL_AIMERREFS = Indexes
-        for(D=14,20) {holoDelete(MilOL_AIMERI+D)}
-    }
+    #Right Range Digit
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,-0.2,2)),vec(0.01),MilOL_SCOPEPARENT:toWorld(ang(0,90,90)),MilOL_RED,"models/sprops/misc/alphanum/alphanum_0.mdl")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    holoBodygroup(HIndex,0,3)
+    Indexes:pushNumber(HIndex)
+    HIndex++
+
+
+    #//INDICATORS\\#
+    #Objective Indicator
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,0.4,2)),vec(0.008),MilOL_SCOPEPARENT:toWorld(ang(0,90,90)),MilOL_RED,"models/sprops/misc/alphanum/alphanum_arrow_b.mdl")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
+
+    #Readiness Indicator
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(-1,-0.4,2)),vec(0.004),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"hq_sphere")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    Indexes:pushNumber(HIndex)
+    HIndex++
+
+    #Used 14 holos out of 20
+    Gunner:milOLVis(Indexes,0)
+    MilOL_AIMERINDEX = Indexes
+    #for(D=14,20) {holoDelete(MilOL_AIMERI+D)}
 
     return HIndex
 }
@@ -254,20 +251,21 @@ function number entity:milOLCreateScope(Index:number)
     MilOL_SCOPEPARENT = This
 
     # Scope Tube
-    holoCreate(HIndex, MilOL_SCOPEPARENT:toWorld(vec(2.5, 0, 0)), vec(1), MilOL_SCOPEPARENT:toWorld(ang(90, 0, 0)), vec(0), "hq_tube_thin")
-    holoParent(HIndex, MilOL_SCOPEPARENT)
+    holoCreate(HIndex, This:toWorld(vec(2.5, 0, 0)), vec(1), This:toWorld(ang(90, 0, 0)), vec(0), "hq_tube_thin")
+    holoParent(HIndex, This)
     holoDisableShading(HIndex, 1)
     holoVisible(HIndex, players(), 0)
     MilOL_SCOPEINDEX:pushNumber(HIndex)
     HIndex++
 
     # Scope Glass
-    holoCreate(HIndex, MilOL_SCOPEPARENT:toWorld(vec(8.5, 0, 0)), vec(0.33, 0.33, 0.01), MilOL_SCOPEPARENT:toWorld(ang(-90, 0, 0)), MilOL_SCOPECOL, "models/sprops/misc/domes/size_3/dome_36x18.mdl")
-    holoParent(HIndex, MilOL_SCOPEPARENT)
+    holoCreate(HIndex, This:toWorld(vec(8.5, 0, 0)), vec(0.33, 0.33, 0.01), This:toWorld(ang(-90, 0, 0)), MilOL_SCOPECOL, "models/sprops/misc/domes/size_3/dome_36x18.mdl")
+    holoParent(HIndex, This)
     holoMaterial(HIndex, MilOL_SCOPEGLASS)
     holoDisableShading(HIndex, 1)
     holoVisible(HIndex, players(), 0)
     MilOL_SCOPEINDEX:pushNumber(HIndex)
+    MilOL_SCOPEPARENT = holoEntity(HIndex)
     Index++
 
     return Index
@@ -359,6 +357,7 @@ function void entity:milOLUpdateVis(CamOn:number, ThirdPerson:number)
 
     Player:milOLVis(MilOL_SIGHTINDEX, 1)
     Player:milOLVis(MilOL_SCOPEINDEX, 0)
+    Player:milOLVis(MilOL_AIMERINDEX, 0)
 }
 
 
