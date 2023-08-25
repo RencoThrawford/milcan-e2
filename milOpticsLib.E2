@@ -82,6 +82,13 @@ function void entity:milOLVis(Indexes:array, Invert:number)
 }
 
 #// PUBLIC \\#
+#[Spwans a Sight.
+Inputs:
+    This [ENTITY] - The Entity to spawn the Sight on.
+    Index [NUMBER] - The starting Hologram index for the Sight.
+Return:
+    [NUMBER] - The last used Hologram index + 1.
+]#
 function number entity:milOLCreateSight(Index:number)
 {
     local HIndex = Index
