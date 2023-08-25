@@ -39,6 +39,11 @@ if(first())
     #include "milOpticsLib"
 
 
+    #// HOLOGRAMS \\#
+    local Index = 0
+    Index = entity():milOLCreateSight(Index)
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milOptics "+VERSION)
