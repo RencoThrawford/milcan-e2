@@ -1,0 +1,45 @@
+@name milOptics
+@persist [VERSION]:string #Misc Global
+@model models/xqm/button1.mdl
+@strict
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Nearly Everything
+    Red - MSGBUS
+
+
+
+///// VERSION LOG \\\\\\
+V0 (2023-08-25):
+    Initial Development
+
+
+
+///// USAGE \\\\\
+
+
+
+///// SIGHT MODELS \\\\\
+
+
+
+//// MILCAN \\\\
+// MILCAN INPUTS \\
+// MILCAN OUTPUTS \\
+]#
+
+
+#///// INIT \\\\\#
+if(duped()|dupefinished()) {reset()}
+if(first())
+{
+    #// LIBRARIES \\#
+    #include "milKeysLib"
+    #include "milOpticsLib"
+
+
+    #// VERSION \\#
+    VERSION = "v0"
+    setName("milOptics "+VERSION)
+}

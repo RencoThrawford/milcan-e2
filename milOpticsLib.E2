@@ -1,0 +1,24 @@
+@name milOpticsLib
+@persist [MilOL_VERSION]:string
+@strict
+#[
+///// CREDITS \\\\\
+E2 Library By:
+    Renco - Nearly Everything
+    Red - Sights
+    Ghosteh - Aimers, Sights
+]#
+
+
+#///// GLOBALS \\\\\#
+
+
+
+#///// FUNCTIONS \\\\\#
+
+
+
+#///// MISC \\\\\#
+#// VERSION \\#
+MilOL_VERSION = "v0"
+print(_HUD_PRINTCONSOLE,"["+entity():getName()+"] Loaded milOpticsLib: "+MilOL_VERSION)
