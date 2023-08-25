@@ -1,0 +1,16 @@
+@name milKeysLib
+@persist [MilKL_VERSION]:string [RenKL_KEYS]:table
+@model models/props_c17/computer01_keyboard.mdl
+@autoupdate on
+@strict
+#[
+///// CREDITS \\\\\
+E2 Library By:
+    Renco - Everything
+
+
+
+///// VERSION LOG \\\\\
+V0:
+    Initial Development
+]#
