@@ -4,7 +4,6 @@
 @persist [FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
 @persist [CAMREF]:number [VERSION]:string # Misc Global
 @persist [Zoom]:number # Runtime Globals
-@trigger [PrevWeapon NextWeapon]
 @model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
 @strict
 #[
