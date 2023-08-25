@@ -1,7 +1,7 @@
 @name milOptics
 @inputs [Pod Cam]:wirelink [Seat Base]:entity [PrevWeapon NextWeapon]:number # Generic Inputs
 @persist [Gunner]:entity [Cam_Off]:number # MILCAN Outputs
-@persist [FREQUENCY_GUNNER_QUERY]:number # Timer Frequencies
+@persist [FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
 @persist [CAMREF]:number [VERSION]:string # Misc Global
 @persist [Zoom]:number # Runtime Globals
 @trigger [PrevWeapon NextWeapon]
@@ -63,6 +63,7 @@ if(first())
     #/ FREQUENCIES \#
     # You really shouldn't mess with these.
     FREQUENCY_GUNNER_QUERY = 1000 # Default: 1000 Queries the Seat for a Gunner.
+    FREQUENCY_SCOPE = 75 # Default: 75 Updates the scopes angles.
 
     #// LIBRARIES \\#
     #include "milKeysLib"
@@ -76,7 +77,7 @@ if(first())
     #// HOLOGRAMS \\#
     local Index = 0
 
-    #/ SIGHT, SCOPE, AND AIMER \#
+    #/ SIGHT \#
     Index = entity():milOLCreateSight(Index)
 
     #/ CAM REF \#
@@ -87,9 +88,17 @@ if(first())
     Cam["Parent", entity] = holoEntity(Index)
     Index++
 
+    #/ SCOPE AND AIMER \#
+    Index = holoEntity(CAMREF):milOLCreateScope(Index)
+    Index++
+
 
     #// TIMERS \\#
     timer("gunner_query", FREQUENCY_GUNNER_QUERY)
+
+
+    #// KEYS \\#
+    runOnKeys(players(), 0)
 
 
     #// VERSION \\#
@@ -97,6 +106,17 @@ if(first())
     setName("milOptics "+VERSION)
 }
 
+
+
+elseif(clk("scope"))
+{
+    timer("scope", FREQUENCY_SCOPE)
+
+    if(!Cam_Off)
+    {
+        holoAng(CAMREF, Cam["CamAng", angle])
+    }
+}
 
 
 elseif(clk("gunner_query"))
@@ -107,10 +127,12 @@ elseif(clk("gunner_query"))
     # Activates the Camera (If enabled) and starts some cam timers.
     if(changed(Gunner))
     {
-        if(Gunner:isValid()) {Cam["Activated", number] = !Cam_Off}
-        else {Cam["Activated", number] = 0}
+        Gunner:milOLUpdateVis(!Cam_Off,(clamp(Zoom,90,300)-90)>0)
+        if(Gunner:isValid()) {Cam["Activated", number] = !Cam_Off timer("scope", FREQUENCY_SCOPE)}
+        else {Cam["Activated", number] = 0 stoptimer("scope")}
     }
 }
+
 
 
 event input(_:string)
@@ -119,8 +141,30 @@ event input(_:string)
     {
         local ZoomInc = (NextWeapon-PrevWeapon)*20
         Zoom = clamp(Zoom+ZoomInc, 10, 300)
+        local Dist = max(clamp(Zoom, 90, 300)-90, 0)
 
         Cam["Distance", number] = max(clamp(Zoom, 90, 300)-90, 0)
         Cam["FOV", number] = clamp(Zoom,10,90)
+
+        Gunner:milOLUpdateVis(!Cam_Off, Dist>0)
+    }
+}
+
+
+event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
+{
+    if(Keyer == Gunner & !Gunner:isTyping())
+    {
+        switch(Key)
+        {
+            case MilKL_KEYS["VIEW-CYCLE",string],
+                if(Pressed)
+                {
+                    Cam_Off = !Cam_Off
+                    Cam["Activated", number] = !Cam_Off
+                    Gunner:milOLUpdateVis(!Cam_Off, max(clamp(Zoom, 90, 300)-90, 0))
+                }
+            break
+        }
     }
 }
