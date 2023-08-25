@@ -1,5 +1,7 @@
 @name milOpticsLib
-@persist [MilOL_VERSION]:string
+@persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
+@persist [MilOL_SIGHTCAMO MilOL_SIGHTINDEX]:array
+@persist [MilOL_VERSION]:string # Misc
 @strict
 #[
 ///// CREDITS \\\\\
@@ -11,7 +13,11 @@ E2 Library By:
 
 
 #///// GLOBALS \\\\\#
+MilOL_GLASS = "phoenix_storms/pack2/glass"
+MilOL_REFLECTOR1 = "debug/env_cubemap_model"
+MilOL_REFLECTOR2 = "phoenix_storms/window"
 
+MilOL_SIGHTCAMO=MilOL_SIGHTINDEX = array()
 
 
 #///// FUNCTIONS \\\\\#
@@ -76,6 +82,71 @@ function void entity:milOLVis(Indexes:array, Invert:number)
 }
 
 #// PUBLIC \\#
+function number entity:milOLCreateSight(Index:number)
+{
+    local HIndex = Index
+
+    switch (This:model())
+    {
+        #/ STATIONARY \#
+        # Wide Triangular stationary sight.
+        case "models/sprops/prisms/tri/size_2/tprism_6x12.mdl",
+            # Border
+            holoCreate(HIndex, This:toWorld(vec(-3.6, 0, 0)), vec(0.5, 1, 0.1), This:toWorld(ang(90, 0, 0)), vec(255), "hq_stube_thin")
+            holoParent(HIndex, This)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            # Glass
+            holoCreate(HIndex,This:toWorld(vec(-4,0,0)),vec(0.45,0.9,1),This:toWorld(ang(-90,0,0)),vec(255),"plane")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_GLASS)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            # Left Reflective Bit
+            holoCreate(HIndex,This:toWorld(vec(-3.2,-2.7,0)),vec(0.45,0.45,1),This:toWorld(ang(-90,0,0)),vec(255),"plane")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR1)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            # Right Reflective Bit
+            holoCreate(HIndex,This:toWorld(vec(-3.2,2.7,0)),vec(0.45,0.45,1),This:toWorld(ang(-90,0,0)),vec(255),"plane")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR2)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+        break
+
+        # Triangular stationary sight
+        case "models/sprops/prisms/tri/size_2/tprism_6x6.mdl",
+            # Borders
+            holoCreate(HIndex,This:toWorld(vec(-3.6,0,0)),vec(0.5,0.5,0.1),This:toWorld(ang(90,0,0)),vec(255),"hq_stube_thin")
+            holoParent(HIndex,This)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            # Glass
+            holoCreate(HIndex,This:toWorld(vec(-4,0,0)),vec(0.45,0.45,1),This:toWorld(ang(-90,0,0)),vec(255),"plane")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_GLASS)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            # Reflective Bit
+            holoCreate(HIndex,This:toWorld(vec(-3.2,0,0)),vec(0.45,0.45,1),This:toWorld(ang(-90,0,0)),vec(255),"plane")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR1)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+        break
+    }
+
+    return HIndex
+}
 
 
 
