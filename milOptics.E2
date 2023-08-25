@@ -104,7 +104,7 @@ elseif(clk("gunner_query"))
     timer("gunner_query",(Gunner) ? (FREQUENCY_GUNNER_QUERY) : (FREQUENCY_GUNNER_QUERY >> 1))
     Gunner = Seat:driver()
 
-    # Activates the Camaera (If enabled) and starts some cam timers.
+    # Activates the Camera (If enabled) and starts some cam timers.
     if(changed(Gunner))
     {
         if(Gunner:isValid()) {Cam["Activated", number] = !Cam_Off}
