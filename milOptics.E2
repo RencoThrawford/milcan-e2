@@ -1,5 +1,5 @@
 @name milOptics
-@inputs [Pod Cam]:wirelink [Seat Base]:entity [PrevWeapon NextWeapon]:number # Generic Inputs
+@inputs [Cam]:wirelink [Seat Base]:entity # Generic Inputs
 @persist [Gunner]:entity [Cam_Off]:number # MILCAN Outputs
 @persist [FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
 @persist [CAMREF]:number [VERSION]:string # Misc Global
@@ -135,28 +135,27 @@ elseif(clk("gunner_query"))
 
 
 
-event input(_:string)
-{
-    if(!Cam_Off)
-    {
-        local ZoomInc = (NextWeapon-PrevWeapon)*20
-        Zoom = clamp(Zoom+ZoomInc, 10, 300)
-        local Dist = max(clamp(Zoom, 90, 300)-90, 0)
-
-        Cam["Distance", number] = max(clamp(Zoom, 90, 300)-90, 0)
-        Cam["FOV", number] = clamp(Zoom,10,90)
-
-        Gunner:milOLUpdateVis(!Cam_Off, Dist>0)
-    }
-}
-
-
 event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 {
     if(Keyer == Gunner & !Gunner:isTyping())
     {
         switch(Key)
         {
+            case "mouse_wheel_down",
+            case "mouse_wheel_up",
+                if(!Cam_Off)
+                {
+                    local ZoomInc = ((Key=="mouse_wheel_down")-(Key=="mouse_wheel_up"))*10
+                    Zoom = clamp(Zoom+ZoomInc, 10, 300)
+                    local Dist = max(clamp(Zoom, 90, 300)-90, 0)
+
+                    Cam["Distance", number] = max(clamp(Zoom, 90, 300)-90, 0)
+                    Cam["FOV", number] = clamp(Zoom,10,90)
+
+                    Gunner:milOLUpdateVis(!Cam_Off, Dist>0)
+                }
+            break
+
             case MilKL_KEYS["VIEW-CYCLE",string],
                 if(Pressed)
                 {
