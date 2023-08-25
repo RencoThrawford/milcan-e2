@@ -1,5 +1,5 @@
 @name milKeysLib
-@persist [MilKL_VERSION]:string [RenKL_KEYS]:table
+@persist [MilKL_VERSION]:string [MilKL_KEYS]:table
 @model models/props_c17/computer01_keyboard.mdl
 @autoupdate on
 @strict
@@ -13,4 +13,91 @@ E2 Library By:
 ///// VERSION LOG \\\\\
 V0 (2023-08-25):
     Initial Development
+V1 (2023-08-25):
+    [ADDED] Global Keys
+    [ADDED] Map Keys
+    [ADDED] Mobility Keys
+    [ADDED] Optics Keys
+    [ADDED] Turret Keys
 ]#
+
+
+#///// KEYS \\\\\#
+#// INIT \\#
+MilKL_KEYS = table()
+
+
+#// GLOBAL KEYS \\#
+# Used with another key to prevent accidental misclicks.
+MilKL_KEYS["SAFETY",string] = "r" # Default: "r"
+
+# Toggles between first and third person.
+MilKL_KEYS["VIEW-CYCLE",string] = "v" # Default: "v"
+
+
+#// MAP KEYS \\#
+# Generic movement keys:
+MilKL_KEYS["MAP-UP",string]    = "up"    # Default: "up"
+MilKL_KEYS["MAP-DOWN",string]  = "down"  # Default: "down"
+MilKL_KEYS["MAP-LEFT",string]  = "left"  # Default: "left"
+MilKL_KEYS["MAP-RIGHT",string] = "right" # Default: "right"
+
+# Moves the cursor faster when held.
+MilKL_KEYS["MAP-SPEED",string] = "rcontrol" # Default: "rcontrol"
+
+
+#// MOBILITY KEYS \\#
+# Used with 'SAFTEY' to toggle the Engine(s) on/off.
+MilKL_KEYS["IGNITION",string] = "enter" # Default: "enter"
+
+# Use with 'SAFETY' to honk.
+MilKL_KEYS["HORN",string] = "f" # Default: "f"
+
+# Toggles on/off mouse steering.
+MilKL_KEYS["MOUSE-TOGGLE",string] = "m" # Default: "m"
+
+# Toggles on/off throttle locking.
+MilKL_KEYS["TROTTLE-LOCK-TOGGLE",string] = "pageup" # Default: "pageup"
+
+# Generic movement keys:
+MilKL_KEYS["FORWARD",string]  = "w" # Default: "w"
+MilKL_KEYS["BACKWARD",string] = "a" # Default: "a"
+MilKL_KEYS["LEFT",string]     = "s" # Default: "s"
+MilKL_KEYS["RIGHT",string]    = "d" # Default: "d"
+
+# The breaks. Also used with 'SAFTEY' to toggle them.
+MilKL_KEYS["BREAKS",string] = "space" # Default: "space"
+
+
+#// OPTICS KEYS \\#
+# Switches between the different aimers.
+MilKL_KEYS["AIMER-CYCLE",string] = "t" # Default: "t"
+
+# Lases the target.
+MilKL_KEYS["LASE",string] = "mouse_5" # Default: "mouse_5"
+
+# Toggles on/off parabolic mode.
+MilKL_KEYS["PARA-TOGGLE",string] = "g" # Default: "g"
+
+# Switches between the different aimpoint sources.
+MilKL_KEYS["SOURCE-CYCLE",string] = "I" # Default: "i"
+
+# Raise/lower the white flag.
+MilKL_KEYS["FLAG",string] = "y" # Default: "y"
+
+# Deploy countermeasures (Smoke/Flares).
+MilKL_KEYS["COUNTERMEASURES",string] = "lalt" # Default: "lalt"
+
+
+#// TURRET KEYS \\#
+# Toggles on/off turret movement.
+MilKL_KEYS["TURRET-TOGGLE",string] = "backspace" # Default: "backspace"
+
+# Cycles through available weapons.
+MilKL_KEYS["WEAPON-CYCLE",string] = "mouse_right" # Default: "mouse_right"
+
+
+
+#///// MISC \\\\\#
+#// VERSION \\#
+MilKL_VERSION = "v1"
