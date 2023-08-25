@@ -101,3 +101,4 @@ MilKL_KEYS["WEAPON-CYCLE",string] = "mouse_right" # Default: "mouse_right"
 #///// MISC \\\\\#
 #// VERSION \\#
 MilKL_VERSION = "v1"
+print(_HUD_PRINTCONSOLE,"["+entity():getName()+"] Loaded milKeysLib: "+MilKL_VERSION)
