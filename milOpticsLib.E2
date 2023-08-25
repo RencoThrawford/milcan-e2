@@ -15,6 +15,67 @@ E2 Library By:
 
 
 #///// FUNCTIONS \\\\\#
+#// PRIVATE \\#
+#[Sets the submaterial of a Hologram.
+Inputs:
+    This [NUMBER] - Index of the Hologram.
+    SubIndex [NUMBER] - Index of the submaterial.
+    Material [STRING] - Material to replace the material at the submaterial index.
+]#
+function void number:milOLSubMaterial(SubIndex:number, Material:string)
+{
+    #ifdef entity:setSubMaterial(number,string)
+        holoEntity(This):setSubMaterial(SubIndex, Material)
+    #endif
+}
+
+#[Updates 3 holographic numbers.
+Inputs:
+    This   [NUMBER] - The starting index of the numbers (The index of the first number Hologram).
+    Number [NUMBER] - The number to display.
+]#
+function void number:milOLUpdateDigits(Number:number)
+{
+    local ChangeNumber = min(int(Number),999)
+    local ChangeArray = ChangeNumber:toString():explode("")
+
+    if(changed(ChangeNumber))
+    {
+        if(ChangeNumber > 100)
+        {
+            holoModel(This,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[1,string]+".mdl")
+            holoModel(This+1,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[2,string]+".mdl")
+            holoModel(This+2,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[3,string]+".mdl")
+        }
+        elseif (ChangeNumber > 10)
+        {
+            holoModel(This,"models/sprops/misc/alphanum/alphanum_0.mdl")
+            holoModel(This+1,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[1,string]+".mdl")
+            holoModel(This+2,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[2,string]+".mdl")
+        }
+        else
+        {
+            holoModel(This,"models/sprops/misc/alphanum/alphanum_0.mdl")
+            holoModel(This+1,"models/sprops/misc/alphanum/alphanum_0.mdl")
+            holoModel(This+2,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[1,string]+".mdl")
+        }
+    }
+}
+
+#[Sets the visibility of an array of hologram indexes to the Player (This) entity and other player accordingly.
+Inputs:
+    This    [ENTITY] - The player you want the holograms to be visible for.
+    Indexes [ARRAY]  - The array of Hologram indexes you want to change visibility of.
+    Invert  [NUMBER] - Inverts who the holograms are visible for.
+]#
+function void entity:milOLVis(Indexes:array, Invert:number)
+{
+    local OtherPlayers = array()
+    foreach(_, P:entity = players()) {if(P != This) {OtherPlayers:pushEntity(P)}}
+    foreach(_, I:number = Indexes) {holoVisible(I, OtherPlayers, Invert) holoVisible(I, This, !Invert)}
+}
+
+#// PUBLIC \\#
 
 
 
