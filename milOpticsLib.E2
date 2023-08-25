@@ -21,7 +21,10 @@ MilOL_GLASS = "phoenix_storms/pack2/glass"
 MilOL_REFLECTOR1 = "debug/env_cubemap_model"
 MilOL_REFLECTOR2 = "phoenix_storms/window"
 
-MilOL_SIGHTCAMO=MilOL_SCOPEINDEX=MilOL_SIGHTINDEX = array()
+MilOL_SIGHTCAMO = array()
+MilOL_SCOPEINDEX = array()
+MilOL_SIGHTINDEX = array()
+
 
 
 #///// FUNCTIONS \\\\\#
@@ -203,7 +206,7 @@ function void entity:milOLUpdateVis(CamOn:number, ThirdPerson:number)
     if(CamOn & (!ThirdPerson)) {Player = This}
 
     Player:milOLVis(MilOL_SIGHTINDEX, 1)
-    Player:milOLVis(MilOL_SCOPEINDEX, 1)
+    Player:milOLVis(MilOL_SCOPEINDEX, 0)
 }
 
 
