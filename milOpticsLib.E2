@@ -1,6 +1,7 @@
 @name milOpticsLib
+@persist [MilOL_SCOPEGLASS]:string [MilOL_SCOPECOL]:vector4
 @persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
-@persist [MilOL_SIGHTCAMO MilOL_SIGHTINDEX]:array
+@persist [MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
 @persist [MilOL_VERSION]:string # Misc
 @strict
 #[
@@ -13,11 +14,14 @@ E2 Library By:
 
 
 #///// GLOBALS \\\\\#
+MilOL_SCOPEGLASS = "HUD/scope_sniper_ll"
+MilOL_SCOPECOL = vec4(200,200,200,50)
+
 MilOL_GLASS = "phoenix_storms/pack2/glass"
 MilOL_REFLECTOR1 = "debug/env_cubemap_model"
 MilOL_REFLECTOR2 = "phoenix_storms/window"
 
-MilOL_SIGHTCAMO=MilOL_SIGHTINDEX = array()
+MilOL_SIGHTCAMO=MilOL_SCOPEINDEX=MilOL_SIGHTINDEX = array()
 
 
 #///// FUNCTIONS \\\\\#
@@ -82,6 +86,38 @@ function void entity:milOLVis(Indexes:array, Invert:number)
 }
 
 #// PUBLIC \\#
+#[Spawns a Scope Tube.
+Inputs:
+    This  [ENTITY] - The Hologram index to parent to.
+    Index [NUMBER] - The starting Hologram index for the Scope.
+Return:
+    [NUMBER] - The lase used Hologram index + 1.
+]#
+function number entity:milOLCreateScope(Index:number)
+{
+    local HIndex = Index
+    MilOL_SCOPEPARENT = This
+
+    # Scope Tube
+    holoCreate(HIndex, MilOL_SCOPEPARENT:toWorld(vec(2.5, 0, 0)), vec(1), MilOL_SCOPEPARENT:toWorld(ang(90, 0, 0)), vec(0), "hq_tube_thin")
+    holoParent(HIndex, MilOL_SCOPEPARENT)
+    holoDisableShading(HIndex, 1)
+    holoVisible(HIndex, players(), 0)
+    MilOL_SCOPEINDEX:pushNumber(HIndex)
+    HIndex++
+
+    # Scope Glass
+    holoCreate(HIndex, MilOL_SCOPEPARENT:toWorld(vec(8.5, 0, 0)), vec(0.33, 0.33, 0.01), MilOL_SCOPEPARENT:toWorld(ang(-90, 0, 0)), MilOL_SCOPECOL, "models/sprops/misc/domes/size_3/dome_36x18.mdl")
+    holoParent(HIndex, MilOL_SCOPEPARENT)
+    holoMaterial(HIndex, MilOL_SCOPEGLASS)
+    holoDisableShading(HIndex, 1)
+    holoVisible(HIndex, players(), 0)
+    MilOL_SCOPEINDEX:pushNumber(HIndex)
+    Index++
+
+    return Index
+}
+
 #[Spwans a Sight.
 Inputs:
     This [ENTITY] - The Entity to spawn the Sight on.
@@ -153,6 +189,21 @@ function number entity:milOLCreateSight(Index:number)
     }
 
     return HIndex
+}
+
+#[Updates the visibility for the Sight, Scope, and amer.
+Inputs:
+    This        [ENTITY] - The Player who will see the Scope and Aimer in first person.
+    CamOn       [NUMBER] - Cam Controller Active
+    ThirdPerson [NUMBER] - Player in third person?
+]#
+function void entity:milOLUpdateVis(CamOn:number, ThirdPerson:number)
+{
+    local Player = noentity()
+    if(CamOn & (!ThirdPerson)) {Player = This}
+
+    Player:milOLVis(MilOL_SIGHTINDEX, 1)
+    Player:milOLVis(MilOL_SCOPEINDEX, 1)
 }
 
 
