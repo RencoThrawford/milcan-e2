@@ -1,6 +1,11 @@
 @name milOptics
-@persist [VERSION]:string #Misc Global
-@model models/xqm/button1.mdl
+@inputs [Pod Cam]:wirelink [Seat Base]:entity [PrevWeapon NextWeapon]:number # Generic Inputs
+@persist [Gunner]:entity [Cam_Off]:number # MILCAN Outputs
+@persist [FREQUENCY_GUNNER_QUERY]:number # Timer Frequencies
+@persist [CAMREF]:number [VERSION]:string # Misc Global
+@persist [Zoom]:number # Runtime Globals
+@trigger [PrevWeapon NextWeapon]
+@model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
 @strict
 #[
 ///// CREDITS \\\\\
@@ -17,6 +22,16 @@ V0 (2023-08-25):
 
 
 ///// USAGE \\\\\
+Cam Settings -
+    Coordinates local to parent - TRUE
+    Client side movement - TRUE
+    Free movement - FALSE
+    Localized movement - FALSE
+    Client side zooming - FALSE
+    Auto Un-Clip - TRUE
+    Auto un-clip ignores water - TRUE
+    Draw player - TRUE
+    Draw parent - FALSE
 
 
 
@@ -34,17 +49,78 @@ V0 (2023-08-25):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// SETTINGS \\#
+    #/ CAMERA \#
+    # This sets the position of the Camera relative to the Base entity input if you're not uisng a sight.
+    local CAM_POS = vec(0, 0, 100) # Default: vec(0, 0, 100)
+
+    # If you want your Camera to be disabled on spawn, set this to 1.
+    Cam_Off = 0 # Default: 0
+
+    # The default zoom value. Values 10-90 are in scope, Values 90-300 are out of scope.
+    Zoom = 100
+
+    #/ FREQUENCIES \#
+    # You really shouldn't mess with these.
+    FREQUENCY_GUNNER_QUERY = 1000 # Default: 1000 Queries the Seat for a Gunner.
+
     #// LIBRARIES \\#
     #include "milKeysLib"
     #include "milOpticsLib"
 
 
+    #// INIT VARIABLES \\#
+    Gunner = Seat:driver()
+
+
     #// HOLOGRAMS \\#
     local Index = 0
+
+    #/ SIGHT, SCOPE, AND AIMER \#
     Index = entity():milOLCreateSight(Index)
+
+    #/ CAM REF \#
+    holoCreate(Index, MilOL_SIGHTINDEX:count() ? entity():toWorld(vec(0, 0, 8)) : Base:toWorld(CAM_POS), vec(0), entity():toWorld(ang(0)), vec4(0), "plane")
+    holoParent(Index, MilOL_SIGHTINDEX:count() ? entity() : Base)
+    holoVisible(Index, players(), 0)
+    CAMREF = Index
+    Cam["Parent", entity] = holoEntity(Index)
+    Index++
+
+
+    #// TIMERS \\#
+    timer("gunner_query", FREQUENCY_GUNNER_QUERY)
 
 
     #// VERSION \\#
     VERSION = "v0"
     setName("milOptics "+VERSION)
+}
+
+
+
+elseif(clk("gunner_query"))
+{
+    timer("gunner_query",(Gunner) ? (FREQUENCY_GUNNER_QUERY) : (FREQUENCY_GUNNER_QUERY >> 1))
+    Gunner = Seat:driver()
+
+    # Activates the Camaera (If enabled) and starts some cam timers.
+    if(changed(Gunner))
+    {
+        if(Gunner:isValid()) {Cam["Activated", number] = !Cam_Off}
+        else {Cam["Activated", number] = 0}
+    }
+}
+
+
+event input(_:string)
+{
+    if(!Cam_Off)
+    {
+        local ZoomInc = (NextWeapon-PrevWeapon)*20
+        Zoom = clamp(Zoom+ZoomInc, 10, 300)
+
+        Cam["Distance", number] = max(clamp(Zoom, 90, 300)-90, 0)
+        Cam["FOV", number] = clamp(Zoom,10,90)
+    }
 }
