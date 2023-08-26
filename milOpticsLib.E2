@@ -86,7 +86,7 @@ function void number:milOLUpdateDigits(Number:number)
 
 #[Sets the visibility of an array of hologram indexes to the Player (This) entity and other player accordingly.
 Inputs:
-    This    [ENTITY] - The player you want the holograms to be visible for.
+    This    [ENTITY] - The Player you want the holograms to be visible for.
     Indexes [ARRAY]  - The array of Hologram indexes you want to change visibility of.
     Invert  [NUMBER] - Inverts who the holograms are visible for.
 ]#
@@ -99,13 +99,18 @@ function void entity:milOLVis(Indexes:array, Invert:number)
 
 #// PUBLIC \\#
 #[Creates an Aimer for day usage, cleans up any stray holos that may have been created by other Aimers.
-
+Inputs:
+    Player [ENTITY] - The Player the Aimer will be visible for.
+    SIndex [NUMBER] - The starting index to start spawning the Holograms at.
+Output:
+    [NUMBER] - The last Hologram index used + 1.
 ]#
-function number milOLCreateDayAimer(Gunner:entity, SIndex:number)
+function number milOLCreateDayAimer(Player:entity, SIndex:number)
 {
     MilOL_AIMERI = SIndex
     local HIndex = SIndex
     local Indexes = array()
+    foreach(_, I:number = MilOL_AIMERINDEX) {holoDelete(I)}
 
     #//MAIN\\#
     #Middle V
@@ -230,11 +235,8 @@ function number milOLCreateDayAimer(Gunner:entity, SIndex:number)
     Indexes:pushNumber(HIndex)
     HIndex++
 
-    #Used 14 holos out of 20
-    Gunner:milOLVis(Indexes,0)
+    Player:milOLVis(Indexes,0)
     MilOL_AIMERINDEX = Indexes
-    #for(D=14,20) {holoDelete(MilOL_AIMERI+D)}
-
     return HIndex
 }
 
@@ -243,7 +245,7 @@ Inputs:
     This  [ENTITY] - The Hologram index to parent to.
     Index [NUMBER] - The starting Hologram index for the Scope.
 Return:
-    [NUMBER] - The lase used Hologram index + 1.
+    [NUMBER] - The last used Hologram index + 1.
 ]#
 function number entity:milOLCreateScope(Index:number)
 {
