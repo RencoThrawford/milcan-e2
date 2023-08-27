@@ -1,11 +1,13 @@
 @name milMobility
-@inputs [Seat]:entity [MILCAN]:table # Generic Inputs
+@inputs [Base Seat]:entity [MILCAN]:table # Generic Inputs
 @inputs [Gearbox]:entity # Generic Gearbox Input
 @outputs [Throttle]:number # Generic Engine Output
-@persist [Engines]:array [Operator]:entity [Mouse_Steer]:number # MILCAN Outputs
-@persist [FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC]:number # Timer Frequencies
+@outputs [Gear]:number # Generic Tranny Outputs
+@persist [Engines]:array [Operator]:entity [Mouse_Steer RPM]:number [Powerband]:vector4 # MILCAN Outputs
+@persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
-@persist [Safety Started Throttle_Lock WS]:number # Runtime Globals
+@persist [Last_WS Safety Started Throttle_Lock WS]:number # Runtime Globals
+@persist [GEARRATIOS]:array [ISCVT]:number # Global Globals
 @strict
 #[
 ///// CREDITS \\\\\
@@ -36,8 +38,14 @@ if(duped()|dupefinished()) {reset()}
 if(first())
 {
     #// SETTINGS \\#
+    #/ MISC \#
+    # Are you using a CVT for your gearbox?
+    ISCVT = 0 # Default: 0
+
+
     #/ FREQUENCIES \#
     # You really shouldn't mess with these.
+    FREQUENCY_GEARING = 150 # Default: 150 Automatically switches gears.
     FREQUENCY_OPERATOR_QUERY = 1000 # Default: 1000 Queries the Driver Seat and MILCAN for an operator.
     FREQUENCY_MISC = 200 # Default: 200 Frequency for sounds, throttle, and other things.
 
@@ -50,10 +58,15 @@ if(first())
 
     #// INIT VARIABLES \\#
     Engines = array()
+    Gear = 0
+    GEARRATIOS = array()
+    Last_WS = 0
     Mouse_Steer = 0
+    Powerband = vec4()
     Operator = Seat:driver()
     Safety = 0
     Started = 0
+    Throttle = 0
     Throttle_Lock = 0
     WS = 0
     ACTIVATIONS = array()
@@ -245,6 +258,21 @@ if(first())
         foreach(_, E:entity = This) {E:acfActive(Active)}
     }
 
+    #[Updates the global powerband for the Engine
+        This [ENTITY] - The Engine
+    ]#
+    function void entity:updateInfo()
+    {
+        Powerband = vec4(This:acfIdleRPM(),This:acfPowerbandMin(),This:acfPowerbandMax(),This:acfRedline())
+    }
+
+
+
+    #// MISC \\#
+    Engines[1,entity]:updateInfo()
+    GEARRATIOS = redGetGearRatios(Gearbox)
+
+
 
     #// TIMERS \\#
     timer("operator_query", FREQUENCY_OPERATOR_QUERY)
@@ -256,6 +284,14 @@ if(first())
     setName("milMobility "+VERSION)
 }
 
+
+
+elseif(clk("gearing"))
+{
+    timer("gearing", FREQUENCY_GEARING)
+    RPM = Engines[1,entity]:acfRPM()
+    Gear += redEvalShift(Gear, RPM, Powerband[2], Powerband[3], Powerband[4], Throttle_Lock ? Last_WS : WS, GEARRATIOS, ISCVT, Throttle, 0, Base:angles():pitch())
+}
 
 
 elseif(clk("misc"))
@@ -283,10 +319,12 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 if(Safety) {Started = Pressed Engines:acfActive(Started)}
                 if(Started)
                 {
+                    timer("gearing", FREQUENCY_GEARING)
                     timer("misc", FREQUENCY_MISC)
                 }
                 else
                 {
+                    stoptimer("gearing")
                     stoptimer("misc")
                 }
             break
@@ -305,6 +343,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
             default,
                 WS = (Key == MilKL_KEYS["FORWARD",string] & Pressed)-(Key == MilKL_KEYS["BACKWARD",string] & Pressed)
+                if(changed(WS)&WS) {Last_WS = WS} # The last direction we were going in.
             break
         }
     }
