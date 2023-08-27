@@ -1,6 +1,7 @@
 @name milOptics
 @inputs [Cam]:wirelink [Seat Base]:entity # Generic Inputs
-@persist [Gunner]:entity [Cam_Off FLIR]:number # MILCAN Outputs
+@outputs [MILCAN]:table # Generic Outputs
+@persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR]:number [Position Velocity]:vector # MILCAN Outputs
 @persist [FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
 @persist [AIMERS]:array [CAMREF]:number [VERSION]:string # Misc Global
 @persist [Aimer Zoom]:number # Runtime Globals
@@ -74,6 +75,64 @@ if(first())
     AIMERS = array("Day", "Night", "Backup")
     FLIR = 0
     Aimer = 1
+    Velocity = vec(0)
+    Position = vec(0)
+    Angle = ang(0)
+    Self = array()
+    Curtime = curtime()
+
+    MILCAN = table()
+    MILCAN["GUNNER",entity]       = noentity()
+    MILCAN["DRONE_TARGET",vector] = vec()
+    MILCAN["AIMPOS",vector]       = vec()
+    MILCAN["VELOCITY",vector]     = vec()
+    MILCAN["FIRE_COMMAND",number] = 0
+    MILCAN["SELF",array]          = array()
+    MILCAN["MAIN_GUN_SELECTED_FLIGHT_TIME",number] = 0
+    MILCAN["TARGET_TRACK",vector]          = vec()
+    MILCAN["MAIN_GUN_SELECTED",entity]     = noentity()
+    MILCAN["WEAPONS_FREE",number]          = 0
+    MILCAN["MAIN_GUN_IS_PARABOLIC",number] = 0
+    MILCAN["SPD_RATIO",number]             = 0
+    MILCAN["DRIVER",entity]                = noentity()
+    MILCAN["STEERING_INPUT",number]        = 0
+    MILCAN["FLIR",number]                  = 0
+    MILCAN["BALLISTIC_COMPUTER_POWER_ON",number]          = 0
+    MILCAN["BALLISTIC_COMPUTER_LEAD_ON",number]           = 0
+    MILCAN["BALLISTIC_COMPUTER_DRIFT_ON",number]          = 0
+    MILCAN["BALLISTIC_COMPUTER_PARABOLIC_MODE",number]    = 0
+    MILCAN["TARGET_SPEED",vector]                         = vec(0)
+    MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector] = vec(0)
+    MILCAN["BALLISTIC_COMPUTER_TABLE",table]              = table()
+    MILCAN["CMDR_TARGET",vector]    = vec(0)
+    MILCAN["POSITION",vector]       = Base:pos()
+    MILCAN["ALERT_LEVEL",number]    = 0
+    MILCAN["THREAT_DATA",array]     = array()
+    MILCAN["COUNTER_TARGET",entity] = noentity()
+    MILCAN["COUNTER_SPEED",vector]  = vec(0)
+    MILCAN["RADAR_DATA",array]      = array()
+    MILCAN["BREAKS_APPLIED",number] = 0
+    MILCAN["SUSPENSION_HEIGHT_SETTING",number] = 0
+    MILCAN["MAP_POINT",vector]   = vec(0)
+    MILCAN["RPM",number]         = 0
+    MILCAN["ENGINES",array]      = array()
+    MILCAN["FUEL_ON",number]     = 0
+    MILCAN["POWERBAND",vector]   = vec(0)
+    MILCAN["MOUSE_STEER",number] = 0
+    MILCAN["TRANSMISSION_MODE",number]  = 0
+    MILCAN["WEAPONS_OVERRIDE",number]   = 0
+    MILCAN["FIRE_PLAN_EXECUTED",number] = 0
+    MILCAN["TEST_TARGET",vector]        = vec(0)
+    MILCAN["RANGE",number]              = 0
+    MILCAN["ANGLE",angle]               = Base:angles()
+    MILCAN["CAM_OFF",number]            = 0
+    MILCAN["AUTOMATIC_COUNTERMEASURES",number] = 0
+    MILCAN["CURTIME",number]        = curtime()
+    MILCAN["REARVIEW",number]       = 0
+    MILCAN["NODE_LISTING",array]    = array()
+    MILCAN["NODE_NAMES",array]      = array()
+    MILCAN["NODE_ERROR_MSGS",array] = array()
+
 
 
     #// HOLOGRAMS \\#
@@ -97,6 +156,59 @@ if(first())
     milOLCreateDayAimer(Gunner, Index)
 
     #// FUNCTIONS \\#
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            #Ballistic_Solution = MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector]
+            #Flight_Time        = MILCAN["MAIN_GUN_SELECTED_FLIGHT_TIME",number]
+            #Main_Gun           = MILCAN["MAIN_GUN_SELECTED",entity]
+            #Weapons_Free       = MILCAN["WEAPONS_FREE",number]
+            #Weapons_Override   = MILCAN["WEAPONS_OVERRIDE",number]
+            #Fire_Plan_Exe      = MILCAN["FIRE_PLAN_EXECUTED",number]
+            #Map_Point          = MILCAN["MAP_POINT",vector]
+            #Main_Gun_Parabolic = MILCAN["MAIN_GUN_IS_PARABOLIC",number]
+            #Counter_Target     = MILCAN["COUNTER_TARGET",vector]
+            #Counter_Speed      = MILCAN["COUNTER_SPEED",vector]
+            #Drone_Target       = MILCAN["DRONE_TARGET",vector]
+            #Test_Target        = MILCAN["TEST_TARGET",vector]
+            #Driver             = MILCAN["DRIVER",entity]
+        }
+    }
+
+    #[Outputs everything to the bus.
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN)
+        {
+            MILCAN["BALLISTIC_COMPUTER_POWER_ON",number]       = 1
+            MILCAN["BALLISTIC_COMPUTER_LEAD_ON",number]        = 1
+            MILCAN["BALLISTIC_COMPUTER_DRIFT_ON",number]       = 1
+            MILCAN["BALLISTIC_COMPUTER_PARABOLIC_MODE",number] = 0
+            #MILCAN["RANGE",number]         = Range
+            #MILCAN["AIMPOS",vector]        = Aimpos
+            MILCAN["VELOCITY",vector]      = Velocity
+            MILCAN["POSITION",vector]      = Position
+            MILCAN["ANGLE",angle]          = Angle
+            #MILCAN["TARGET_SPEED",vector]  = Target_Speed
+            MILCAN["GUNNER",entity]        = Gunner
+            #MILCAN["FIRE_COMMAND",number]  = Fire_Command
+            #MILCAN["TARGET_TRACK",number]  = Target_Track
+            MILCAN["SELF",array]           = Self
+            MILCAN["CAM_OFF",number]       = Cam_Off
+            MILCAN["FLIR",number]          = FLIR
+            #MILCAN["AUTOMATIC_COUNTERMEASURES",number] = Automatic_Countermeasures
+            MILCAN["CURTIME",number]       = Curtime
+            #MILCAN["REARVIEW",number]      = Rearview
+            #MILCAN["NODE_LISTING",array]   = Node_Listing
+            #MILCAN["NODE_NAMES",array]     = Node_Names
+            #MILCAN["NODE_ERROR_MSGS",array] = Node_Errors
+        }
+    }
+
     #[Notifies the Gunner via a hint.
     Inputs:
         Message [STRING] - Message that will be hinted to the Gunner.
