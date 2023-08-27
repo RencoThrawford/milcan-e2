@@ -1,0 +1,42 @@
+@name milMobility
+@inputs [MILCAN]:table # Generic Inputs
+@outputs # Generic Outputs
+@persist [VERSION]:string # Misc Global
+@strict
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Nearly Everything
+    Red - MSGBUS, Helpful Functions
+
+
+
+///// VERSION LOG \\\\\
+V0 (2023-08-25):
+    Initial Development
+
+
+
+///// USAGE \\\\\
+
+
+
+///// MILCAN \\\\\
+// MILCAN INPUTS \\
+// MILCAN OUTPUTS \\
+]#
+
+
+#///// INIT \\\\\#
+if(duped()|dupefinished()) {reset()}
+if(first())
+{
+    #// LIBRARIES \\#
+    #include 'milKeysLib'
+
+
+
+    #// VERSION \\#
+    VERSION = "v0"
+    setName("milMobility "+VERSION)
+}
