@@ -2,7 +2,7 @@
 @inputs [Cam]:wirelink [Seat Base]:entity # Generic Inputs
 @outputs [MILCAN]:table # Generic Outputs
 @persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR]:number [Position Velocity]:vector # MILCAN Outputs
-@persist [FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
+@persist [FREQUENCY_BUS_UPDATE FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
 @persist [AIMERS]:array [CAMREF]:number [VERSION]:string # Misc Global
 @persist [Aimer Zoom]:number # Runtime Globals
 @model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
@@ -62,6 +62,7 @@ if(first())
 
     #/ FREQUENCIES \#
     # You really shouldn't mess with these.
+    FREQUENCY_BUS_UPDATE = 50 # Default: 50 Manually updates the bus.
     FREQUENCY_GUNNER_QUERY = 1000 # Default: 1000 Queries the Seat for a Gunner.
     FREQUENCY_SCOPE = 75 # Default: 75 Updates the scopes angles.
 
@@ -220,11 +221,17 @@ if(first())
 
 
     #// TIMERS \\#
+    timer("bus_update", FREQUENCY_BUS_UPDATE)
     timer("gunner_query", FREQUENCY_GUNNER_QUERY)
 
 
     #// KEYS \\#
     runOnKeys(players(), 0)
+
+
+    #// BUS \\#
+    milCANIn()
+    milCANOut()
 
 
     #// VERSION \\#
@@ -242,6 +249,20 @@ elseif(clk("scope"))
     {
         holoAng(CAMREF, Cam["CamAng", angle])
     }
+}
+
+
+elseif(clk("bus_update"))
+{
+    timer("bus_update", FREQUENCY_BUS_UPDATE)
+    milCANIn()
+
+    Position = Base:pos()
+    Angle = Base:angles()
+    Velocity = Base:vel()
+    Curtime = curtime()
+
+    milCANOut()
 }
 
 
