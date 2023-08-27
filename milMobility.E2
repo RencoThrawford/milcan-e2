@@ -1,7 +1,8 @@
 @name milMobility
 @inputs [Seat]:entity [MILCAN]:table # Generic Inputs
+@inputs [Gearbox]:entity # Generic Gearbox Input
 @outputs [Throttle]:number # Generic Engine Output
-@persist [Operator]:entity [Mouse_Steer]:number # MILCAN Outputs
+@persist [Engines]:array [Operator]:entity [Mouse_Steer]:number # MILCAN Outputs
 @persist [FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
 @persist [Safety Started Throttle_Lock WS]:number # Runtime Globals
@@ -48,6 +49,7 @@ if(first())
 
 
     #// INIT VARIABLES \\#
+    Engines = array()
     Mouse_Steer = 0
     Operator = Seat:driver()
     Safety = 0
@@ -57,6 +59,7 @@ if(first())
     ACTIVATIONS = array()
     ACTIVATIONS[0,string] = "off"
     ACTIVATIONS[1,string] = "on"
+    if(->Gearbox) {foreach(_, E:entity = Gearbox:acfLinks()) {if(E:acfIsEngine()) {Engines:pushEntity(E)}}}
 
 
 
@@ -232,6 +235,16 @@ if(first())
         Operator:vehicle():hintDriver("[milMobility] "+Message, 5.5)
     }
 
+    #[Simply sets the activation of an array of ACF Entities.
+    Inputs:
+        This   [ARRAY]  - An array of ACF Entities.
+        Active [NUMBER] - The desired activation state for the array of ACF Entities.
+    ]#
+    function void array:acfActive(Active:number)
+    {
+        foreach(_, E:entity = This) {E:acfActive(Active)}
+    }
+
 
     #// TIMERS \\#
     timer("operator_query", FREQUENCY_OPERATOR_QUERY)
@@ -267,7 +280,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
         switch(Key)
         {
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed}
+                if(Safety) {Started = Pressed Engines:acfActive(Started)}
                 if(Started)
                 {
                     timer("misc", FREQUENCY_MISC)
