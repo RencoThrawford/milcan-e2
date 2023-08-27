@@ -61,8 +61,8 @@ MilKL_KEYS["TROTTLE-LOCK-TOGGLE",string] = "pageup" # Default: "pageup"
 
 # Generic movement keys:
 MilKL_KEYS["FORWARD",string]  = "w" # Default: "w"
-MilKL_KEYS["BACKWARD",string] = "a" # Default: "a"
-MilKL_KEYS["LEFT",string]     = "s" # Default: "s"
+MilKL_KEYS["BACKWARD",string] = "s" # Default: "a"
+MilKL_KEYS["LEFT",string]     = "a" # Default: "s"
 MilKL_KEYS["RIGHT",string]    = "d" # Default: "d"
 
 # The breaks. Also used with 'SAFTEY' to toggle them.
