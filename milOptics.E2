@@ -78,7 +78,7 @@ if(first())
     Velocity = vec(0)
     Position = vec(0)
     Angle = ang(0)
-    Self = array()
+    Self = (->Base ? Base : entity()):getConnectedEntities() # If Base is wired, getconnectedentities from that, else use the e2 itself.
     Curtime = curtime()
 
     MILCAN = table()
