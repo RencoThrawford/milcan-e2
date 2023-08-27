@@ -1,10 +1,10 @@
 @name milMobility
 @inputs [Seat]:entity [MILCAN]:table # Generic Inputs
-@outputs # Generic Outputs
+@outputs [Throttle]:number # Generic Engine Output
 @persist [Operator]:entity [Mouse_Steer]:number # MILCAN Outputs
-@persist [FREQUENCY_OPERATOR_QUERY]:number # Timer Frequencies
+@persist [FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
-@persist [Safety WS]:number # Runtime Globals
+@persist [Safety Started Throttle_Lock WS]:number # Runtime Globals
 @strict
 #[
 ///// CREDITS \\\\\
@@ -38,6 +38,7 @@ if(first())
     #/ FREQUENCIES \#
     # You really shouldn't mess with these.
     FREQUENCY_OPERATOR_QUERY = 1000 # Default: 1000 Queries the Driver Seat and MILCAN for an operator.
+    FREQUENCY_MISC = 200 # Default: 200 Frequency for sounds, throttle, and other things.
 
 
 
@@ -50,6 +51,9 @@ if(first())
     Mouse_Steer = 0
     Operator = Seat:driver()
     Safety = 0
+    Started = 0
+    Throttle_Lock = 0
+    WS = 0
     ACTIVATIONS = array()
     ACTIVATIONS[0,string] = "off"
     ACTIVATIONS[1,string] = "on"
@@ -241,6 +245,13 @@ if(first())
 
 
 
+elseif(clk("misc"))
+{
+    timer("misc", FREQUENCY_MISC)
+    Throttle = (WS|Throttle_Lock)*100
+}
+
+
 elseif(clk("operator_query"))
 {
     timer("operator_query",(Operator) ? (FREQUENCY_OPERATOR_QUERY) : (FREQUENCY_OPERATOR_QUERY >> 1))
@@ -255,12 +266,28 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
     {
         switch(Key)
         {
+            case MilKL_KEYS["IGNITION",string],
+                if(Safety) {Started = Pressed}
+                if(Started)
+                {
+                    timer("misc", FREQUENCY_MISC)
+                }
+                else
+                {
+                    stoptimer("misc")
+                }
+            break
+
             case MilKL_KEYS["MOUSE-TOGGLE",string],
                 if(Pressed) {Mouse_Steer = !Mouse_Steer hintGunner("Mouse steer: "+ACTIVATIONS[Mouse_Steer, string]+".")}
             break
 
             case MilKL_KEYS["SAFETY",string],
                 Safety = Pressed
+            break
+
+            case MilKL_KEYS["THROTTLE-LOCK-TOGGLE",string],
+                if(Pressed) {Throttle_Lock = !Throttle_Lock hintGunner("Throttle Lock: "+ACTIVATIONS[Throttle_Lock, string]+".")}
             break
 
             default,
