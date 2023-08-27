@@ -1,9 +1,9 @@
 @name milOptics
 @inputs [Cam]:wirelink [Seat Base]:entity # Generic Inputs
-@persist [Gunner]:entity [Cam_Off]:number # MILCAN Outputs
+@persist [Gunner]:entity [Cam_Off FLIR]:number # MILCAN Outputs
 @persist [FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
-@persist [CAMREF]:number [VERSION]:string # Misc Global
-@persist [Zoom]:number # Runtime Globals
+@persist [AIMERS]:array [CAMREF]:number [VERSION]:string # Misc Global
+@persist [Aimer Zoom]:number # Runtime Globals
 @model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
 @strict
 #[
@@ -71,6 +71,9 @@ if(first())
 
     #// INIT VARIABLES \\#
     Gunner = Seat:driver()
+    AIMERS = array("Day", "Night", "Backup")
+    FLIR = 0
+    Aimer = 1
 
 
     #// HOLOGRAMS \\#
@@ -90,6 +93,18 @@ if(first())
     #/ SCOPE AND AIMER \#
     Index = holoEntity(CAMREF):milOLCreateScope(Index)
     Index++
+
+    milOLCreateDayAimer(Gunner, Index)
+
+    #// FUNCTIONS \\#
+    #[Notifies the Gunner via a hint.
+    Inputs:
+        Message [STRING] - Message that will be hinted to the Gunner.
+    ]#
+    function void hintGunner(Message:string)
+    {
+        Seat:hintDriver("[milOptics] "+Message, 5.5)
+    }
 
 
     #// TIMERS \\#
@@ -152,6 +167,31 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     Cam["FOV", number] = clamp(Zoom,10,90)
 
                     Gunner:milOLUpdateVis(!Cam_Off, Dist>0)
+                }
+            break
+
+            case MilKL_KEYS["AIMER-CYCLE",string],
+                if(Pressed)
+                {
+                    if(Aimer+1 > AIMERS:count()) {Aimer = 1} else{Aimer++}
+                    soundPlay("aimer switch",1.1,"buttons/button1.wav")
+                    soundVolume("aimer switch",0.5)
+                    switch(Aimer)
+                    {
+                        case 1,
+                            milOLCreateDayAimer(Gunner, MilOL_AIMERI)
+                            FLIR = 0
+                        break
+                        case 2,
+                            renOLCreateNightAimer(Gunner, MilOL_AIMERI)
+                            FLIR = 1
+                        break
+                        case 3,
+                            FLIR = 0
+                        break
+                    }
+                    hintGunner("Aimer switched to: "+AIMERS[Aimer, string]+".")
+                    Cam["FLIR",number] = FLIR
                 }
             break
 
