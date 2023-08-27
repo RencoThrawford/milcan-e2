@@ -1,9 +1,10 @@
 @name milMobility
 @inputs [Seat]:entity [MILCAN]:table # Generic Inputs
 @outputs # Generic Outputs
-@persist [Operator]:entity # MILCAN Outputs
+@persist [Operator]:entity [Mouse_Steer]:number # MILCAN Outputs
 @persist [FREQUENCY_OPERATOR_QUERY]:number # Timer Frequencies
-@persist [VERSION]:string # Misc Global
+@persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
+@persist [Safety WS]:number # Runtime Globals
 @strict
 #[
 ///// CREDITS \\\\\
@@ -46,7 +47,12 @@ if(first())
 
 
     #// INIT VARIABLES \\#
+    Mouse_Steer = 0
     Operator = Seat:driver()
+    Safety = 0
+    ACTIVATIONS = array()
+    ACTIVATIONS[0,string] = "off"
+    ACTIVATIONS[1,string] = "on"
 
 
 
@@ -213,6 +219,14 @@ if(first())
         }
     }
 
+    #[Notifies the current Operator via a hint.
+    Inputs:
+        Message [STRING] - Message that will be hinted to the Operator.
+    ]#
+    function void hintGunner(Message:string)
+    {
+        Operator:vehicle():hintDriver("[milMobility] "+Message, 5.5)
+    }
 
 
     #// TIMERS \\#
@@ -231,4 +245,27 @@ elseif(clk("operator_query"))
 {
     timer("operator_query",(Operator) ? (FREQUENCY_OPERATOR_QUERY) : (FREQUENCY_OPERATOR_QUERY >> 1))
     Operator = Seat:driver()
+}
+
+
+
+event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
+{
+    if(Keyer == Operator & !Operator:isTyping())
+    {
+        switch(Key)
+        {
+            case MilKL_KEYS["MOUSE-TOGGLE",string],
+                if(Pressed) {Mouse_Steer = !Mouse_Steer hintGunner("Mouse steer: "+ACTIVATIONS[Mouse_Steer, string]+".")}
+            break
+
+            case MilKL_KEYS["SAFETY",string],
+                Safety = Pressed
+            break
+
+            default,
+                WS = (Key == MilKL_KEYS["FORWARD",string] & Pressed)-(Key == MilKL_KEYS["BACKWARD",string] & Pressed)
+            break
+        }
+    }
 }
