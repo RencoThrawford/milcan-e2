@@ -4,6 +4,7 @@
 @persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
 @persist [MilOL_AIMERI]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
 @persist [MilOL_VERSION]:string # Misc
+@strict
 #[
 ///// CREDITS \\\\\
 E2 Library By:
