@@ -57,7 +57,7 @@ MilKL_KEYS["HORN",string] = "f" # Default: "f"
 MilKL_KEYS["MOUSE-TOGGLE",string] = "m" # Default: "m"
 
 # Toggles on/off throttle locking.
-MilKL_KEYS["TROTTLE-LOCK-TOGGLE",string] = "pageup" # Default: "pageup"
+MilKL_KEYS["THROTTLE-LOCK-TOGGLE",string] = "pageup" # Default: "pageup"
 
 # Generic movement keys:
 MilKL_KEYS["FORWARD",string]  = "w" # Default: "w"
