@@ -1,6 +1,8 @@
 @name milMobility
-@inputs [MILCAN]:table # Generic Inputs
+@inputs [Seat]:entity [MILCAN]:table # Generic Inputs
 @outputs # Generic Outputs
+@persist [Operator]:entity # MILCAN Outputs
+@persist [FREQUENCY_OPERATOR_QUERY]:number # Timer Frequencies
 @persist [VERSION]:string # Misc Global
 @strict
 #[
@@ -31,8 +33,20 @@ V0 (2023-08-25):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// SETTINGS \\#
+    #/ FREQUENCIES \#
+    # You really shouldn't mess with these.
+    FREQUENCY_OPERATOR_QUERY = 1000 # Default: 1000 Queries the Driver Seat and MILCAN for an operator.
+
+
+
     #// LIBRARIES \\#
     #include "milKeysLib"
+
+
+
+    #// INIT VARIABLES \\#
+    Operator = Seat:driver()
 
 
 
@@ -201,7 +215,20 @@ if(first())
 
 
 
+    #// TIMERS \\#
+    timer("operator_query", FREQUENCY_OPERATOR_QUERY)
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milMobility "+VERSION)
+}
+
+
+
+elseif(clk("operator_query"))
+{
+    timer("operator_query",(Operator) ? (FREQUENCY_OPERATOR_QUERY) : (FREQUENCY_OPERATOR_QUERY >> 1))
+    Operator = Seat:driver()
 }
