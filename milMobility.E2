@@ -32,7 +32,172 @@ if(duped()|dupefinished()) {reset()}
 if(first())
 {
     #// LIBRARIES \\#
-    #include 'milKeysLib'
+    #include "milKeysLib"
+
+
+
+    #// FUNCTIONS \\#
+    #[One of Red's functions to determine when to gear up or down
+    Inputs:
+        CurrentGear            [NUMBER] - Current gear
+        RPM                    [NUMBER] - RPM of the currently monitored engine
+        PowerbandMin           [NUMBER] - Minimum powerband of the currently monitored engine
+        PowerbandMax           [NUMBER] - Maximum powerband of the currently monitored engine
+        PowerbandRedline       [NUMBER] - Redline of the currently monitored engine
+        Direction              [NUMBER] - 1/-1 going forwads/backwards
+        TransmissionGearRatios [ARRAY] - Array of gear ratios for main gearing gearbox
+        CVT                    [NUMBER] - Are we using a CVT?
+        MaximumThrottle        [NUMBER] - Throttle currently used?
+        ReversingGearbox       [NUMBER] - Using a reversing gearbox?
+        PitchAngle             [NUMBER] - Pitch of the vehicle
+    Return:
+        [NUMBER] - 1/0/-1 shifting up, down, or not
+    ]#
+    function number redEvalShift(CurrentGear:number,RPM:number,PowerbandMin:number,PowerbandMax:number,PowerbandRedline:number,Direction:number,TransmissionGearRatios:array,CVT:number,MaximumThrottle:number,ReversingGearbox:number,PitchAngle:number){
+        if(CVT) {
+            if(!ReversingGearbox) {
+                if((CurrentGear == 1) & (Direction == -1)) {
+                    return 1
+                } elseif((CurrentGear == 2) & (Direction == 1)) {
+                    return -1
+                } else {
+                    return 0
+                }
+            }
+            else {
+                return 1 - CurrentGear
+            }
+        }
+
+        local GearCount = TransmissionGearRatios:count()
+        local CurrentRatio = TransmissionGearRatios[CurrentGear,number]
+
+        #change of direction
+        local CurrentRatioAsDirection = (ReversingGearbox) ? 1 : ((CurrentRatio < 0) ? -1 : 1)
+        if(Direction != CurrentRatioAsDirection) {
+            local DesiredGear = 1
+            for(N=1,GearCount) {
+                local Ratio = TransmissionGearRatios[N,number]
+                local SameDirection = ((Direction == 1) & (Ratio > 0)) | ((Direction == -1) & (Ratio < 0))
+                if(SameDirection) {
+                    DesiredGear = N
+                }
+            }
+
+            return DesiredGear - CurrentGear
+        }
+
+        local DirectionalPitchAngle = PitchAngle * Direction
+        local PitchRatio = clamp(DirectionalPitchAngle / 45,0,1)
+        local IdealRPM = (DirectionalPitchAngle < 0) ? (PowerbandMax) : ((PowerbandMin * PitchRatio) + (PowerbandMax * (1 - PitchRatio)) )
+        #determine if we can shift up
+        local CanUpshift = (CurrentGear+1 <= GearCount) & (abs(TransmissionGearRatios[CurrentGear+1,number]) > abs(CurrentRatio)) & (DirectionalPitchAngle > -45)  #45d is pitch limit
+        local CanDownshift = (CurrentGear-1 > 0) & (abs(TransmissionGearRatios[CurrentGear-1,number]) < abs(CurrentRatio))
+        #evaluation of next shift point
+        local UpRatio = TransmissionGearRatios[CurrentGear + 1,number]
+        local DownRatio = TransmissionGearRatios[CurrentGear - 1,number]
+        local CurrentRatio = TransmissionGearRatios[CurrentGear,number]
+        local OutRPM = (RPM * CurrentRatio)
+        local UpRPM = OutRPM / UpRatio
+        local DownRPM = OutRPM / DownRatio
+        local UpDifference = abs(UpRPM - IdealRPM)  #the difference between ideal RPM, and the RPM engine would be at in higher gear
+        local DownDifference = abs(DownRPM - IdealRPM)  #the difference between ideal RPM, and the RPM engine would be at in lower gear
+        local CurrentDifference = abs(RPM - IdealRPM) #the difference between ideal RPM and the current RPM
+
+        #heuristic estimate of roughly how high the rev can go
+        #TODO: replace with a more scientific system
+        local ThrottleRPM = (MaximumThrottle == 100) ? (PowerbandRedline) : (PowerbandMax + ((PowerbandRedline - PowerbandMax) * (MaximumThrottle / 200)))
+
+        local MaxAllowedRPM = clamp(ThrottleRPM,PowerbandMax,(PowerbandMax * 0.5) + (PowerbandRedline * 0.5))
+
+        if((UpDifference < CurrentDifference) | (RPM >= MaxAllowedRPM)) {
+            if(CanUpshift) {
+                return 1
+            }
+        } elseif((DownDifference < CurrentDifference) & (DownRPM < PowerbandRedline) & (DownRPM < MaxAllowedRPM)) {
+            if(CanDownshift) {
+                return -1
+            }
+        }
+
+        return 0
+    }
+
+    #[One of Red's functions to help control steering of tracked vehicles using a PID
+    Inputs:
+        Input    [NUMBER] - Error
+        Settings [ARRAY] - arrray(P,I,D,Clamp)
+        State    [ARRAY] - The array to be used to store stuff for the PID
+        Deadzone [NUMBER] - Deadzone for proportional
+    Return:
+        [NUMBER] - Modifier to be added to steering input
+    ]#
+    function number redSteerPID(Input:number,Settings:array,State:array,Deadzone:number) {
+        local Hold = Deadzone < 0
+        local Proportional = (Hold) ? (Input * (abs(Input) > Deadzone)) : (Input)
+        local ForceError = (Input - State[1,number]) * 0.1  #force feedback
+        local Integral = clamp(State[1,number] + (Input + ForceError),-Settings[4,number],Settings[4,number])
+        local Derivative = Input - State[2,number]
+
+        local ForceSum = (Proportional*Settings[1,number]) + (Integral*Settings[2,number]) + (Derivative*Settings[3,number])
+        local PID = (!Hold) ? ((abs(ForceSum) > (Deadzone / 2)) ? (ForceSum) : (0)) : (ForceSum)
+
+        State[1,number] = Integral
+        State[2,number] = Input
+        State[3,number] = PID
+
+        return PID
+    }
+
+    #[One of Red's functions to generate an array of all gear ratios of a gearbox
+    Inputs:
+        Transmission [ENTITY] - The gearbox to generate the array for
+    Return:
+        [ARRAY] - Array of gear ratios
+    ]#
+    function array redGetGearRatios(Transmission:entity) {
+        local Array = array()
+        for(N=1,Transmission:acfNumGears()) {
+            local Ratio = Transmission:acfGearRatio(N)
+            Array[N,number] = int(Ratio * 100) / 100    #fixes some shit with wiremod
+        }
+        return Array
+    }
+
+    #[One of Red's functions to check if an entity is makesphericaled
+    Inputs:
+        [ENTITY] - The entity to be checked if spherical
+    Return:
+        [NUMBER] - Is the entity spehcial?
+    ]#
+    function number entity:redCheckSphericalWheel()
+    {
+        local Radius = This:radius()
+        if(Radius < 10) {return 0}
+        local Box = This:boxSize()
+        if(Box[1] == Box[2])
+        {
+            if(Box[2] == Box[3])
+            {
+                if(Box[3] == Box[1])
+                {
+                    return 1
+                }
+                else
+                {
+                    return 0
+                }
+            }
+            else
+            {
+                return 0
+            }
+        }
+        else
+        {
+            return 0
+        }
+    }
 
 
 
