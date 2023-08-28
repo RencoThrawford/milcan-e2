@@ -33,7 +33,7 @@ function number entity:milTurretInterlock(Target:vector,Override:number)
 {
     local Fire = 0
     if(Override|!This:acfMagRounds()) {Fire++}
-    else { local MinHeading = This:acfIsGun() ? ang(This:acfSpread()/2) : ang(2) if(This:heading(Target) < MinHeading) {Fire++}}
+    else {local MinHeading = This:acfIsGun() ? This:acfSpread()/2 : 2 if(inrange(This:heading(Target), ang(-MinHeading), ang(MinHeading))) {Fire++}}
     return Fire
 }
 
