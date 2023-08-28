@@ -2,12 +2,14 @@
 @inputs [Base Seat]:entity [MILCAN]:table # Generic Inputs
 @inputs [Gearbox]:entity # Generic Gearbox Input
 @outputs [Throttle]:number # Generic Engine Output
-@outputs [Gear]:number # Generic Tranny Outputs
-@persist [Engines]:array [Operator]:entity [Mouse_Steer RPM]:number [Powerband]:vector4 # MILCAN Outputs
-@persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC]:number # Timer Frequencies
+@outputs [Gear Clutch Brake]:number # Generic Tranny Outputs
+@outputs [LeftClutch RightClutch LeftBrake RightBrake]:number # Tank Steering Break/Clutch Outputs
+@outputs [LeftLatch CrossLatch RightLatch]:number # Tank Steering Latch Outputs
+@persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Powerband]:vector4 # MILCAN Outputs
+@persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
-@persist [Last_WS Safety Started Throttle_Lock WS]:number # Runtime Globals
-@persist [GEARRATIOS]:array [ISCVT]:number # Global Globals
+@persist [BaseAngVel]:angle [TrackedPidState]:array [AD Last_WS Safety Started Throttle_Lock TrackSteering WS]:number # Runtime Globals
+@persist [GEARRATIOS TRACKPIDSETTING]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXYAWVEL TRACKDEADZONE TYPE]:number # Global Globals
 @strict
 #[
 ///// CREDITS \\\\\
@@ -38,6 +40,30 @@ if(duped()|dupefinished()) {reset()}
 if(first())
 {
     #// SETTINGS \\#
+    #/ GENERIC \#
+    TYPE = 1
+
+    BRAKEFORCE = 10 # Default: 10
+
+    # Smooths steering.
+    INPUTSMOOTHER = 0.25 # Default: 0.25
+
+
+    #// TRACKED STEERING \\#
+    # PID, just look it up.
+    TRACKPIDSETTING = array()
+    TRACKPIDSETTING[1, number] = 0.01 # Default: 0.01 Proportional (Kp)
+    TRACKPIDSETTING[2, number] = 0.001 # Default: 0.001 Intergral (Ki)
+    TRACKPIDSETTING[3, number] = 0.01 # Default: 0.01 Derivative (Kd)
+    TRACKPIDSETTING[4, number] = 0.5 # Default: 0.1 Integral Clamp
+
+    # Deadzone for Proportional
+    TRACKDEADZONE = 0.2 # Default: 0.2
+
+    # The maximum desired yaw velocity.
+    MAXYAWVEL = 60 # Default: 60
+
+
     #/ MISC \#
     # Are you using a CVT for your gearbox?
     ISCVT = 0 # Default: 0
@@ -48,6 +74,7 @@ if(first())
     FREQUENCY_GEARING = 150 # Default: 150 Automatically switches gears.
     FREQUENCY_OPERATOR_QUERY = 1000 # Default: 1000 Queries the Driver Seat and MILCAN for an operator.
     FREQUENCY_MISC = 200 # Default: 200 Frequency for sounds, throttle, and other things.
+    FREQUENCY_STEERING = 75 # Default: 75 Frequency for general steering.
 
 
 
@@ -57,6 +84,8 @@ if(first())
 
 
     #// INIT VARIABLES \\#
+    AD = 0
+    Brakes_Applied = 0
     Engines = array()
     Gear = 0
     GEARRATIOS = array()
@@ -66,8 +95,10 @@ if(first())
     Operator = Seat:driver()
     Safety = 0
     Started = 0
+    Steering_Input = 0
     Throttle = 0
     Throttle_Lock = 0
+    TrackedPidState = array()
     WS = 0
     ACTIVATIONS = array()
     ACTIVATIONS[0,string] = "off"
@@ -308,6 +339,43 @@ elseif(clk("operator_query"))
 }
 
 
+elseif(clk("steering"))
+{
+    timer("steering", FREQUENCY_STEERING)
+    Steering_Input += clamp(AD-Steering_Input,-INPUTSMOOTHER,INPUTSMOOTHER)
+
+    Clutch = Brakes_Applied|(RPM < Powerband[2])
+    Brake = Brakes_Applied*BRAKEFORCE
+
+    if(TYPE)
+    {
+        BaseAngVel = Base:angVel()
+
+        TrackSteering = clamp(redSteerPID(((Steering_Input*MAXYAWVEL)-(BaseAngVel:yaw()*Last_WS)), TRACKPIDSETTING, TrackedPidState, TRACKDEADZONE)+Steering_Input, -1, 1)
+
+        CrossLatch = (abs(TrackSteering) < 0.05) & (abs($TrackSteering) < 0.1)
+
+        if(CrossLatch|Brakes_Applied)
+        {
+            LeftClutch=RightClutch = Clutch
+            LeftBrake=RightBrake = Brake
+            LeftLatch=RightLatch = Brakes_Applied
+        }
+        else
+        {
+            LeftClutch = abs(clamp(TrackSteering,0,1))
+            RightClutch = abs(clamp(TrackSteering,-1,0))
+
+            LeftBrake = LeftClutch*BRAKEFORCE
+            RightBrake = RightClutch*BRAKEFORCE
+
+            LeftLatch = inrange(TrackSteering,0.9,1)
+            RightLatch = inrange(TrackSteering,-1,-0.9)
+        }
+    }
+}
+
+
 
 event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 {
@@ -315,18 +383,29 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
     {
         switch(Key)
         {
+            case MilKL_KEYS["BREAKS",string],
+                Brakes_Applied = Pressed
+            break
+
             case MilKL_KEYS["IGNITION",string],
                 if(Safety) {Started = Pressed Engines:acfActive(Started)}
                 if(Started)
                 {
                     timer("gearing", FREQUENCY_GEARING)
                     timer("misc", FREQUENCY_MISC)
+                    timer("steering", FREQUENCY_STEERING)
                 }
                 else
                 {
                     stoptimer("gearing")
                     stoptimer("misc")
+                    stoptimer("steering")
                 }
+            break
+
+            case MilKL_KEYS["LEFT",string],
+            case MilKL_KEYS["RIGHT",string],
+                if(!Mouse_Steer) {AD = (Key == MilKL_KEYS["LEFT",string] & Pressed)-(Key == MilKL_KEYS["RIGHT",string] & Pressed)}
             break
 
             case MilKL_KEYS["MOUSE-TOGGLE",string],
