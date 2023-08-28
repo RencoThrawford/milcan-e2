@@ -1,0 +1,29 @@
+@name milTurretLib
+@persist [MilTULib_VERSION]:string # Misc
+@strict
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Nearly Everything
+    Somebody - ???
+]#
+
+
+#///// GLOBALS \\\\\#
+
+
+
+#///// INIT \\\\\#
+
+
+
+#///// FUNCTIONS \\\\\#
+#// PRIVATE \\#
+#// PUBLIC \\#
+
+
+
+#///// MISC \\\\\#
+#// VERSION \\#
+MilOL_VERSION = "v0"
+print(_HUD_PRINTCONSOLE,"["+entity():getName()+"] Loaded milTurretLib: "+MilTULib_VERSION)
