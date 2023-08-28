@@ -390,12 +390,10 @@ elseif(clk("steering"))
         local SlaveAng = ang(0, clamp(MAXSTEERANGLE*Steering_Input, -MAXSTEERANGLE, MAXSTEERANGLE), 0)
         local BaseAng = Base:angles()
 
-        if(F1) {F1:setAng(BaseAng+SlaveAng)}
-        if(F2) {F2:setAng(BaseAng+(SlaveAng/MIDDLESTEERDIVISOR))}
-        if(R1) {R1:setAng(BaseAng-(SlaveAng/MIDDLESTEERDIVISOR))}
-        if(R2) {R2:setAng(BaseAng-SlaveAng)}
-
-        if(!F1:isFrozen()) {F1:propFreeze(1) F2:propFreeze(1) R1:propFreeze(1) R2:propFreeze(1)}
+        if(F1) {F1:setAng(BaseAng+SlaveAng) F1:propFreeze(1)}
+        if(F2) {F2:setAng(BaseAng+(SlaveAng/MIDDLESTEERDIVISOR)) F2:propFreeze(1)}
+        if(R1) {R1:setAng(BaseAng-(SlaveAng/MIDDLESTEERDIVISOR)) R1:propFreeze(1)}
+        if(R2) {R2:setAng(BaseAng-SlaveAng) R2:propFreeze(1)}
     }
 
     if(TYPE)
@@ -474,7 +472,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed Engines:acfActive(Started) Base:propFreeze(!Started) foreach(_, E:entity = Self) {if(E:redCheckSphericalWheel()) {E:propFreeze(!Started)}}}
+                if(Safety) {Started = Pressed Engines:acfActive(Started) Base:propFreeze(!Started) foreach(_, E:entity = Self) {if(E:isValidPhysics()) {if(E:redCheckSphericalWheel()) {E:propFreeze(!Started)}}}}
                 if(Started)
                 {
                     timer("gearing", FREQUENCY_GEARING)
