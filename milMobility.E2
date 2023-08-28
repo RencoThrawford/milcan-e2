@@ -1,5 +1,5 @@
 @name milMobility
-@inputs [Base Seat]:entity [MILCAN]:table # Generic Inputs
+@inputs [Base Seat]:entity [MILCAN]:table [Cam]:wirelink # Generic Inputs
 @inputs [Gearbox]:entity # Generic Gearbox Input
 @outputs [Throttle]:number # Generic Engine Output
 @outputs [Gear Clutch Brake]:number # Generic Tranny Outputs
@@ -9,7 +9,7 @@
 @persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Powerband]:vector4 # MILCAN Outputs
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
-@persist [BaseAngVel]:angle [TrackedPidState]:array [AD Last_WS Safety Started Throttle_Lock TrackSteering WS]:number # Runtime Globals
+@persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS Safety Started Throttle_Lock TrackSteering WS Zoom]:number # Runtime Globals
 @persist [GEARRATIOS TRACKPIDSETTING]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXYAWVEL TRACKDEADZONE TYPE]:number # Global Globals
 @strict
 #[
@@ -27,6 +27,16 @@ V0 (2023-08-25):
 
 
 ///// USAGE \\\\\
+Cam Settings -
+    Coordinates local to parent - TRUE
+    Client side movement - TRUE
+    Free movement - FALSE
+    Localized movement - FALSE
+    Client side zooming - FALSE
+    Auto Un-Clip - TRUE
+    Auto un-clip ignores water - TRUE
+    Draw player - TRUE
+    Draw parent - FALSE
 
 
 
@@ -45,6 +55,9 @@ if(first())
     TYPE = 1
 
     BRAKEFORCE = 10 # Default: 10
+
+    # Sets the camera position for the Driver camera.
+    local DRIVERCAMPOS = vec(0, 0, 100) # Default: vec(0, 100, 0)
 
     # Smooths steering.
     INPUTSMOOTHER = 0.25 # Default: 0.25
@@ -87,6 +100,7 @@ if(first())
     #// INIT VARIABLES \\#
     AD = 0
     Brakes_Applied = 0
+    CamActive = 1
     Engines = array()
     Gear = 0
     GEARRATIOS = array()
@@ -103,6 +117,7 @@ if(first())
     Throttle_Lock = 0
     TrackedPidState = array()
     WS = 0
+    Zoom = 100
     ACTIVATIONS = array()
     ACTIVATIONS[0,string] = "off"
     ACTIVATIONS[1,string] = "on"
@@ -305,6 +320,14 @@ if(first())
     #// MISC \\#
     Engines[1,entity]:updateInfo()
     GEARRATIOS = redGetGearRatios(Gearbox)
+    if(->Seat & ->Cam)
+    {
+        holoCreate(1,Base:toWorld(DRIVERCAMPOS),vec(0),Base:toWorld(ang(0)),vec4(0),"plane")
+        holoParent(1,Base)
+        holoVisible(1, players(), 0)
+        Cam["Parent",entity] = holoEntity(1)
+        Cam["FOV",number] = Zoom
+    }
 
 
 
@@ -339,12 +362,14 @@ elseif(clk("operator_query"))
 {
     timer("operator_query",(Operator) ? (FREQUENCY_OPERATOR_QUERY) : (FREQUENCY_OPERATOR_QUERY >> 1))
     Operator = Seat:driver()
+    if(changed(Operator)) {Cam["Activated",number] = CamActive & Seat:driver()}
 }
 
 
 elseif(clk("steering"))
 {
     timer("steering", FREQUENCY_STEERING)
+    if(Mouse_Steer) {AD = clamp((-Base:bearing(Cam["HitPos",vector]))/30*Last_WS, -1, 1)}
     Steering_Input += clamp(AD-Steering_Input,-INPUTSMOOTHER,INPUTSMOOTHER)
 
     Clutch = Brakes_Applied|(RPM < Powerband[2])
@@ -403,6 +428,18 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
     {
         switch(Key)
         {
+            case "mouse_wheel_down",
+            case "mouse_wheel_up",
+                if(CamActive & Seat:driver())
+                {
+                    local ZoomInc = ((Key=="mouse_wheel_down")-(Key=="mouse_wheel_up"))*10
+                    Zoom = clamp(Zoom+ZoomInc, 10, 300)
+
+                    Cam["Distance", number] = max(clamp(Zoom, 90, 300)-90, 0)
+                    Cam["FOV", number] = clamp(Zoom,10,90)
+                }
+            break
+
             case MilKL_KEYS["BREAKS",string],
                 Brakes_Applied = Pressed
             break
@@ -444,6 +481,10 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
             case MilKL_KEYS["THROTTLE-LOCK-TOGGLE",string],
                 if(Pressed) {Throttle_Lock = !Throttle_Lock hintGunner("Throttle Lock: "+ACTIVATIONS[Throttle_Lock, string]+".")}
+            break
+
+            case MilKL_KEYS["VIEW-CYCLE",string],
+                if(Pressed & Seat:driver()) {CamActive = !CamActive Cam["Activated",number] = CamActive}
             break
         }
     }
