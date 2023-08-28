@@ -395,7 +395,7 @@ elseif(clk("steering"))
         if(R1) {R1:setAng(BaseAng-(SlaveAng/MIDDLESTEERDIVISOR))}
         if(R2) {R2:setAng(BaseAng-SlaveAng)}
 
-        if(!F1:isForzen()) {F1:propFreeze(1) F2:propFreeze(1) R1:propFreeze(1) R2:propFreeze(1)}
+        if(!F1:isFrozen()) {F1:propFreeze(1) F2:propFreeze(1) R1:propFreeze(1) R2:propFreeze(1)}
     }
 
     if(TYPE)
