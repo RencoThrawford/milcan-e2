@@ -11,7 +11,7 @@
 @persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Powerband]:vector4 # MILCAN Outputs
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
-@persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS Safety Started Throttle_Lock TrackSteering WS Zoom]:number # Runtime Globals
+@persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering WS Zoom]:number # Runtime Globals
 @persist [GEARRATIOS TRACKPIDSETTING]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number # Global Globals
 @strict
 #[
@@ -115,6 +115,7 @@ if(first())
     Last_WS = 0
     LeftGear = 1
     Mouse_Steer = 0
+    ParkingBrake = 0
     Powerband = vec4()
     Operator = Seat:driver()
     RightGear = 1
@@ -462,7 +463,8 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["BREAKS",string],
-                Brakes_Applied = Pressed
+                if(Safety & Pressed) {ParkingBrake = !ParkingBrake hintGunner("Parking Brake: "+ACTIVATIONS[ParkingBrake, string]+".")}
+                Brakes_Applied = Pressed|ParkingBrake
             break
 
             case MilKL_KEYS["FORWARD",string],
