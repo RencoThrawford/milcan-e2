@@ -41,5 +41,5 @@ if(first())
 
     #// VERSION \\#
     VERSION = "v0"
-    setName("milMobility "+VERSION)
+    setName("milTurret "+VERSION)
 }
