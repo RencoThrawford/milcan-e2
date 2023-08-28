@@ -54,7 +54,14 @@ if(first())
 {
     #// SETTINGS \\#
     #/ GENERIC \#
-    TYPE = 0
+    #[This setting controls how tracked steering is handled.
+    0 - No control
+    1 - Classic dual clutch
+    2 - Dual transfer case steering
+    3 - Dual gearbox steering
+    4 - Regenerative steering
+    ]#
+    TYPE = 1 # Default: 1
 
     BRAKEFORCE = 10 # Default: 10
 
@@ -303,7 +310,7 @@ if(first())
     Inputs:
         Message [STRING] - Message that will be hinted to the Operator.
     ]#
-    function void hintGunner(Message:string)
+    function void hintOperator(Message:string)
     {
         Operator:vehicle():hintDriver("[milMobility] "+Message, 5.5)
     }
@@ -463,7 +470,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["BREAKS",string],
-                if(Safety & Pressed) {ParkingBrake = !ParkingBrake hintGunner("Parking Brake: "+ACTIVATIONS[ParkingBrake, string]+".")}
+                if(Safety & Pressed) {ParkingBrake = !ParkingBrake hintOperator("Parking Brake: "+ACTIVATIONS[ParkingBrake, string]+".")}
                 Brakes_Applied = Pressed|ParkingBrake
             break
 
@@ -495,7 +502,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["MOUSE-TOGGLE",string],
-                if(Pressed) {Mouse_Steer = !Mouse_Steer hintGunner("Mouse steer: "+ACTIVATIONS[Mouse_Steer, string]+".")}
+                if(Pressed) {Mouse_Steer = !Mouse_Steer hintOperator("Mouse Steer: "+ACTIVATIONS[Mouse_Steer, string]+".")}
             break
 
             case MilKL_KEYS["SAFETY",string],
@@ -503,7 +510,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["THROTTLE-LOCK-TOGGLE",string],
-                if(Pressed) {Throttle_Lock = !Throttle_Lock hintGunner("Throttle Lock: "+ACTIVATIONS[Throttle_Lock, string]+".")}
+                if(Pressed) {Throttle_Lock = !Throttle_Lock hintOperator("Throttle Lock: "+ACTIVATIONS[Throttle_Lock, string]+".")}
             break
 
             case MilKL_KEYS["VIEW-CYCLE",string],
