@@ -2,7 +2,6 @@
 @persist [MilKL_VERSION]:string [MilKL_KEYS]:table
 @model models/props_c17/computer01_keyboard.mdl
 @autoupdate on
-@strict
 #[
 ///// CREDITS \\\\\
 E2 Library By:

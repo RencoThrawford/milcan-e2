@@ -6,7 +6,6 @@
 @persist [AIMERS]:array [CAMREF]:number [VERSION]:string # Misc Global
 @persist [Aimer Zoom]:number # Runtime Globals
 @model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
-@strict
 #[
 ///// CREDITS \\\\\
 E2 By:
