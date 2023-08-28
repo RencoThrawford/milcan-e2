@@ -387,6 +387,12 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 Brakes_Applied = Pressed
             break
 
+            case MilKL_KEYS["FORWARD",string],
+            case MilKL_KEYS["BACKWARD",string],
+                WS = (Key == MilKL_KEYS["FORWARD",string] & Pressed)-(Key == MilKL_KEYS["BACKWARD",string] & Pressed)
+                if(changed(WS)&WS) {Last_WS = WS} # The last direction we were going in.
+            break
+
             case MilKL_KEYS["IGNITION",string],
                 if(Safety) {Started = Pressed Engines:acfActive(Started)}
                 if(Started)
@@ -418,11 +424,6 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
             case MilKL_KEYS["THROTTLE-LOCK-TOGGLE",string],
                 if(Pressed) {Throttle_Lock = !Throttle_Lock hintGunner("Throttle Lock: "+ACTIVATIONS[Throttle_Lock, string]+".")}
-            break
-
-            default,
-                WS = (Key == MilKL_KEYS["FORWARD",string] & Pressed)-(Key == MilKL_KEYS["BACKWARD",string] & Pressed)
-                if(changed(WS)&WS) {Last_WS = WS} # The last direction we were going in.
             break
         }
     }
