@@ -5,7 +5,7 @@
 @persist [Self]:array [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MILCAN Inputs
 @persist [Current_Gun]:entity [Override Weapons_Free]:number # MILCAN Outputs
 @persist [FREQUENCY_TURRET]:number
-@persist [CurrentGun Ready Safety]:number # Runtime Globals
+@persist [FloatingAngles]:array [CurrentGun Ready Safety]:number # Runtime Globals
 @persist [GUNS PARENTS RINGS]:array [GUNSETTINGS]:table # Global Variables
 @trigger [MILCAN]
 @strict
@@ -40,7 +40,7 @@ if(first())
     #// SETTINGS \\#
     # Sets the minimum/maximum traverse angles for each turret.
     local MINIMUMTRAV = array(ang(-10, -180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(-10, -180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
-    local MAXIMUMTRAV = array(ang(15, -180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(15, -180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
+    local MAXIMUMTRAV = array(ang(15, 180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(15, 180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
 
     # Sets the traverse rates for each turret.
     local RATETRAV = array(ang(15, 20, 0), ang(0, 0, 0), ang(15, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(15, 20, 0), ang(0, 0, 0), ang(15, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
@@ -72,6 +72,7 @@ if(first())
 
 
     #// INIT VARIABLES \\#
+    FloatingAngles = array()
     Gunner = noentity()
     GUNS = array(Gun1, Gun2, Gun3, Gun4, Gun5)
     Override = 0
@@ -195,6 +196,27 @@ if(first())
 elseif(clk("turret"))
 {
     timer("turret", FREQUENCY_TURRET)
+    local TargetPos = Ballistic_Solution+Aimpos
+
+    if(Ready)
+    {
+        for(I=1, GUNSETTINGS:count())
+        {
+            local G = GUNSETTINGS[I,array]
+            FloatingAngles[I,angle] = G[1,entity]:milTurretAim(
+                G[3,angle],
+                G[4,angle],
+                FloatingAngles[I,angle],
+                G[5,angle],
+                TargetPos,
+                FREQUENCY_TURRET/1000,
+                G[6,entity],
+                G[7,number],
+                G[8,number],
+                G[9,number]
+            )
+        }
+    }
 }
 
 
@@ -227,7 +249,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case MilKL_KEYS["TURRET-TOGGLE",string],
                 if(Pressed)
                 {
-                    Weapons_Fire = !Weapons_Free
+                    Weapons_Free = !Weapons_Free
                     Gun1Fire=Gun2Fire=Gun3Fire=Gun4Fire=Gun5Fire = 0
 
                     if(Weapons_Free)
