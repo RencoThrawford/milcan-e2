@@ -4,7 +4,7 @@
 @outputs [Gun1Fire Gun2Fire Gun3Fire Gun4Fire Gun5Fire]:number [Reload]:number # Gun Outputs
 @persist [Self]:array [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MILCAN Inputs
 @persist [Current_Gun]:entity [Override Weapons_Free]:number # MILCAN Outputs
-@persist [CurrentGun]:number # Runtime Globals
+@persist [CurrentGun Ready]:number # Runtime Globals
 @persist [GUNS PARENTS RINGS]:array [GUNSETTINGS]:table # Global Variables
 @trigger [MILCAN]
 @strict
@@ -70,6 +70,7 @@ if(first())
     GUNS = array(Gun1, Gun2, Gun3, Gun4, Gun5)
     Override = 0
     PARENTS = array(Parent1, Parent2, Parent3, Parent4, Parent5)
+    Ready = 0
     RINGS = array(Ring1, Ring2, Ring3, Ring4, Ring5)
     Weapons_Free = 0
 
@@ -78,13 +79,14 @@ if(first())
 
     #[Iterates over every gun, creates holos for the gun and ring (if present), and writes to a table with an array:
         [1,entity] - Gun
-        [2,angle]  - Minimum Traverse
-        [3,angle]  - Maximum Traverse
-        [4,angle]  - Traverse Rate
-        [5,angle]  - Ring/Gun Parent
-        [6,number] - Gun Hologram Index
-        [7,number] - Ring Hologram Index
-        [8,number] - Ignore Ring
+        [2,entity] - Ring
+        [3,angle]  - Minimum Traverse
+        [4,angle]  - Maximum Traverse
+        [5,angle]  - Traverse Rate
+        [6,angle]  - Ring/Gun Parent
+        [7,number] - Gun Hologram Index
+        [8,number] - Ring Hologram Index
+        [9,number] - Ignore Ring
     ]#
     local INDEX = 0
     GUNSETTINGS = table()
@@ -94,12 +96,13 @@ if(first())
         {
             local Parent = PARENTS[I,entity] ? PARENTS[I,entity] : entity()
             local GunHolo = 0
+            local Ring = RINGS[I,entity]
             local RingHolo = 0
             local Traverse = milTurretFormat(MINIMUMTRAV[I,angle], MAXIMUMTRAV[I,angle])
             local Ignore = IGNOREHOLOS[I,number]
             local Players = players()
 
-            if(RINGS[I,entity] & !(IGNOREHOLOS[I,number] > 0))
+            if(Ring:isValid() & !(IGNOREHOLOS[I,number] > 0))
             {
                 holoCreate(INDEX, RINGS[I,entity]:toWorld(RINGOFFSETPOS[I,vector]), vec(0), RINGS[I,entity]:toWorld(RINGOFFSETANG[I,angle]):setRoll(0), vec4(0), "plane")
                 holoParent(INDEX, Parent)
@@ -118,6 +121,7 @@ if(first())
             GUNSETTINGS:pushArray(
                 array(
                     G,
+                    Ring,
                     Traverse[1,angle],
                     Traverse[2,angle],
                     RATETRAV[I,angle],
@@ -178,6 +182,37 @@ if(first())
     #// VERSION \\#
     VERSION = "v0"
     setName("milTurret "+VERSION)
+}
+
+
+
+elseif(Gunner:isValid()&(!Ready))
+{
+    # A regular for loop beacuse foreach simply dosent work.
+    for(I=1, GUNSETTINGS:count())
+    {
+        local S = GUNSETTINGS[I,array]
+        S[1,entity]:parentTo(holoEntity(S[7,number]))
+        if(!S[9,number]) {S[2,entity]:parentTo(holoEntity(S[8,number]))}
+    }
+
+    Ready = 1
+    hintGunner("Finished parenting turret(s)!")
+}
+
+
+
+event removed(Resetting:number)
+{
+    if(Ready & Resetting)
+    {
+        for(I=1, GUNSETTINGS:count())
+        {
+            local S = GUNSETTINGS[I,array]
+            S[1,entity]:deparent()
+            if(!S[9,number]) {S[2,entity]:deparent()}
+        }
+    }
 }
 
 
