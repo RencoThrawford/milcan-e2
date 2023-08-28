@@ -79,6 +79,7 @@ if(first())
     PARENTS = array(Parent1, Parent2, Parent3, Parent4, Parent5)
     Ready = 0
     RINGS = array(Ring1, Ring2, Ring3, Ring4, Ring5)
+    Safety = 0
     Weapons_Free = 0
 
     CurrentGun = 1
@@ -216,6 +217,18 @@ elseif(clk("turret"))
                 G[9,number]
             )
         }
+
+        if(Gunner:keyAttack1())
+        {
+            local Fire = Current_Gun:milTurretInterlock(TargetPos, Safety)
+
+            Gun1Fire = Fire & (CurrentGun == 1)
+            Gun2Fire = Fire & (CurrentGun == 2)
+            Gun3Fire = Fire & (CurrentGun == 3)
+            Gun4Fire = Fire & (CurrentGun == 4)
+            Gun5Fire = Fire & (CurrentGun == 5)
+        }
+        else {Gun1Fire=Gun2Fire=Gun3Fire=Gun4Fire=Gun5Fire = 0}
     }
 }
 
