@@ -7,6 +7,7 @@
 @outputs [LeftGear RightGear]:number # Dual Tranny Steering Outputs
 @outputs [LeftClutch RightClutch LeftBrake RightBrake]:number # Tank Steering Break/Clutch Outputs
 @outputs [LeftLatch CrossLatch RightLatch]:number # Tank Steering Latch Outputs
+@persist [Self]:array # MILCAN Inputs
 @persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Powerband]:vector4 # MILCAN Outputs
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
@@ -120,6 +121,7 @@ if(first())
     SLAVEUSE = (F1:isValid()|F2:isValid()|R1:isValid()|R2:isValid())
     Safety = 0
     Started = 0
+    Self = ->MILCAN ? array() : Base:getConnectedEntities()
     Steering_Input = 0
     Throttle = 0
     Throttle_Lock = 0
@@ -472,7 +474,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed Engines:acfActive(Started)}
+                if(Safety) {Started = Pressed Engines:acfActive(Started) Base:propFreeze(!Started) foreach(_, E:entity = Self) {if(E:redCheckSphericalWheel()) {E:propFreeze(!Started)}}}
                 if(Started)
                 {
                     timer("gearing", FREQUENCY_GEARING)
