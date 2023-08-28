@@ -7,12 +7,13 @@
 @outputs [LeftGear RightGear]:number # Dual Tranny Steering Outputs
 @outputs [LeftClutch RightClutch LeftBrake RightBrake]:number # Tank Steering Break/Clutch Outputs
 @outputs [LeftLatch CrossLatch RightLatch]:number # Tank Steering Latch Outputs
-@persist [Self]:array # MILCAN Inputs
-@persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Powerband]:vector4 # MILCAN Outputs
+@persist [Self]:array [Gunner]:entity [Aimpos]:vector # MILCAN Inputs
+@persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Transmission_Mode]:string [Powerband]:vector4 # MILCAN Outputs
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
 @persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering WS Zoom]:number # Runtime Globals
-@persist [GEARRATIOS TRACKPIDSETTING]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number # Global Globals
+@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number # Global Globals
+@trigger [MSGBUS]
 @strict
 #[
 ///// CREDITS \\\\\
@@ -127,12 +128,17 @@ if(first())
     Operator = Seat:driver()
     RightGear = 1
     SLAVEUSE = (F1:isValid()|F2:isValid()|R1:isValid()|R2:isValid())
+    RPM = 0
     Safety = 0
     Started = 0
     Self = ->MILCAN ? array() : Base:getConnectedEntities()
     Steering_Input = 0
     Throttle = 0
     Throttle_Lock = 0
+    TRANSMISSION_MODES = array("FORWARD")
+    TRANSMISSION_MODES[0, string] = "NEUTRAL"
+    TRANSMISSION_MODES[-1, string] = "REVERSE"
+    Transmission_Mode = "NEUTRAL"
     TrackedPidState = array()
     WS = 0
     Zoom = 100
@@ -333,6 +339,35 @@ if(first())
         Powerband = vec4(This:acfIdleRPM(),This:acfPowerbandMin(),This:acfPowerbandMax(),This:acfRedline())
     }
 
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Aimpos = MILCAN["AIMPOS", vector]
+            Gunner = MILCAN["GUNNER", entity]
+            Self   = MILCAN["SELF", array]
+        }
+    }
+
+    #[Outputs everything to the bus.
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN)
+        {
+            MILCAN["ENGINES", array] = Engines
+            MILCAN["DRIVER", entity] = Operator
+            MILCAN["BRAKES_APPLIED", number] = Brakes_Applied
+            MILCAN["MOUSE_STEER", number] = Mouse_Steer
+            MILCAN["RPM", number] = RPM
+            MILCAN["STEERING_INPUT", number] = Steering_Input
+            MILCAN["TRANSMISSION_MODE", string] = Transmission_Mode
+            MILCAN["POWERBAND", vector4] = Powerband
+        }
+    }
+
 
 
     #// MISC \\#
@@ -346,6 +381,8 @@ if(first())
         Cam["Parent",entity] = holoEntity(1)
         Cam["FOV",number] = Zoom
     }
+    milCANIn()
+    milCANOut()
 
 
 
@@ -373,13 +410,14 @@ elseif(clk("misc"))
 {
     timer("misc", FREQUENCY_MISC)
     Throttle = (WS|Throttle_Lock)*100
+    milCANOut()
 }
 
 
 elseif(clk("operator_query"))
 {
     timer("operator_query",(Operator) ? (FREQUENCY_OPERATOR_QUERY) : (FREQUENCY_OPERATOR_QUERY >> 1))
-    Operator = Seat:driver()
+    Operator = Seat:driver() ? Seat:driver() : Gunner
     if(changed(Operator)) {Cam["Activated",number] = CamActive & Seat:driver()}
 }
 
@@ -387,7 +425,7 @@ elseif(clk("operator_query"))
 elseif(clk("steering"))
 {
     timer("steering", FREQUENCY_STEERING)
-    if(Mouse_Steer) {AD = clamp((-Base:bearing(Cam["HitPos",vector]))/MAXSTEERANGLE*Last_WS, -1, 1)}
+    if(Mouse_Steer) {AD = clamp((-Base:bearing(Seat:driver() ? Cam["HitPos",vector] : Aimpos))/MAXSTEERANGLE*Last_WS, -1, 1)}
     Steering_Input += clamp(AD-Steering_Input,-INPUTSMOOTHER,INPUTSMOOTHER)
 
     Clutch = Brakes_Applied|(RPM < Powerband[2])
@@ -477,7 +515,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case MilKL_KEYS["FORWARD",string],
             case MilKL_KEYS["BACKWARD",string],
                 WS = (Key == MilKL_KEYS["FORWARD",string] & Pressed)-(Key == MilKL_KEYS["BACKWARD",string] & Pressed)
-                if(changed(WS)&WS) {Last_WS = WS} # The last direction we were going in.
+                if(changed(WS)&WS) {Last_WS = WS Transmission_Mode = TRANSMISSION_MODES[Last_WS, string]} # The last direction we were going in.
             break
 
             case MilKL_KEYS["IGNITION",string],
@@ -519,3 +557,8 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
         }
     }
 }
+
+
+
+# Wow this is stupid.
+milCANIn()
