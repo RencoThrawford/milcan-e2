@@ -420,7 +420,7 @@ elseif(clk("steering"))
 
         if(AD | TrackSteering)
         {
-            if(Brakes_Applied)
+            if(Brakes_Applied & inrange(TYPE, 2, 4))
             {
                 LeftClutch=RightClutch = (TrackSteering/4) + (RPM < Powerband[2])
                 LeftBrake=RightBrake=LeftLatch=RightLatch = inrange(TrackSteering, -0.125, 0.125)
