@@ -4,7 +4,8 @@
 @outputs [Gun1Fire Gun2Fire Gun3Fire Gun4Fire Gun5Fire]:number [Reload]:number # Gun Outputs
 @persist [Self]:array [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MILCAN Inputs
 @persist [Current_Gun]:entity [Override Weapons_Free]:number # MILCAN Outputs
-@persist [CurrentGun Ready]:number # Runtime Globals
+@persist [FREQUENCY_TURRET]:number
+@persist [CurrentGun Ready Safety]:number # Runtime Globals
 @persist [GUNS PARENTS RINGS]:array [GUNSETTINGS]:table # Global Variables
 @trigger [MILCAN]
 @strict
@@ -56,6 +57,11 @@ if(first())
     # Ignores creating/parenting/using holograms.
     # 0 - Ignore None (Full Turret), 1 - Ignore Turret Ring (Casemates), 2 - Ignore All (Coax/RWS)
     local IGNOREHOLOS = array(0, 0, 0, 0, 0) # Default: array(0, 0, 0, 0, 0)
+
+
+    #/ FREQUENCIES \#
+    # You really shouln't mess with these.
+    FREQUENCY_TURRET = 50 # Default: 50 Moves all the turrets. Ideally equal to optics manual refresh rate.
 
 
 
@@ -186,6 +192,12 @@ if(first())
 
 
 
+elseif(clk("turret"))
+{
+    timer("turret", FREQUENCY_TURRET)
+}
+
+
 elseif(Gunner:isValid()&(!Ready))
 {
     # A regular for loop beacuse foreach simply dosent work.
@@ -200,6 +212,38 @@ elseif(Gunner:isValid()&(!Ready))
     hintGunner("Finished parenting turret(s)!")
 }
 
+
+
+event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
+{
+    if(Keyer == Gunner & !Gunner:isTyping())
+    {
+        switch(Key)
+        {
+            case MilKL_KEYS["SAFETY",string],
+                Safety = Pressed
+            break
+
+            case MilKL_KEYS["TURRET-TOGGLE",string],
+                if(Pressed)
+                {
+                    Weapons_Fire = !Weapons_Free
+                    Gun1Fire=Gun2Fire=Gun3Fire=Gun4Fire=Gun5Fire = 0
+
+                    if(Weapons_Free)
+                    {
+                        timer("turret", FREQUENCY_TURRET)
+                    }
+                    else{stoptimer("turret")}
+                }
+            break
+
+            case MilKL_KEYS["WEAPON-CYCLE",string],
+                if(Safety) {Reload = Pressed}
+            break
+        }
+    }
+}
 
 
 event removed(Resetting:number)
