@@ -20,10 +20,43 @@ E2 By:
 #///// FUNCTIONS \\\\\#
 #// PRIVATE \\#
 #// PUBLIC \\#
+#[No clue who made this, works pretty good!
+Inputs:
+    This [ENTITY] - The aim Entity.
+    Min  [ANGLE] - Minimum traverse angles.
+    Max  [ANGLE] - Maximum traverse angles.
+    FloatingAngle [ANGLE] - Feed the last output of this function here.
+    DegreesPerSecond [ANGLE] - Traverse rate
+    Aimpos      [VECTOR] - The aimpos!
+    Timestep    [NUMBER] - Miliseconds divide by 1000.
+    Parent      [ENTITY] - Where movement will be relative to.
+    GunIndex    [NUMBER] - Index of the gun's hologram.
+    RingIndex   [NUMBER] - Index of the turret ring's hologram.
+    IgnoreHoloM [NUMBER] - Set to 0 for a regular turret, 1 For casemate, 2 For Coax.
+Output:
+]#
+function angle entity:milTurretAim(Min:angle,Max:angle,FloatingAngle:angle,DegreesPerSecond:angle,Aimpos:vector,Timestep:number,Parent:entity,GunIndex:number,RingIndex:number,IgnoreHoloM:number)
+{
+    if(IgnoreHoloM!=2)
+    {
+        local GunPos = This:massCenter()
+        local Speed = Timestep * DegreesPerSecond
+        local AngleInput = clamp(-heading(GunPos,Parent:toWorld(FloatingAngle),Aimpos),-Speed,Speed)
+        FloatingAngle = FloatingAngle:rotateAroundAxis(FloatingAngle:up(),AngleInput[2])
+        FloatingAngle = FloatingAngle:rotateAroundAxis(FloatingAngle:right(),-AngleInput[1])
+        FloatingAngle = clamp(FloatingAngle,Min,Max)
+        local LocalAng = Parent:toWorld(FloatingAngle)
+
+        if(IgnoreHoloM != 1) {holoAng(RingIndex,Parent:toWorld(ang(0,LocalAng:yaw(),0)+ang(0,Parent:angles():yaw()*-1,0)))}
+        holoAng(GunIndex,LocalAng)
+    }
+
+    return FloatingAngle
+}
 
 
 
 #///// MISC \\\\\#
 #// VERSION \\#
-MilOL_VERSION = "v0"
+MilTULib_VERSION = "v0"
 print(_HUD_PRINTCONSOLE,"["+entity():getName()+"] Loaded milTurretLib: "+MilTULib_VERSION)
