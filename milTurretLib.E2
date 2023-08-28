@@ -21,6 +21,22 @@ E2 By:
 #///// FUNCTIONS \\\\\#
 #// PRIVATE \\#
 #// PUBLIC \\#
+#[Very basic fire interlock.
+Inputs:
+    This [ENTITY] - Weapon to check.
+    Target [VECTOR] - Target Position
+    Override [NUMBER] - Ignore Interlock
+Return:
+    [NUMBER] - Firing or not.
+]#
+function number entity:milTurretInterlock(Target:vector,Override:number)
+{
+    local Fire = 0
+    if(Override|!This:acfMagRounds()) {Fire++}
+    else { local MinHeading = This:acfIsGun() ? ang(This:acfSpread()/2) : ang(2) if(This:heading(Target) < MinHeading) {Fire++}}
+    return Fire
+}
+
 #[No clue who made this, works pretty good!
 Inputs:
     This [ENTITY] - The aim Entity.
