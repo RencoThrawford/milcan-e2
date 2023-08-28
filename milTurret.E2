@@ -2,6 +2,9 @@
 @inputs [MILCAN]:table # Generic Input
 @inputs [Gun1 Gun2 Gun3 Gun4 Gun5]:entity [Ring1 Ring2 Ring3 Ring4 Ring5]:entity [Parent1 Parent2 Parent3 Parent4 Parent5]:entity # Turret Inputs
 @outputs [Gun1Fire Gun2Fire Gun3Fire Gun4Fire Gun5Fire]:number [Reload]:number # Gun Outputs
+@persist [Self]:array [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MILCAN Inputs
+@persist [Current_Gun]:entity [Override Weapons_Free]:number # MILCAN Outputs
+@persist [CurrentGun]:number # Runtime Globals
 @persist [GUNS PARENTS RINGS]:array [GUNSETTINGS]:table # Global Variables
 @trigger [MILCAN]
 @strict
@@ -63,9 +66,15 @@ if(first())
 
 
     #// INIT VARIABLES \\#
+    Gunner = noentity()
     GUNS = array(Gun1, Gun2, Gun3, Gun4, Gun5)
+    Override = 0
     PARENTS = array(Parent1, Parent2, Parent3, Parent4, Parent5)
     RINGS = array(Ring1, Ring2, Ring3, Ring4, Ring5)
+    Weapons_Free = 0
+
+    CurrentGun = 1
+    Current_Gun = GUNS[CurrentGun,entity]
 
     #[Iterates over every gun, creates holos for the gun and ring (if present), and writes to a table with an array:
         [1,entity] - Gun
@@ -122,7 +131,54 @@ if(first())
 
 
 
+    #// FUNCTIONS \\#
+    #[Notifies the Gunner via a hint.
+    Inputs:
+        Message [STRING] - Message that will be hinted to the Gunner.
+    ]#
+    function void hintGunner(Message:string)
+    {
+        Gunner:vehicle():hintDriver("[milTurret] "+Message, 5.5)
+    }
+
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Self   = MILCAN["SELF",array]
+            Gunner = MILCAN["GUNNER",entity]
+            Aimpos = MILCAN["AIMPOS",vector]
+            Ballistic_Solution = MILCAN["BALLISITC_SOLUTION",vector]
+        }
+    }
+
+    #[Outputs everything to the bus.
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN)
+        {
+            MILCAN["MAIN_GUN_SELECTED",entity] = Current_Gun
+            MILCAN["WEAPONS_OVERRIDE",number]  = Override
+            MILCAN["WEAPONS_FREE",number]      = Weapons_Free
+        }
+    }
+
+
+
+    #// MISC \\#
+    milCANIn()
+    milCANOut()
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milTurret "+VERSION)
 }
+
+
+
+milCANIn()
