@@ -32,24 +32,21 @@ Inputs:
     Parent      [ENTITY] - Where movement will be relative to.
     GunIndex    [NUMBER] - Index of the gun's hologram.
     RingIndex   [NUMBER] - Index of the turret ring's hologram.
-    IgnoreHoloM [NUMBER] - Set to 0 for a regular turret, 1 For casemate, 2 For Coax.
+    IgnoreHoloM [NUMBER] - Set to 0 for a regular turret, 1 For casemate
 Output:
 ]#
 function angle entity:milTurretAim(Min:angle,Max:angle,FloatingAngle:angle,DegreesPerSecond:angle,Aimpos:vector,Timestep:number,Parent:entity,GunIndex:number,RingIndex:number,IgnoreHoloM:number)
 {
-    if(IgnoreHoloM!=2)
-    {
-        local GunPos = This:massCenter()
-        local Speed = Timestep * DegreesPerSecond
-        local AngleInput = clamp(-heading(GunPos,Parent:toWorld(FloatingAngle),Aimpos),-Speed,Speed)
-        FloatingAngle = FloatingAngle:rotateAroundAxis(FloatingAngle:up(),AngleInput[2])
-        FloatingAngle = FloatingAngle:rotateAroundAxis(FloatingAngle:right(),-AngleInput[1])
-        FloatingAngle = clamp(FloatingAngle,Min,Max)
-        local LocalAng = Parent:toWorld(FloatingAngle)
+    local GunPos = This:massCenter()
+    local Speed = Timestep * DegreesPerSecond
+    local AngleInput = clamp(-heading(GunPos,Parent:toWorld(FloatingAngle),Aimpos),-Speed,Speed)
+    FloatingAngle = FloatingAngle:rotateAroundAxis(FloatingAngle:up(),AngleInput[2])
+    FloatingAngle = FloatingAngle:rotateAroundAxis(FloatingAngle:right(),-AngleInput[1])
+    FloatingAngle = clamp(FloatingAngle,Min,Max)
+    local LocalAng = Parent:toWorld(FloatingAngle)
 
-        if(IgnoreHoloM != 1) {holoAng(RingIndex,Parent:toWorld(ang(0,LocalAng:yaw(),0)+ang(0,Parent:angles():yaw()*-1,0)))}
-        holoAng(GunIndex,LocalAng)
-    }
+    if(IgnoreHoloM != 1) {holoAng(RingIndex,Parent:toWorld(ang(0,LocalAng:yaw(),0)+ang(0,Parent:angles():yaw()*-1,0)))}
+    holoAng(GunIndex,LocalAng)
 
     return FloatingAngle
 }
