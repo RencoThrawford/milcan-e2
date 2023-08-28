@@ -97,12 +97,13 @@ if(first())
             local RingHolo = 0
             local Traverse = milTurretFormat(MINIMUMTRAV[I,angle], MAXIMUMTRAV[I,angle])
             local Ignore = IGNOREHOLOS[I,number]
+            local Players = players()
 
             if(RINGS[I,entity] & !(IGNOREHOLOS[I,number] > 0))
             {
                 holoCreate(INDEX, RINGS[I,entity]:toWorld(RINGOFFSETPOS[I,vector]), vec(0), RINGS[I,entity]:toWorld(RINGOFFSETANG[I,angle]):setRoll(0), vec4(0), "plane")
                 holoParent(INDEX, Parent)
-                if(DEBUG) {holoModel(INDEX, "models/sprops/misc/origin.mdl") holoScale(INDEX, vec(1)) holoColor(INDEX, vec4(255))}
+                if(DEBUG) {holoModel(INDEX, "models/sprops/misc/origin.mdl") holoScale(INDEX, vec(1)) holoColor(INDEX, vec4(255))} else{holoVisible(INDEX, Players, 0)}
                 RingHolo = INDEX
                 INDEX++
             }
@@ -110,7 +111,7 @@ if(first())
 
             holoCreate(INDEX, G:toWorld(GUNOFFSETPOS[I,vector]), vec(0), G:toWorld(GUNOFFSETANG[I,angle]):setRoll(0), vec4(0), "plane")
             if(Ignore) {holoParent(INDEX, Parent)} else{holoParent(INDEX, RingHolo)}
-            if(DEBUG) {holoModel(INDEX, "models/sprops/misc/origin.mdl") holoScale(INDEX, vec(1)) holoColor(INDEX, vec4(255))}
+            if(DEBUG) {holoModel(INDEX, "models/sprops/misc/origin.mdl") holoScale(INDEX, vec(1)) holoColor(INDEX, vec4(255))} else{holoVisible(INDEX, Players, 0)}
             GunHolo = INDEX
             INDEX++
 
