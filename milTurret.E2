@@ -1,5 +1,8 @@
 @name milTurret
-@inputs [MILCAN]:table # Generic Inputs
+@inputs [MILCAN]:table # Generic Input
+@inputs [Gun1 Gun2 Gun3 Gun4 Gun5]:entity [Ring1 Ring2 Ring3 Ring4 Ring5]:entity [Parent1 Parent2 Parent3 Parent4 Parent5]:entity # Turret Inputs
+@outputs [Gun1Fire Gun2Fire Gun3Fire Gun4Fire Gun5Fire]:number [Reload]:number # Gun Outputs
+@persist [GUNS PARENTS RINGS]:array [GUNSETTINGS]:table # Global Variables
 @trigger [MILCAN]
 @strict
 #[
@@ -31,11 +34,91 @@ if(duped()|dupefinished()) {reset()}
 if(first())
 {
     #// SETTINGS \\#
+    # Sets the minimum/maximum traverse angles for each turret.
+    local MINIMUMTRAV = array(ang(-10, -180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(-10, -180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
+    local MAXIMUMTRAV = array(ang(15, -180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(15, -180, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
+
+    # Sets the traverse rates for each turret.
+    local RATETRAV = array(ang(15, 20, 0), ang(0, 0, 0), ang(15, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(15, 20, 0), ang(0, 0, 0), ang(15, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
+
+    # Unhides holograms so you may position them correctly.
+    local DEBUG = 1 # Default: 0
+
+    # Offset positions/angles; enable debug mode to see the hologram references.
+    GUNOFFSETPOS = array(vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0)) # Default: array(vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0))
+    GUNOFFSETANG = array(ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
+    RINGOFFSETPOS = array(vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0)) # Default: array(vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0))
+    RINGOFFSETANG = array(ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
+
+    # Ignores creating/parenting/using holograms.
+    # 0 - Ignore None (Full Turret), 1 - Ignore Turret Ring (Casemates), 2 - Ignore All (Coax/RWS)
+    local IGNOREHOLOS = array(0, 0, 0, 0, 0) # Default: array(0, 0, 0, 0, 0)
 
 
 
     #// LIBRARIES \\#
     #include "milKeysLib"
+    #include "milTurretLib"
+
+
+
+    #// INIT VARIABLES \\#
+    GUNS = array(Gun1, Gun2, Gun3, Gun4, Gun5)
+    PARENTS = array(Parent1, Parent2, Parent3, Parent4, Parent5)
+    RINGS = array(Ring1, Ring2, Ring3, Ring4, Ring5)
+
+    #[Iterates over every gun, creates holos for the gun and ring (if present), and writes to a table with an array:
+        [1,entity] - Gun
+        [2,angle]  - Minimum Traverse
+        [3,angle]  - Maximum Traverse
+        [4,angle]  - Traverse Rate
+        [5,angle]  - Ring/Gun Parent
+        [6,number] - Gun Hologram Index
+        [7,number] - Ring Hologram Index
+        [8,number] - Ignore Ring
+    ]#
+    local INDEX = 0
+    GUNSETTINGS = table()
+    foreach(I, G:entity = GUNS)
+    {
+        if(G:isValid() & (IGNOREHOLOS[I,number] != 2))
+        {
+            local Parent = PARENTS[I,entity] ? PARENTS[I,entity] : entity()
+            local GunHolo = 0
+            local RingHolo = 0
+            local Traverse = milTurretFormat(MINIMUMTRAV[I,angle], MAXIMUMTRAV[I,angle])
+            local Ignore = IGNOREHOLOS[I,number]
+
+            if(RINGS[I,entity] & !(IGNOREHOLOS[I,number] > 0))
+            {
+                holoCreate(INDEX, RINGS[I,entity]:toWorld(RINGOFFSETPOS[I,vector]), vec(0), RINGS[I,entity]:toWorld(RINGOFFSETANG[I,angle]):setRoll(0), vec4(0), "plane")
+                holoParent(INDEX, Parent)
+                if(DEBUG) {holoModel(INDEX, "models/sprops/misc/origin.mdl") holoScale(INDEX, vec(1)) holoColor(INDEX, vec4(255))}
+                RingHolo = INDEX
+                INDEX++
+            }
+            else{Ignore = 1}
+
+            holoCreate(INDEX, G:toWorld(GUNOFFSETPOS[I,vector]), vec(0), G:toWorld(GUNOFFSETANG[I,angle]):setRoll(0), vec4(0), "plane")
+            if(Ignore) {holoParent(INDEX, Parent)} else{holoParent(INDEX, RingHolo)}
+            if(DEBUG) {holoModel(INDEX, "models/sprops/misc/origin.mdl") holoScale(INDEX, vec(1)) holoColor(INDEX, vec4(255))}
+            GunHolo = INDEX
+            INDEX++
+
+            GUNSETTINGS:pushArray(
+                array(
+                    G,
+                    Traverse[1,angle],
+                    Traverse[2,angle],
+                    RATETRAV[I,angle],
+                    Parent,
+                    GunHolo,
+                    RingHolo,
+                    Ignore
+                )
+            )
+        }
+    }
 
 
 
