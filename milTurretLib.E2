@@ -1,6 +1,5 @@
 @name milTurretLib
 @persist [MilTULib_VERSION]:string # Misc
-@strict
 #[
 ///// CREDITS \\\\\
 E2 By:
