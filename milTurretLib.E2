@@ -4,8 +4,9 @@
 #[
 ///// CREDITS \\\\\
 E2 By:
+    Red - Some Functions
     Renco - Nearly Everything
-    Somebody - ???
+    ??? - milTurretAim()
 ]#
 
 
@@ -49,6 +50,25 @@ function angle entity:milTurretAim(Min:angle,Max:angle,FloatingAngle:angle,Degre
     holoAng(GunIndex,LocalAng)
 
     return FloatingAngle
+}
+
+#[A small function by Red, formats minimum and maximum angles.
+Inputs:
+    Min [ANGLE] - The minimum traverse angles
+    Max [ANGLE] - The maximum traverse angles
+Return:
+    [ARRAY] - Formatter traverse values:
+        [1,ANGLE] - Minimum Traverse
+        [2,ANGLE] - Maximum Traverse
+]#
+function array milTurretFormat(Min:angle,Max:angle)
+{
+    local MinP = min(Min[1],Max[1])
+    local MinY = min(Min[2],Max[2])
+    local MaxP = max(Min[1],Max[1])
+    local MaxY = max(Min[2],Max[2])
+
+    return array(ang(-MaxP,MinY,0),ang(-MinP,MaxY,0))
 }
 
 
