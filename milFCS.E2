@@ -25,7 +25,17 @@ v1 (2023-08-29):
 
 ///// MILCAN \\\\\
 // MILCAN INPUTS \\
+Current_Gun "MAIN_GUN_SELECTED" [ENTITY] - The currently selected Gun.
+Target_Pos "AIMPOS" [VECTOR] - The position we're aiming at.
+Target_Vel "TARGET_SPEED" [VECTOR] - The velocity of the thing we're aiming at.
+Current_Vel "VELOCITY" [VECTOR] - Our current velocity
+Range "RANGE" [NUMBER] - Range to our target.
+Weapons_Free "WEAPONS_FREE" [NUMBER] - Turret unlocked?
+
+
 // MILCAN OUTPUTS \\
+Solution MAIN_GUN_SELECTED_BALLISTIC_SOLUTION" [VECTOR] - Position offset from aimpos to correct for ballistics.
+Flight_Time MAIN_GUN_SELECTED_FLIGHT_TIME [NUMBER] - Flight time of the current projectile to target.
 ]#
 
 

@@ -22,7 +22,8 @@ v1 (2023-08-29):
 
 ///// MILCAN \\\\\
 // MILCAN INPUTS \\
-// MILCAN OUTPUTS \\
+Breaks_Applied BREAKS_APPLIED" [NUMBER] - Used for lights.
+Transmission_Mode TRANSMISSION_MODE" [STRING] - Also used for lights
 ]#
 
 
