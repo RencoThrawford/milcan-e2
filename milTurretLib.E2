@@ -92,6 +92,28 @@ function array milTurretFormat(Min:angle,Max:angle)
     return array(ang(-MaxP,MinY,0),ang(-MinP,MaxY,0))
 }
 
+#[An extremely simple traverse sound volume thing.
+Inputs:
+    This [ENTITY]       - The Gun.
+    SoundIndex [STRING] - The index of the sound to change volume for.
+    Aimpos [VECTOR]     - Where the gun is going to point.
+]#
+function void entity:renHPTLTraverseSound(SoundIndex:string,Aimpos:vector)
+{
+    soundVolume(SoundIndex, clamp(abs(vec(This:heading(Aimpos)):length())/5, 0, 0.75), 0.5)
+}
+
+#[An extremely simple traverse sound volume thing.
+Inputs:
+    This [ENTITY]       - The Gun.
+    SoundIndex [STRING] - The index of the sound to change volume for.
+    Aimpos [VECTOR]     - Where the gun is going to point.
+]#
+function void entity:renHPTLTraverseSound(SoundIndex:number,Aimpos:vector)
+{
+    soundVolume(SoundIndex, clamp(abs(vec(This:heading(Aimpos)):length())/5, 0, 0.75), 0.5)
+}
+
 
 
 #///// MISC \\\\\#
