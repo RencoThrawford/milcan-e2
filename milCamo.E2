@@ -31,6 +31,29 @@ v0 (2023-08-29):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// FUNCTIONS \\#
+    #[Hints either the Gunner (if present) or the Owner a message.
+    Inputs:
+        Message [STRING] - The message that will be hinted to whoever.
+    ]#
+    function void hintOperator(Message:string)
+    {
+        if(Operator:isPlayer()) {Operator:vehicle():hintDriver("[milCamo] "+Message, 5.5)}
+        else{hint("[milCamo] "+Message, 5.5)}
+    }
+
+    #[Prints a message to either the Gunner (if presnet) or the Owner a message.
+    Inputs:
+        Message [STRING] - The message that will be printed.
+    ]#
+    function void tellOperator(Message:string)
+    {
+        if(Operator:isPlayer()) {Operator:vehicle():printDriver("[milCamo] "+Message)}
+        else{print("[milCamo] "+Message)}
+    }
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milCamo "+VERSION)
