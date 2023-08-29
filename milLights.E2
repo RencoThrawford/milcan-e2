@@ -1,5 +1,6 @@
 @name milLights
 @inputs [MILCAN]:table # Normal Inputs
+@persist [Breaks_Applied]:number [Transmission_Mode]:string # MILCAN Inputs
 @persist [VERSION]:string # Global Globals
 @trigger [MILCAN]
 @model models/sprops/cuboids/height06/size_1/cube_6x6x6.mdl
@@ -27,7 +28,30 @@ v0 (2023-08-29):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// FUNCTIONS \\#
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Breaks_Applied    = MILCAN["BREAKS_APPLIED",number]
+            Transmission_Mode = MILCAN["TRANSMISSION_MODE",string]
+        }
+    }
+
+
+
+    #// MISC \\#
+    milCANIn()
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milLights "+VERSION)
 }
+
+
+
+milCANIn()
