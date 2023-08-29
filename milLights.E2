@@ -1,5 +1,5 @@
 @name milLights
-@inputs [MILCAN]:table # Normal Inputs
+@inputs [MILCAN]:table [Light Plate]:entity [Lights Plates]:array # Normal Inputs
 @persist [Breaks_Applied]:number [Transmission_Mode]:string # MILCAN Inputs
 @persist [BREAKLIGHTINDEXES BREAKLIGHTS REVERSELIGHTSINDEXES REVERSELIGHTS]:array [SERIALNUMBER]:number [VERSION]:string # Global Globals
 @trigger [MILCAN]
@@ -182,6 +182,9 @@ if(first())
 
 
     #// MISC \\#
+    local Index = 0
+    foreach(_, L:entity = Lights:add(array(entity(), Light))) {L:createLights(Index)}
+    foreach(_, P:entity = Plates:add(array(entity(), Plate))) {P:createNumbers(Index)}
     milCANIn()
 
 
