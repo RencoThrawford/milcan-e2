@@ -98,7 +98,7 @@ Inputs:
     SoundIndex [STRING] - The index of the sound to change volume for.
     Aimpos     [VECTOR] - Where the gun is going to point.
 ]#
-function void entity:renHPTLTraverseSound(SoundIndex:string,Aimpos:vector)
+function void entity:milTurretTraverseSound(SoundIndex:string,Aimpos:vector)
 {
     soundVolume(SoundIndex, clamp(abs(vec(This:heading(Aimpos)):length())/5, 0, 0.75), 0.5)
 }
@@ -109,7 +109,7 @@ Inputs:
     SoundIndex [NUMBER] - The index of the sound to change volume for.
     Aimpos     [VECTOR] - Where the gun is going to point.
 ]#
-function void entity:renHPTLTraverseSound(SoundIndex:number,Aimpos:vector)
+function void entity:milTurretTraverseSound(SoundIndex:number,Aimpos:vector)
 {
     soundVolume(SoundIndex, clamp(abs(vec(This:heading(Aimpos)):length())/5, 0, 0.75), 0.5)
 }
