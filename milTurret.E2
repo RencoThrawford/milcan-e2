@@ -59,6 +59,11 @@ if(first())
     local IGNOREHOLOS = array(0, 0, 0, 0, 0) # Default: array(0, 0, 0, 0, 0)
 
 
+    #/ SOUND \#
+    # The sounds of the turret(s) traversing. Only used if ignoreholos is != 2!
+    local TRAVERSESOUNDS = array("acf_extra/turret/cannon_turn_loop_1.wav", "", "", "", "") # Default: array("acf_extra/turret/cannon_turn_loop_1.wav", "", "", "", "")
+
+
     #/ FREQUENCIES \#
     # You really shouln't mess with these.
     FREQUENCY_TURRET = 50 # Default: 50 Moves all the turrets. Ideally equal to optics manual refresh rate.
@@ -96,6 +101,7 @@ if(first())
         [7,number] - Gun Hologram Index
         [8,number] - Ring Hologram Index
         [9,number] - Ignore Ring
+        [10,string] - Traverse Sound
     ]#
     local INDEX = 0
     GUNSETTINGS = table()
@@ -137,7 +143,8 @@ if(first())
                     Parent,
                     GunHolo,
                     RingHolo,
-                    Ignore
+                    Ignore,
+                    TRAVERSESOUNDS[I,string]
                 )
             )
         }
@@ -218,6 +225,7 @@ elseif(clk("turret"))
                 G[8,number],
                 G[9,number]
             )
+            GUNS[I,entity]:milTurretTraverseSound(I, TargetPos)
         }
 
         if(Gunner:keyAttack1())
@@ -272,6 +280,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     if(Weapons_Free)
                     {
                         timer("turret", FREQUENCY_TURRET)
+                        for(I=1, GUNSETTINGS:count()) {local G = GUNSETTINGS[I,array] G[1,entity]:soundPlay(I, 0, G[10,string]) soundVolume(I, 0)}
                     }
                     else{stoptimer("turret")}
                 }
