@@ -1,10 +1,10 @@
 @name milFCS
 @inputs [MILCAN]:table # Normal Inputs
-@persist [FREQUENCY_BALLISTICS_ACTIVE FREQUENCY_BALLISTICS_IDLE]:number # Frequencies
-@persist [Current_Gun]:entity [Weapons_Free]:number [Current_Vel Target_Pos Target_Vel]:vector # MILCAN Inputs
+@persist [FREQUENCY_BALLISTICS FREQUENCY_MISC]:number # Frequencies
+@persist [Current_Gun]:entity [Range Weapons_Free]:number [Current_Vel Target_Pos Target_Vel]:vector # MILCAN Inputs
 @persist [Flight_Time]:number [Solution]:vector # MILCAN Outputs
 @persist [Table]:array # Runtime Globals
-@persist [ELEVREFE]:entity [ELEVREFI]:number [VERSION]:string # Global Globals
+@persist [ELEVREFE]:entity [BACKLIGHT DISPLAY ELEVREFI]:number [VERSION]:string # Global Globals
 @trigger [MILCAN]
 @model models/props_lab/reciever01d.mdl
 @strict
@@ -41,8 +41,8 @@ if(first())
     Flight_Time = 0
     Solution = vec(0)
     Table = array()
-    FREQUENCY_BALLISTICS_ACTIVE = 150
-    FREQUENCY_BALLISTICS_IDLE = 1000
+    FREQUENCY_BALLISTICS = 150
+    FREQUENCY_MISC= 1000
 
 
 
@@ -52,10 +52,83 @@ if(first())
     ELEVREFE = holoCreate(INDEX, vec(0), vec(0), ang(0), vec4(0), "plane")
     holoParent(INDEX, entity())
     holoVisible(INDEX, players(), 0)
+    INDEX++
+
+    switch(entity():model())
+    {
+        #Standard generic display model
+        case "models/props_lab/reciever01d.mdl",
+            #Backlight
+            holoCreate(INDEX,entity():toWorld(vec(5.8,-2.7,-0.42)),vec(0.21,0.41,1),entity():toWorld(ang(90,0,0)),vec4(25,25,25,255),"plane")
+            holoParent(INDEX,entity())
+            holoMaterial(INDEX,"holograms/hologram")
+            holoDisableShading(INDEX,0)
+            BACKLIGHT= INDEX
+            INDEX++
+
+            #Left Range Digit
+            holoCreate(INDEX,entity():toWorld(vec(5.8,-3.5,-0.5)),vec(0.15,0.02,0.15),entity():toWorld(ang(0,-90,0)),vec4(25,25,25,200),"models/sprops/misc/alphanum/alphanum_0.mdl")
+            holoParent(INDEX,entity())
+            holoMaterial(INDEX,"holograms/hologram")
+            holoDisableShading(INDEX,1)
+            holoBodygroup(INDEX,0,3)
+            DISPLAY = INDEX
+            INDEX++
+
+            #Middle Range Digit
+            holoCreate(INDEX,entity():toWorld(vec(5.8,-2.3,-0.5)),vec(0.15,0.02,0.15),entity():toWorld(ang(0,-90,0)),vec4(25,25,25,200),"models/sprops/misc/alphanum/alphanum_0.mdl")
+            holoParent(INDEX,entity())
+            holoMaterial(INDEX,"holograms/hologram")
+            holoDisableShading(INDEX,1)
+            holoBodygroup(INDEX,0,3)
+            INDEX++
+
+            #Right Range Digit
+            holoCreate(INDEX,entity():toWorld(vec(5.8,-1.1,-0.5)),vec(0.15,0.02,0.15),entity():toWorld(ang(0,-90,0)),vec4(25,25,25,200),"models/sprops/misc/alphanum/alphanum_0.mdl")
+            holoParent(INDEX,entity())
+            holoMaterial(INDEX,"holograms/hologram")
+            holoDisableShading(INDEX,1)
+            holoBodygroup(INDEX,0,3)
+            INDEX++
+        break
+    }
 
 
 
     #// FUNCTIONS \\#
+    #[Updates 3 holographic numbers.
+    Inputs:
+        This   [NUMBER] - The starting index of the numbers (The index of the first number Hologram).
+        Number [NUMBER] - The number to display.
+    ]#
+    function void number:updateDigits(Number:number)
+    {
+        local ChangeNumber = min(int(Number),999)
+        local ChangeArray = ChangeNumber:toString():explode("")
+
+        if(changed(ChangeNumber))
+        {
+            if(ChangeNumber > 100)
+            {
+                holoModel(This,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[1,string]+".mdl")
+                holoModel(This+1,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[2,string]+".mdl")
+                holoModel(This+2,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[3,string]+".mdl")
+            }
+            elseif (ChangeNumber > 10)
+            {
+                holoModel(This,"models/sprops/misc/alphanum/alphanum_0.mdl")
+                holoModel(This+1,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[1,string]+".mdl")
+                holoModel(This+2,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[2,string]+".mdl")
+            }
+            else
+            {
+                holoModel(This,"models/sprops/misc/alphanum/alphanum_0.mdl")
+                holoModel(This+1,"models/sprops/misc/alphanum/alphanum_0.mdl")
+                holoModel(This+2,"models/sprops/misc/alphanum/alphanum_"+ChangeArray[1,string]+".mdl")
+            }
+        }
+    }
+
     #[Grabs everything from the bus and stores it in global variables.
     ]#
     function void milCANIn()
@@ -66,6 +139,7 @@ if(first())
             Target_Pos   = MILCAN["AIMPOS",vector]
             Target_Vel   = MILCAN["TARGET_SPEED",vector]
             Current_Vel  = MILCAN["VELOCITY",vector]
+            Range        = MILCAN["RANGE",number]
             Weapons_Free = MILCAN["WEAPONS_FREE",number]
         }
     }
@@ -86,7 +160,6 @@ if(first())
     #// MISC \\#
     milCANIn()
     milCANOut()
-    timer("ballistics", FREQUENCY_BALLISTICS_IDLE)
 
 
 
@@ -99,7 +172,7 @@ if(first())
 
 elseif(clk("ballistics"))
 {
-    timer("ballistics", Weapons_Free ? FREQUENCY_BALLISTICS_ACTIVE : FREQUENCY_BALLISTICS_IDLE)
+    timer("ballistics", FREQUENCY_BALLISTICS)
 
     holoAng(ELEVREFI, ang(0,Current_Gun:angles():yaw(),0))
     local GunRange = ((Current_Gun:massCenter() - Target_Pos):setZ(0):length())/MilBLLib_CONVERT
@@ -117,6 +190,13 @@ elseif(clk("ballistics"))
 }
 
 
+elseif(clk("misc"))
+{
+    timer("misc", FREQUENCY_MISC)
+    DISPLAY:updateDigits(Range)
+}
+
+
 else
 {
     if(changed(Current_Gun) | changed(Current_Gun:acfMuzzleVel()))
@@ -125,6 +205,11 @@ else
         holoPos(ELEVREFI, Current_Gun:massCenter())
 
         Table = milBallisticsTableCreate(Current_Gun)
+    }
+    elseif(changed(Weapons_Free))
+    {
+        if(Weapons_Free) {timer("ballistics", FREQUENCY_BALLISTICS) if(DISPLAY) {timer("misc", FREQUENCY_MISC)}} else{stopAllTimers()}
+        if(BACKLIGHT) {holoColor(BACKLIGHT, Weapons_Free ? vec4(255,127,0,255) : vec4(25,25,25,255))}
     }
 }
 
