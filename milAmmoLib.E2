@@ -12,6 +12,14 @@ E2 By:
 ///// VERSION LOG \\\\\#
 v0 (2023-08-28):
     Initial Development
+v1r (2023-08-28):
+    [ADDED] entity:milALBuild() - Builds a table of linked ammunitions given a Gun Entity.
+    [ADDED] table:milALSelectable() - Builds an array of selectable ammunitions in order.
+    [ADDED] table:milALSelect(number,array,entity) - Activates the desired ammo type, and deactivates the undesired ammo types.
+    [ADDED] array:milALNotify(entity) - Hints selectable munitions to the specified Player.
+    [ADDED] array:milALBuild() - Updates the built-in table of ammunitions.
+    [ADDED] number:milALNotify(entity) - Hints selectable munitions to the specified Player using the built-in array.
+    [ADDED] number:milALSelect(number,entity) - Activates the desired ammo type, and deactivates the undesired ammo types using the built-in table and array.
 ]#
 
 
@@ -97,7 +105,7 @@ Inputs:
     Selectable [ARRAY] - Array from table:milALSelectable()
     Notifier [ENTITY]  - Player/Vehicle to send a hint to.
 ]#
-function void table:milALSelect(AIndex:number, Selectable:array, Notifier:entity)
+function void table:milALSelect(AIndex:number,Selectable:array,Notifier:entity)
 {
     if(AIndex > Selectable:count()) {Notifier:milALHint("Impossible selection!")}
     else
@@ -166,5 +174,5 @@ function void number:milALSelect(AIndex:number,Notifier:entity)
 
 #///// MISC \\\\\#
 #// VERSION \\#
-MilAMLib_VERSION = "v0"
+MilAMLib_VERSION = "v1r"
 print(_HUD_PRINTCONSOLE,"["+entity():getName()+"] Loaded milAmmoLib: "+MilAMLib_VERSION)
