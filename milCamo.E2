@@ -47,7 +47,6 @@ if(first())
     CAMOLIST["zt",string] = "ztgrass"
     CAMOLIST["renco",string] = "gold, silver, rust, phx, sprops, glass, tronteal, japan, vandal, shield, dab, renco, screenspace, grassland, swedart, gerdes, gercar, zimsand, zimsnow, christmas, cheblue"
     CAMOLIST["ghosteh",string] = "m63f, m63lf, m63u, m63d, m63ld, m63d, m63c, m63n, m63tr, m63a, m51lf, m51lf, m51u, m51d, m51ld, m51c, m51n, m51a, m51tr"
-    CAMOLIST["gregtech",string] = "wfe, os, ti, al, fe50c, fe, cu3sn, ta4hfc5, cu3agau, fe2ni, pt"
     DEFAULTTEXTURE = "sprops/textures/sprops_metal6"
     #GREEN = 3
     GREENC = vec(0, 255, 0)
