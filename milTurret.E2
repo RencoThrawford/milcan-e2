@@ -232,6 +232,8 @@ elseif(clk("turret"))
         }
         else {Gun1Fire=Gun2Fire=Gun3Fire=Gun4Fire=Gun5Fire = 0}
     }
+
+    milCANOut()
 }
 
 
