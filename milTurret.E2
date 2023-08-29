@@ -277,6 +277,13 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
             case MilKL_KEYS["WEAPON-CYCLE",string],
                 if(Safety) {Reload = Pressed}
+                elseif(Pressed)
+                {
+                    if(GUNS[CurrentGun+1,entity]:isValid()) {CurrentGun = CurrentGun+1} else{CurrentGun = 1}
+                    Current_Gun = GUNS[CurrentGun,entity]
+                    hintGunner("Current Gun: "+Current_Gun:acfCaliber()+"mm "+Current_Gun:acfType()+".")
+                    CurrentGun:milALNotify(Gunner)
+                }
             break
 
             case "1",
