@@ -141,6 +141,28 @@ function void array:milALBuild()
     }
 }
 
+#[Hints selectable munitions to the specified Player using the built-in array.
+Inputs:
+    This [NUMBER] - Index of currently selected Gun.
+    Notifier [ENTITY]  - Player/Vehicle to send a hint to.
+]#
+function void number:milALNotify(Notifier:entity)
+{
+    MilAMLib_Selectable[This,array]:milALNotify(Notifier)
+}
+
+#[Activates the desired ammo type, and deactivates the undesired ammo types using the built-in table and array.
+Inputs:
+    This     [NUMBER] - Index of currently selected Gun.
+    AIndex   [NUMBER] - Index of munition to be activated.
+    Notifier [ENTITY]  - Player/Vehicle to send a hint to.
+]#
+function void number:milALSelect(AIndex:number,Notifier:entity)
+{
+    MilAMLib_Ammos[This,table]:milALSelect(AIndex, MilAMLib_Selectable[This,array], Notifier)
+}
+
+
 
 #///// MISC \\\\\#
 #// VERSION \\#
