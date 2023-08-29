@@ -16,6 +16,8 @@ v0 (2023-08-28):
 
 
 #///// GLOBALS \\\\\#
+MilAMLib_Ammos = table()
+MilAMLib_Selectable = table()
 MilAMLib_TYPES_LONG = array("Armor Piercing", "Armor Piercing Composite Rigid", "Armor Piercing Discarding Sabot", "Armor Piercing Fin Stabilized", "Armor Piercing High Explisve", "Flechette", "Gun-Launched Anti-Tank Missile", "High Explosive", "High Explosive Anti-Tank", "High Explosive Anti-Tank Fin Stabilized", "Smoke")
 MilAMLib_TYPES_SHORT = array("AP", "APCR", "APDS", "APFSDS", "APHE", "FL", "GLATGM", "HE", "HEAT", "HEAT-FS", "SM")
 
