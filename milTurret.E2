@@ -5,8 +5,8 @@
 @persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MILCAN Inputs
 @persist [Current_Gun]:entity [Override Weapons_Free]:number # MILCAN Outputs
 @persist [FREQUENCY_TURRET]:number
-@persist [FloatingAngles]:array [CurrentGun Ready Safety]:number # Runtime Globals
-@persist [GUNS PARENTS RINGS]:array [GUNSETTINGS]:table # Global Variables
+@persist [FloatingAngles ReloadTriggered]:array [CurrentGun Ready Safety]:number # Runtime Globals
+@persist [GUNS PARENTS RELOADSOUNDS RELOADTIMES RINGS]:array [GUNSETTINGS]:table # Global Variables
 @trigger [MILCAN]
 @strict
 #[
@@ -63,6 +63,11 @@ if(first())
     # The sounds of the turret(s) traversing. Only used if ignoreholos is != 2!
     local TRAVERSESOUNDS = array("acf_extra/turret/cannon_turn_loop_1.wav", "", "", "", "") # Default: array("acf_extra/turret/cannon_turn_loop_1.wav", "", "", "", "")
 
+    # The sounds of the guns reloading
+    RELOADSOUNDS = array("acf_extra/reload/reload_tankgun_1.wav", "", "", "", "") # Default: array("acf_extra/reload/reload_tankgun_1.wav", "", "", "", "")
+    # Set this to the duration that's listed in the right pane of the sound selector.
+    RELOADTIMES = array(2.565, 0, 0, 0) # Default: array(2.565, 0, 0, 0)
+
 
     #/ FREQUENCIES \#
     # You really shouln't mess with these.
@@ -84,6 +89,7 @@ if(first())
     Override = 0
     PARENTS = array(Parent1, Parent2, Parent3, Parent4, Parent5)
     Ready = 0
+    ReloadTriggered = array(0, 0, 0, 0, 0)
     RINGS = array(Ring1, Ring2, Ring3, Ring4, Ring5)
     Safety = 0
     Weapons_Free = 0
@@ -238,10 +244,20 @@ elseif(clk("turret"))
             Gun5Fire = Fire & (CurrentGun == 5)
         }
         else {Gun1Fire=Gun2Fire=Gun3Fire=Gun4Fire=Gun5Fire = 0}
+
+        foreach(I, G:entity = GUNS) {if(G:acfIsReloading() & (G:acfMagRounds()==0))
+        {if(!ReloadTriggered[I,number]) {timer("r"+I, (max(G:acfReloadTime(), G:acfMagReloadTime())-RELOADTIMES[I,number])*1000) ReloadTriggered[I,number] = 1}} else{ReloadTriggered[I,number] = 0}}
     }
 
     milCANOut()
 }
+
+
+elseif(clk("r1")) {GUNS[1,entity]:soundPlay("r1", RELOADTIMES[1,number], RELOADSOUNDS[1,string])}
+elseif(clk("r2")) {GUNS[1,entity]:soundPlay("r2", RELOADTIMES[2,number], RELOADSOUNDS[2,string])}
+elseif(clk("r3")) {GUNS[1,entity]:soundPlay("r3", RELOADTIMES[3,number], RELOADSOUNDS[3,string])}
+elseif(clk("r4")) {GUNS[1,entity]:soundPlay("r4", RELOADTIMES[4,number], RELOADSOUNDS[4,string])}
+elseif(clk("r5")) {GUNS[1,entity]:soundPlay("r6", RELOADTIMES[5,number], RELOADSOUNDS[5,string])}
 
 
 elseif(Gunner:isValid()&(!Ready))
