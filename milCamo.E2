@@ -95,7 +95,7 @@ if(first())
         else{hint("[milCamo] "+Message, 5.5)}
     }
 
-    #[Prints a message to either the Gunner (if presnet) or the Owner a message.
+    #[Prints a message to either the Gunner (if present) or the Owner a message.
     Inputs:
         Message [STRING] - The message that will be printed.
     ]#
