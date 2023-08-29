@@ -182,9 +182,9 @@ if(first())
 
 
     #// MISC \\#
-    local Index = 0
-    foreach(_, L:entity = Lights:add(array(entity(), Light))) {L:createLights(Index)}
-    foreach(_, P:entity = Plates:add(array(entity(), Plate))) {P:createNumbers(Index)}
+    local Index = 1
+    foreach(_, L:entity = Lights:add(array(entity(), Light))) {Index = L:createLights(Index)}
+    foreach(_, P:entity = Plates:add(array(entity(), Plate))) {Index = P:createNumbers(Index)}
     milCANIn()
 
 
@@ -192,6 +192,18 @@ if(first())
     #// VERSION \\#
     VERSION = "v0"
     setName("milLights "+VERSION)
+}
+
+
+
+else
+{
+    if(changed(Breaks_Applied)) {foreach(_, BL:number = BREAKLIGHTINDEXES) {holoColor(BL, BREAKLIGHTS[Breaks_Applied,vector]) holoDisableShading(BL, Breaks_Applied)}}
+    if(changed(Transmission_Mode))
+    {
+        local Reversing = (Transmission_Mode == "REVERSE")
+        foreach(_, RL:number = REVERSELIGHTSINDEXES) {holoColor(RL, REVERSELIGHTS[Reversing,vector]) holoDisableShading(RL, Reversing)}
+    }
 }
 
 
