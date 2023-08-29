@@ -833,6 +833,8 @@ event chat(Chatter:entity, Message:string, _:number)
                     }
                 }
                 
+                hintOperator("Current Camo: "+Name+"!")
+                soundPlay("spray",2,"player/sprayer.wav")
                 setName("milCamo "+VERSION+"\n"+
                 "Current Camo: "+Name+" ("+Split[2,string]+")")
             }
