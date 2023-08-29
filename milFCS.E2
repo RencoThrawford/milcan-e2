@@ -1,5 +1,7 @@
 @name milFCS
 @inputs [MILCAN]:table # Normal Inputs
+@persist [Current_Gun]:entity [Range Weapons_Free]:number [Current_Vel Target_Pos Target_Vel]:vector # MILCAN Inputs
+@persist [Flight_Time]:number [Solution]:vector # MILCAN Outputs
 @persist [VERSION]:string # Misc Global
 @trigger [MILCAN]
 @model models/props_lab/reciever01d.mdl
@@ -33,7 +35,52 @@ if(first())
 
 
 
+    #// INIT VARIABLES \\#
+    Flight_Time = 0
+    Solution = vec(0)
+
+
+
+    #// FUNCTIONS \\#
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Current_Gun  = MILCAN["MAIN_GUN_SELECTED",entity]
+            Target_Pos   = MILCAN["AIMPOS",vector]
+            Target_Vel   = MILCAN["TARGET_SPEED",vector]
+            Current_Vel  = MILCAN["VELOCITY",vector]
+            Weapons_Free = MILCAN["WEAPONS_FREE",number]
+            Range        = MILCAN["RANGE",number]
+        }
+    }
+
+    #[Outputs everything to the bus.
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN)
+        {
+            MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector] = Solution
+            MILCAN["MAIN_GUN_SELECTED_FLIGHT_TIME",number]        = Flight_Time
+        }
+    }
+
+
+
+    #// MISC \\#
+    milCANIn()
+    milCANOut()
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milFCS "+VERSION)
 }
+
+
+
+milCANIn()
