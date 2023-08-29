@@ -2,7 +2,7 @@
 @inputs [MILCAN]:table # Generic Input
 @inputs [Gun1 Gun2 Gun3 Gun4 Gun5]:entity [Ring1 Ring2 Ring3 Ring4 Ring5]:entity [Parent1 Parent2 Parent3 Parent4 Parent5]:entity # Turret Inputs
 @outputs [Gun1Fire Gun2Fire Gun3Fire Gun4Fire Gun5Fire]:number [Reload]:number # Gun Outputs
-@persist [Self]:array [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MILCAN Inputs
+@persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MILCAN Inputs
 @persist [Current_Gun]:entity [Override Weapons_Free]:number # MILCAN Outputs
 @persist [FREQUENCY_TURRET]:number
 @persist [FloatingAngles]:array [CurrentGun Ready Safety]:number # Runtime Globals
@@ -168,7 +168,6 @@ if(first())
     {
         if(->MILCAN)
         {
-            Self   = MILCAN["SELF",array]
             Gunner = MILCAN["GUNNER",entity]
             Aimpos = MILCAN["AIMPOS",vector]
             Ballistic_Solution = MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector]
