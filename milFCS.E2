@@ -41,6 +41,8 @@ if(first())
     Flight_Time = 0
     Solution = vec(0)
     Table = array()
+    BACKLIGHT = 0
+    DISPLAY = 0
     FREQUENCY_BALLISTICS = 150
     FREQUENCY_MISC= 1000
 
