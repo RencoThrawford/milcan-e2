@@ -1,6 +1,7 @@
 @name milCamo
 @inputs [MSGBUS]:table # Normal Inputs
-@persist [VERSION]:string # Misc Global
+@outputs [Self]:array # MILCAN Inputs
+@persist [VERSION]:string [CAMOLIST]:table # Misc Global
 @model models/props_lab/powerbox02c.mdl
 @autoupdate on
 @strict
@@ -31,6 +32,18 @@ v0 (2023-08-29):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// INIT VARIABLES \\#
+    CAMOLIST = table()
+    CAMO_LIST["essential",string] = "ver, lis, und, ver"
+    CAMO_LIST["default",string] = "drab, snow, digisnow, woodland, stripe, flatdrab, slate, sand, lightsand, drabsand, gray, brown, blue, red, yellow, teal, police, tronred, tronblue trongreen, prep, takei, concrete"
+    CAMO_LIST["old",string] = "oldurban, oldsummer, olddesert, oldsnow, oldprep, oldgerman"
+    CAMO_LIST["zt",string] = "ztgrass"
+    CAMO_LIST["renco",string] = "gold, silver, rust, phx, sprops, glass, tronteal, japan, vandal, shield, dab, renco, screenspace, grassland, swedart, gerdes, gercar, zimsand, zimsnow, christmas, cheblue"
+    CAMO_LIST["ghosteh",string] = "m63f, m63lf, m63u, m63d, m63ld, m63d, m63c, m63n, m63tr, m63a, m51lf, m51lf, m51u, m51d, m51ld, m51c, m51n, m51a, m51tr"
+    CAMO_LIST["gregtech",string] = "wfe, os, ti, al, fe50c, fe, cu3sn, ta4hfc5, cu3agau, fe2ni, pt"
+
+
+
     #// FUNCTIONS \\#
     #[Hints either the Gunner (if present) or the Owner a message.
     Inputs:
