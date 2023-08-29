@@ -82,8 +82,8 @@ Return:
 ]#
 function array table:milALSelectable()
 {
-    local Return = table()
-    foreach(_, T:string = MilAMLib_TYPES_SHORT) {if(This:exists(T)) {Return:pushString(S)}}
+    local Return = array()
+    foreach(_, T:string = MilAMLib_TYPES_SHORT) {if(This:exists(T)) {Return:pushString(T)}}
     This[Return[1,string],array]:milALActive(1)
     return Return
 }
