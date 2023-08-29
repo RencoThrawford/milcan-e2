@@ -1,7 +1,7 @@
 @name milLights
 @inputs [MILCAN]:table # Normal Inputs
 @persist [Breaks_Applied]:number [Transmission_Mode]:string # MILCAN Inputs
-@persist [VERSION]:string # Global Globals
+@persist [BREAKLIGHTINDEXES BREAKLIGHTS REVERSELIGHTSINDEXES REVERSELIGHTS]:array [SERIALNUMBER]:number [VERSION]:string # Global Globals
 @trigger [MILCAN]
 @model models/sprops/cuboids/height06/size_1/cube_6x6x6.mdl
 @strict
@@ -28,7 +28,146 @@ v0 (2023-08-29):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// INIT VARIABLES \\#
+    BREAKLIGHTINDEXES = array()
+    BREAKLIGHTS = array()
+    BREAKLIGHTS[0,vector] = vec(80,10,10)  #Default: vec(80,10,10)
+    BREAKLIGHTS[1,vector] = vec(250,50,50) #Default: vec(250,50,50)
+    REVERSELIGHTSINDEXES = array()
+    REVERSELIGHTS = array()
+    REVERSELIGHTS[0,vector] = vec(50)  #Default: vec(50)
+    REVERSELIGHTS[1,vector] = vec(250) #Default: vec(250)
+    SERIALNUMBER = randint(11111,99999)
+
+
+
     #// FUNCTIONS \\#
+    #[Creates holograms for a Light Cluster.
+    Inputs:
+        This [ENTITY] - The Entity to spawn the lights on.
+        Index [NUMBER] - The hologrma index the lights will start to spawn at.
+    Return:
+        [NUMBER] - The last used hologram index + 1.
+    ]#
+    function number entity:createLights(Index:number)
+    {
+        if(This:isValid())
+        {
+            switch(This:model())
+            {
+                #Standard model
+                case "models/sprops/cuboids/height06/size_1/cube_6x6x6.mdl",
+                    #Reverse light
+                    holoCreate(Index,This:toWorld(vec(0,0,0.5)),vec(1),This:angles(),BREAKLIGHTS[0,vector],"models/props_junk/PopCan01a.mdl")
+                    holoParent(Index,This)
+                    holoMaterial(Index,"holograms/hologram")
+                    BREAKLIGHTINDEXES:pushNumber(Index)
+                    Index++
+
+                    #Break light
+                    holoCreate(Index,This:toWorld(vec(-1.8,1.8,2)),vec(0.4),This:angles(),REVERSELIGHTS[0,vector],"models/props_junk/PopCan01a.mdl")
+                    holoParent(Index,This)
+                    holoMaterial(Index,"holograms/hologram")
+                    REVERSELIGHTSINDEXES:pushNumber(Index)
+                    Index++
+                break
+                
+                #Simple full half model
+                case "models/sprops/rectangles/size_1_5/rect_6x6x3.mdl",
+                    #Reverse light
+                    holoCreate(Index,This:toWorld(vec(0,0,1)),vec(1.25,1.25,0.5),This:toWorld(ang(0)),BREAKLIGHTS[0,vector],"models/props_junk/PopCan01a.mdl")
+                    holoParent(Index,This)
+                    holoMaterial(Index,"holograms/hologram")
+                    holoClipEnabled(Index,1)
+                    holoClip(Index,vec(0),vec(0,1,0),0)
+                    BREAKLIGHTINDEXES:pushNumber(Index)
+                    Index++
+
+                    #Break light
+                    holoCreate(Index,This:toWorld(vec(0,0,1)),vec(1.25,1.25,0.5),This:toWorld(ang(0)),REVERSELIGHTS[0,vector],"models/props_junk/PopCan01a.mdl")
+                    holoParent(Index,This)
+                    holoMaterial(Index,"holograms/hologram")
+                    holoClipEnabled(Index,1)
+                    holoClipEnabled(Index,1)
+                    holoClip(Index,vec(0),vec(0,-1,0),0)
+                    REVERSELIGHTSINDEXES:pushNumber(Index)
+                    Index++
+                break
+
+                #Sci-Fi
+                case "models/sprops/rectangles/size_1_5/rect_6x18x3.mdl",
+                    #Break Light
+                    holoCreate(Index,This:toWorld(vec(0,1.4,1.8)),vec(0.1,0.9,0.1),This:toWorld(ang(90,90,0)),BREAKLIGHTS[0,vector],"models/props_c17/light_decklight01_off.mdl")
+                    holoParent(Index,This)
+                    holoMaterial(Index,"holograms/hologram")
+                    BREAKLIGHTINDEXES:pushNumber(Index)
+                    Index++
+
+                    #Reverse Light
+                    holoCreate(Index,This:toWorld(vec(0,-1.4,1.8)),vec(0.1,0.9,0.1),This:toWorld(ang(90,90,0)),REVERSELIGHTS[0,vector],"models/props_c17/light_decklight01_off.mdl")
+                    holoParent(Index,This)
+                    holoMaterial(Index,"holograms/hologram")
+                    REVERSELIGHTSINDEXES:pushNumber(Index)
+                    Index++
+                break
+            }
+        }
+
+        return Index
+    }
+
+    #[Creates holograms for a Serial Plate.
+    Inputs:
+        This [ENTITY] - The Entity to spawn the lights on.
+        Index [NUMBER] - The hologrma index the lights will start to spawn at.
+    Return:
+        [NUMBER] - The last used hologram index + 1.
+    ]#
+    function number entity:createNumbers(Index:number)
+    {
+        if(This:isValid())
+        {
+            local Explode = SERIALNUMBER:toString():explode("")
+
+            switch(This:model())
+            {
+                #Standard model
+                case "models/sprops/cuboids/height06/size_1/cube_6x18x6.mdl",
+                    local X = -10.5
+                    local Inc = 3.5
+                    for(N=1,Explode:count())
+                    {
+                        X = (X+Inc)
+
+                        holoCreate(Index,This:toWorld(vec(X,0,2.5)),vec(0.4),This:toWorld(ang(180,0,-90)),vec4(255),"models/sprops/misc/alphanum/alphanum_"+Explode[N,string]+".mdl")
+                        holoParent(Index,This)
+                        holoMaterial(Index,"holograms/hologram")
+                        holoBodygroup(Index,0,1)
+                        Index++
+                    }
+                break
+
+                #Thin Plate
+                case "models/sprops/trans/plates/license_2.mdl",
+                    local X = -10.5
+                    local Inc = 3.5
+                    for(N=1,Explode:count())
+                    {
+                        X = (X+Inc)
+
+                        holoCreate(Index,This:toWorld(vec(0.25,X,0)),vec(0.3,0.1,0.3),This:toWorld(ang(0,-90,0)),vec4(255),"models/sprops/misc/alphanum/alphanum_"+Explode[N,string]+".mdl")
+                        holoParent(Index,This)
+                        holoMaterial(Index,"holograms/hologram")
+                        holoBodygroup(Index,0,1)
+                        Index++
+                    }
+                break
+            }
+        }
+
+        return Index
+    }
+
     #[Grabs everything from the bus and stores it in global variables.
     ]#
     function void milCANIn()
