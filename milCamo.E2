@@ -68,7 +68,7 @@ if(first())
     ]#
     function void hintOperator(Message:string)
     {
-        if(Gunner:isPlayer()) {Gunner:vehicle():hintDriver("[milCamo] "+Message, 5.5)}
+        if(Gunner:isValid()) {Gunner:vehicle():hintDriver("[milCamo] "+Message, 5.5)}
         else{hint("[milCamo] "+Message, 5.5)}
     }
 
@@ -78,7 +78,7 @@ if(first())
     ]#
     function void tellOperator(Message:string)
     {
-        if(Gunner:isPlayer()) {Gunner:vehicle():printDriver("[milCamo] "+Message)}
+        if(Gunner:isValid()) {Gunner:vehicle():printDriver("[milCamo] "+Message)}
         else{print("[milCamo] "+Message)}
     }
 
@@ -141,6 +141,47 @@ elseif(clk("check"))
                 case PURPLE, PURPLES:unshiftEntity(E) break
 
                 default, break
+            }
+        }
+    }
+}
+
+
+
+event chat(Chatter:entity, Message:string, _:number)
+{
+    if((Chatter == owner()) | (Chatter == Gunner))
+    {
+        local Split = Message:lower():explode(" ")
+        if(Split[1,string] == "camo")
+        {
+            local Change = 1
+            hideChat(1)
+
+            switch(Split[2,string])
+            {
+                case "version",
+                case "ver",
+                    hintOperator("Version: "+VERSION+".")
+                    Change = 0
+                break
+
+                case "list",
+                case "lis",
+                case "ls",
+                    foreach(G, L:string = CAMOLIST) {tellOperator(G+" - "+L)}
+                    Change = 0
+                break
+
+                default,
+                    hintOperator("Camo Scheme "+Split[2,string]+" not found! Use the 'lis' command to list available Camo Schemes!")
+                    Change = 0
+                break
+            }
+
+            if(Change)
+            {
+
             }
         }
     }
