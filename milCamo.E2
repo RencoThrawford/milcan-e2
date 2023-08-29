@@ -2,7 +2,7 @@
 @inputs [MILCAN]:table # Normal Inputs
 @persist [Self]:array [Gunner]:entity # MILCAN Inputs
 @persist [Camo]:table # MILCAN Outputs
-@persist [BLUES GREENS P2M PURPLES REDS TEALS YELLOWS]:array [BLUE RED TEAL YELLOW]:number [DEFAULTTEXTURE VERSION]:string [CAMOLIST]:table [BLUEC GREENC PURPLEC REDC TEALC YELLOWC]:vector # Misc Global
+@persist [BLUES GREENS PURPLES REDS TEALS YELLOWS]:array [BLUE RED TEAL YELLOW]:number [DEFAULTTEXTURE VERSION]:string [CAMOLIST P2M]:table [BLUEC GREENC PURPLEC REDC TEALC YELLOWC]:vector # Misc Global
 @trigger [MILCAN]
 @model models/props_lab/powerbox02c.mdl
 @autoupdate on
@@ -52,7 +52,7 @@ if(first())
     #GREEN = 3
     GREENC = vec(0, 255, 0)
     GREENS = array()
-    P2M = array()
+    P2M = table()
     #PURPLE = 6
     PURPLEC = vec(255, 0, 255)
     PURPLES = array()
@@ -133,8 +133,26 @@ elseif(clk("check"))
     {
         if(E:type() == "sent_prop2mesh")
         {
-            P2M:unshiftEntity(E)
-            break
+            local P2MC = table()
+            P2MC["controller",entity] = E
+
+            for(I=1, E:p2mGetCount())
+            {
+                switch(vec(E:p2mGetColor(I)))
+                {
+                    case REDC,    P2MC[I,string] = "red" break
+                    case BLUEC,   P2MC[I,string] = "blue" break
+                    case GREENC,  P2MC[I,string] = "green" break
+                    case YELLOWC, P2MC[I,string] = "yellow" break
+                    case TEALC,   P2MC[I,string] = "teal" break
+                    case PURPLEC, P2MC[I,string] = "purple" break
+
+                    default, break
+                }
+            }
+
+            if(P2MC:count() > 1) {P2M:pushTable(P2MC)}
+            continue
         }
         else
         {
@@ -215,6 +233,25 @@ event chat(Chatter:entity, Message:string, _:number)
                 foreach(_,E:entity = YELLOWS) {E:setMaterial(Materials[YELLOW,string]) E:setColor(Yellow)}
                 foreach(_,E:entity = TEALS)   {E:setMaterial(Materials[TEAL,string]) E:setColor(Teal)}
                 foreach(_,E:entity = PURPLES) {E:setColor(Purple)}
+
+                foreach(_,C:table = P2M)
+                {
+                    local Con = C["controller",entity]
+                    foreach(I, M:string = C)
+                    {
+                        Ind = I:toNumber()
+                        switch(M)
+                        {
+                            case "red", Con:p2mSetMaterial(Ind, Materials[RED,string]) Con:p2mSetColor(Ind, Red) break
+                            case "blue", Con:p2mSetMaterial(Ind, Materials[BLUE,string]) Con:p2mSetColor(Ind, Blue) break
+                            case "green", Con:p2mSetColor(Ind, Green) break
+                            case "yellow", Con:p2mSetMaterial(Ind, Materials[YELLOW,string]) Con:p2mSetColor(Ind, Yellow) break
+                            case "teal", Con:p2mSetMaterial(Ind, Materials[TEAL,string]) Con:p2mSetColor(Ind, Teal) break
+                            case "purple", Con:p2mSetColor(Ind, Purple) break
+                            default, break
+                        }
+                    }
+                }
                 
                 setName("milCamo "+VERSION+"\n"+
                 "Current Camo: "+Name+" ("+Split[2,string]+")")
