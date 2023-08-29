@@ -1,0 +1,29 @@
+@name milBallisticsLib
+@persist [MilBLLib_VERSION]:string # Misc
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Somthing???
+    Red - Range Table Generator, Linear Interpolation.
+
+
+
+///// VERSION LOG \\\\\
+v0 (2023-08-29):
+    Initial Development
+]#
+
+
+#///// INIT \\\\\#
+
+
+
+#///// FUNCTIONS \\\\\#
+#// PRIVATE \\#
+#// PUBLIC \\#
+
+
+
+#///// VERSION \\\\\#
+MilBLLib_VERSION = "v0"
+print(_HUD_PRINTCONSOLE,"["+entity():getName()+"] Loaded milBallisticsLib: "+MilBLLib_VERSION)

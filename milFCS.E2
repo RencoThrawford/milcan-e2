@@ -1,0 +1,33 @@
+@name milFCS
+@inputs [MILCAN]:table # Normal Inputs
+@persist [VERSION]:string # Misc Global
+@model models/props_lab/reciever01d.mdl
+@strict
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Some Things
+    Red - Some Ballistics Stuff, Linear Interpolation, MSGBUS.
+
+
+
+///// VERSION LOG \\\\\
+v0 (2023-08-29):
+    Initial Development
+
+
+
+///// MILCAN \\\\\
+// MILCAN INPUTS \\
+// MILCAN OUTPUTS \\
+]#
+
+
+#///// INIT \\\\\#
+if(duped()|dupefinished()) {reset()}
+if(first())
+{
+    #// VERSION \\#
+    VERSION = "v0"
+    setName("milFCS "+VERSION)
+}
