@@ -166,7 +166,7 @@ if(first())
 
 
     #// VERSION \\#
-    VERSION = "v0"
+    VERSION = "v1r"
     setName("milFCS "+VERSION)
 }
 
@@ -218,6 +218,15 @@ else
         if(Weapons_Free) {timer("ballistics", FREQUENCY_BALLISTICS) if(DISPLAY) {timer("misc", FREQUENCY_MISC)}} else{stopAllTimers()}
         if(BACKLIGHT) {holoColor(BACKLIGHT, Weapons_Free ? vec4(255,127,0,255) : vec4(25,25,25,255))}
     }
+}
+
+
+
+event removed(_:number)
+{
+    Solution = vec(0)
+    Flight_Time = 0
+    milCANOut()
 }
 
 
