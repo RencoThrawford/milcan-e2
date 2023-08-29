@@ -110,6 +110,22 @@ function void table:milALSelect(AIndex:number, Selectable:array, Notifier:entity
     }
 }
 
+#[Hints selectable munitions to the specified Player.
+Inputs:
+    This [ARRAY] - Array from table:milALSelectable()
+    Notifier [ENTITY]  - Player/Vehicle to send a hint to.
+]#
+function void array:milALNotify(Notifier:entity)
+{
+    local Message = "Selectable Munitions: "
+    foreach(I, T:string = This)
+    {
+        if(I == This:count()) {Message = Message+I+":"+T+"."}
+        else{Message = Message+I+":"+T+","}
+    }
+    Notifier:milALHint(Message)
+}
+
 #[Updates the built-in table of ammunitions.
 Inputs:
     This [ARRAY] - An array of Guns to build tables for.
