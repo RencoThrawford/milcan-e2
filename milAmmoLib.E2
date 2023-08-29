@@ -38,7 +38,7 @@ function void array:milALActive(Active:number)
 
 #[Sends someone a message via a hint.
 Inputs:
-    This [ENTITY]    - Either a player (in a vehicle) or a vehicle to send the message to.
+    This [ENTITY]    - Either a Player (in a vehicle) or a Vehicle to send the message to.
     Message [STRING] - The message to send.
 ]#
 function void entity:milALHint(Message:string)
