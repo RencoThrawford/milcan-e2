@@ -1,0 +1,33 @@
+@name milAmmoLib
+@persist [MilAMLib_VERSION]:string # Misc
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Everything
+
+
+
+///// VERSION LOG \\\\\#
+v0 (2023-08-28):
+    Initial Development
+]#
+
+
+#///// GLOBALS \\\\\#
+
+
+
+#///// INIT \\\\\#
+
+
+
+#///// FUNCTIONS \\\\\#
+#// PRIVATE \\#
+#// PUBLIC \\#
+
+
+
+#///// MISC \\\\\#
+#// VERSION \\#
+MilAMLib_VERSION = "v0"
+print(_HUD_PRINTCONSOLE,"["+entity():getName()+"] Loaded milAmmoLib: "+MilAMLib_VERSION)
