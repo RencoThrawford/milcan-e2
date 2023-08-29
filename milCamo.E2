@@ -6,7 +6,6 @@
 @trigger [MILCAN]
 @model models/props_lab/powerbox02c.mdl
 @autoupdate on
-@strict
 #[
 ///// CREDITS \\\\\
 E2 By:
