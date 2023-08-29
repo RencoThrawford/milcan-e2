@@ -1,0 +1,33 @@
+@name milLights
+@inputs [MILCAN]:table # Normal Inputs
+@persist [VERSION]:string # Global Globals
+@trigger [MILCAN]
+@model models/sprops/cuboids/height06/size_1/cube_6x6x6.mdl
+@strict
+#[
+///// CREDITS \\\\\
+E2 by:
+    Renco - Everything
+
+
+
+///// VERSION LOG \\\\\
+v0 (2023-08-29):
+    Initial Development
+
+
+
+///// MILCAN \\\\\
+// MILCAN INPUTS \\
+// MILCAN OUTPUTS \\
+]#
+
+
+#///// INIT \\\\\#
+if(duped()|dupefinished()) {reset()}
+if(first())
+{
+    #// VERSION \\#
+    VERSION = "v0"
+    setName("milLights "+VERSION)
+}
