@@ -2,7 +2,7 @@
 @inputs [MILCAN]:table # Normal Inputs
 @persist [Self]:array [Gunner]:entity # MILCAN Inputs
 @persist [Camo]:table # MILCAN Outputs
-@persist [BLUES GREENS P2M PURPLES REDS TEALS YELLOWS]:array [VERSION]:string [CAMOLIST]:table [BLUE GREEN PURPLE RED TEAL YELLOW]:vector # Misc Global
+@persist [BLUES GREENS P2M PURPLES REDS TEALS YELLOWS]:array [BLUE RED TEAL YELLOW]:number [DEFAULTTEXTURE VERSION]:string [CAMOLIST]:table [BLUEC GREENC PURPLEC REDC TEALC YELLOWC]:vector # Misc Global
 @trigger [MILCAN]
 @model models/props_lab/powerbox02c.mdl
 @autoupdate on
@@ -37,7 +37,8 @@ if(first())
     #// INIT VARIABLES \\#
     Camo = table()
     Gunner = noentity()
-    BLUE = vec(0, 0, 255)
+    BLUE = 2
+    BLUEC = vec(0, 0, 255)
     BLUES = array()
     CAMOLIST = table()
     CAMOLIST["essential",string] = "ver, lis, und, ver"
@@ -47,16 +48,22 @@ if(first())
     CAMOLIST["renco",string] = "gold, silver, rust, phx, sprops, glass, tronteal, japan, vandal, shield, dab, renco, screenspace, grassland, swedart, gerdes, gercar, zimsand, zimsnow, christmas, cheblue"
     CAMOLIST["ghosteh",string] = "m63f, m63lf, m63u, m63d, m63ld, m63d, m63c, m63n, m63tr, m63a, m51lf, m51lf, m51u, m51d, m51ld, m51c, m51n, m51a, m51tr"
     CAMOLIST["gregtech",string] = "wfe, os, ti, al, fe50c, fe, cu3sn, ta4hfc5, cu3agau, fe2ni, pt"
-    GREEN = vec(0, 255, 0)
+    DEFAULTTEXTURE = "sprops/textures/sprops_metal6"
+    #GREEN = 3
+    GREENC = vec(0, 255, 0)
     GREENS = array()
     P2M = array()
-    PURPLE = vec(255, 0, 255)
+    #PURPLE = 6
+    PURPLEC = vec(255, 0, 255)
     PURPLES = array()
-    RED = vec(255, 0, 0)
+    RED = 1
+    REDC = vec(255, 0, 0)
     REDS = array()
-    TEAL = vec(0, 255, 255)
+    TEAL = 5
+    TEALC = vec(0, 255, 255)
     TEALS = array()
-    YELLOW = vec(255, 255, 0)
+    YELLOW = 4
+    YELLOWC = vec(255, 255, 0)
     YELLOWS = array()
 
 
@@ -133,12 +140,12 @@ elseif(clk("check"))
         {
             switch(E:getColor())
             {
-                case RED,    REDS:unshiftEntity(E) break
-                case BLUE,   BLUES:unshiftEntity(E) break
-                case GREEN,  GREENS:unshiftEntity(E) break
-                case YELLOW, YELLOWS:unshiftEntity(E) break
-                case TEAL,   TEALS:unshiftEntity(E) break
-                case PURPLE, PURPLES:unshiftEntity(E) break
+                case REDC,    REDS:unshiftEntity(E) break
+                case BLUEC,   BLUES:unshiftEntity(E) break
+                case GREENC,  GREENS:unshiftEntity(E) break
+                case YELLOWC, YELLOWS:unshiftEntity(E) break
+                case TEALC,   TEALS:unshiftEntity(E) break
+                case PURPLEC, PURPLES:unshiftEntity(E) break
 
                 default, break
             }
@@ -155,7 +162,16 @@ event chat(Chatter:entity, Message:string, _:number)
         local Split = Message:lower():explode(" ")
         if(Split[1,string] == "camo")
         {
+            local AutoMix = 1
+            local Blue = BLUEC
             local Change = 1
+            local Green = GREENC
+            local Materials = array()
+            local Name = "None"
+            local Purple = PURPLEC
+            local Red = REDC
+            local Teal = TEALC
+            local Yellow = YELLOWC
             hideChat(1)
 
             switch(Split[2,string])
@@ -173,6 +189,11 @@ event chat(Chatter:entity, Message:string, _:number)
                     Change = 0
                 break
 
+                case "undo",
+                    for(I=1,4) {Materials[select(I,RED,BLUE,YELLOW,TEAL),string] = DEFAULTTEXTURE}
+                    AutoMix = 0
+                break
+
                 default,
                     hintOperator("Camo Scheme "+Split[2,string]+" not found! Use the 'lis' command to list available Camo Schemes!")
                     Change = 0
@@ -181,7 +202,22 @@ event chat(Chatter:entity, Message:string, _:number)
 
             if(Change)
             {
+                if(AutoMix)
+                {
+                    Yellow = (Red+Red+Blue)/3
+                    Teal   = (Red+Blue+Blue)/3
+                    Purple = (Green+(Red+Blue)*0.35)*0.8
+                }
 
+                foreach(_,E:entity = REDS)    {E:setMaterial(Materials[RED,string]) E:setColor(Red)}
+                foreach(_,E:entity = BLUES)   {E:setMaterial(Materials[BLUE,string]) E:setColor(Blue)}
+                foreach(_,E:entity = GREENS)  {E:setColor(Green)}
+                foreach(_,E:entity = YELLOWS) {E:setMaterial(Materials[YELLOW,string]) E:setColor(Yellow)}
+                foreach(_,E:entity = TEALS)   {E:setMaterial(Materials[TEAL,string]) E:setColor(Teal)}
+                foreach(_,E:entity = PURPLES) {E:setColor(Purple)}
+                
+                setName("milCamo "+VERSION+"\n"+
+                "Current Camo: "+Name+" ("+Split[2,string]+")")
             }
         }
     }
