@@ -832,6 +832,19 @@ event chat(Chatter:entity, Message:string, _:number)
                         }
                     }
                 }
+
+                if(->MILCAN)
+                {
+                    Camo = table()
+                    Camo["name",string] = Name
+                    Camo["red",array] = array(Materials[RED,string], Red)
+                    Camo["blue",array] = array(Materials[BLUE,string], Blue)
+                    Camo["green",vector] = Green
+                    Camo["yellow",array] = array(Materials[YELLOW,string], Yellow)
+                    Camo["teal",array] = array(Materials[TEAL,string], Teal)
+                    Camo["purple",vector] = Purple
+                    milCANOut()
+                }
                 
                 hintOperator("Current Camo: "+Name+"!")
                 soundPlay("spray",2,"player/sprayer.wav")
