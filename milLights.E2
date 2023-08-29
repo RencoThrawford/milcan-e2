@@ -28,6 +28,13 @@ v0 (2023-08-29):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// SETTINGS \\#
+    # Sets the E2's color and material, useful if you're using it as a Plate or a Light. If you don't need it, just comment them out!
+    entity():setColor(vec(255, 0, 0)) # Default: entity():setColor(vec(255, 0, 0)) 
+    entity():setMaterial("sprops/textures/sprops_metal6") # Default: entity():setMaterial("sprops/textures/sprops_metal6")
+
+
+
     #// INIT VARIABLES \\#
     BREAKLIGHTINDEXES = array()
     BREAKLIGHTS = array()
