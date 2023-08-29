@@ -88,6 +88,21 @@ function array table:milALSelectable()
     return Return
 }
 
+#[Updates the built-in table of ammunitions.
+Inputs:
+    This [ARRAY] - An array of Guns to build tables for.
+]#
+function void array:milALBuild()
+{
+    foreach(I, G:entity = This)
+    {
+        MilAMLib_Ammos[I,table] = table()
+        MilAMLib_Ammos[I,table] = G:milALBuild()
+        MilAMLib_Selectable[I,array] = array()
+        MilAMLib_Selectable[I,array] = MilAMLib_Ammos[I,table]:milALSelectable()
+    }
+}
+
 
 #///// MISC \\\\\#
 #// VERSION \\#
