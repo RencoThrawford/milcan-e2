@@ -3,11 +3,10 @@
 @persist [FREQUENCY_BALLISTICS FREQUENCY_MISC]:number # Frequencies
 @persist [Current_Gun]:entity [Range Weapons_Free]:number [Current_Vel Target_Pos Target_Vel]:vector # MILCAN Inputs
 @persist [Flight_Time]:number [Solution]:vector # MILCAN Outputs
-@persist [Table]:array # Runtime Globals
+@persist [Table]:array [GLATGMOverride]:number # Runtime Globals
 @persist [ELEVREFE]:entity [BACKLIGHT DISPLAY ELEVREFI]:number [VERSION]:string # Global Globals
 @trigger [MILCAN]
 @model models/props_lab/reciever01d.mdl
-@strict
 #[
 ///// CREDITS \\\\\
 E2 By:
@@ -39,6 +38,7 @@ if(first())
 
     #// INIT VARIABLES \\#
     Flight_Time = 0
+    GLATGMOverride = 0
     Solution = vec(0)
     Table = array()
     BACKLIGHT = 0
@@ -175,18 +175,22 @@ if(first())
 elseif(clk("ballistics"))
 {
     timer("ballistics", FREQUENCY_BALLISTICS)
-
     holoAng(ELEVREFI, ang(0,Current_Gun:angles():yaw(),0))
-    local GunRange = ((Current_Gun:massCenter() - Target_Pos):setZ(0):length())/MilBLLib_CONVERT
-    local AdjustedRange = GunRange-abs(ELEVREFE:elevation(Target_Pos)/MilBLLib_CONVERT)
-    local Lookup = milBallisticsTableInterp(Table, AdjustedRange)
     
-    Flight_Time = Lookup[2]
-    local GunDrift = (Current_Vel * Flight_Time)
-    local LeadDrift = (Target_Vel * Flight_Time)
-    local Opposite = renFCSLFindOpposite(AdjustedRange, Lookup[1])
+    if(GLATGMOverride) {Solution = vec(0)}
+    else
+    {
+        local GunRange = ((Current_Gun:massCenter() - Target_Pos):setZ(0):length())/MilBLLib_CONVERT
+        local AdjustedRange = GunRange-abs(ELEVREFE:elevation(Target_Pos)/MilBLLib_CONVERT)
+        local Lookup = milBallisticsTableInterp(Table, AdjustedRange)
+        
+        Flight_Time = Lookup[2]
+        local GunDrift = (Current_Vel * Flight_Time)
+        local LeadDrift = (Target_Vel * Flight_Time)
+        local Opposite = renFCSLFindOpposite(AdjustedRange, Lookup[1])
 
-    Solution = vec(0, 0, Opposite) - (GunDrift - LeadDrift)
+        Solution = vec(0, 0, Opposite) - (GunDrift - LeadDrift)
+    }
 
     milCANOut()
 }
@@ -206,7 +210,8 @@ else
         holoParent(ELEVREFI, Current_Gun)
         holoPos(ELEVREFI, Current_Gun:massCenter())
 
-        Table = milBallisticsTableCreate(Current_Gun)
+        if((Current_Gun:acfAmmoType() == "GLATGM")|(Current_Gun:acfMuzzleVel() == 0)) {GLATGMOverride = 1}
+        else{GLATGMOverride = 0 Table = milBallisticsTableCreate(Current_Gun)}
     }
     elseif(changed(Weapons_Free))
     {
