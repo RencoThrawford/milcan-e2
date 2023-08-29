@@ -1,0 +1,37 @@
+@name milCamo
+@inputs [MSGBUS]:table # Normal Inputs
+@persist [VERSION]:string # Misc Global
+@model models/props_lab/powerbox02c.mdl
+@autoupdate on
+@strict
+#[
+///// CREDITS \\\\\
+E2 By:
+    Bubbus - Original Applications
+    Fervidelstum - Base Chip, Presets, Updates
+    RedReaper - Enhanced Chip Capabilities, More Presets, Updates, Public Release
+    Renco - Implemented MSGBUS, Made Pretties, Sound, Presents, Better List Functionality
+    Ghosteh - More Camo Schemes
+
+
+
+///// VERSION LOG \\\\\
+v0 (2023-08-29):
+    Initial Development
+
+
+
+///// MILCAN \\\\\
+// MILCAN INPUTS \\
+// MILCAN OUTPUTS \\
+]#
+
+
+#///// INIT \\\\\#
+if(duped()|dupefinished()) {reset()}
+if(first())
+{
+    #// VERSION \\#
+    VERSION = "v0"
+    setName("milCamo "+VERSION)
+}
