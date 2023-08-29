@@ -20,12 +20,30 @@ E2 By:
 ///// VERSION LOG \\\\\
 v0 (2023-08-29):
     Initial Development
+v1 (2023-08-29):
+    Feature Parity with previous E2 (No procedural details however).
+    [ADDED] P2M Controller Support
+    [ADDED] Now functions standalone!
+    [ADDED] Outputs current Camo Scheme to the bus!
+    [ADDED] Delayed camo detection (1s), we'll see how this works.
 
 
 
 ///// MILCAN \\\\\
 // MILCAN INPUTS \\
+Gunner [ENTITY] - Allows the current Gunner to switch camos.
+Self [ARRAY] - Uses this instead of the integrated getConnectedEntities()
+
+
 // MILCAN OUTPUTS \\
+Camo [TABLE] - The current Camo Scheme.
+    Camo["name",string] = Camo Scheme Name
+    Camo["red",array]   = array(Material, Color)
+    Camo["blue",array]  = array(Material, Color)
+    Camo["green",vector] = Color
+    Camo["yellow",array] = array(Material, Color)
+    Camo["teal",array]   = array(Material, Color)
+    Camo["purple",vector] = Color
 ]#
 
 
@@ -119,7 +137,7 @@ if(first())
 
 
     #// VERSION \\#
-    VERSION = "v0"
+    VERSION = "v1r"
     setName("milCamo "+VERSION)
 }
 
