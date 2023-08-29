@@ -1,7 +1,9 @@
 @name milCamo
-@inputs [MSGBUS]:table # Normal Inputs
-@outputs [Self]:array [Gunner]:entity # MILCAN Inputs
+@inputs [MILCAN]:table # Normal Inputs
+@persist [Self]:array [Gunner]:entity # MILCAN Inputs
+@persist [Camo]:table # MILCAN Outputs
 @persist [BLUES GREENS P2M PURPLES REDS TEALS YELLOWS]:array [VERSION]:string [CAMOLIST]:table [BLUE GREEN PURPLE RED TEAL YELLOW]:vector # Misc Global
+@trigger [MILCAN]
 @model models/props_lab/powerbox02c.mdl
 @autoupdate on
 @strict
@@ -33,6 +35,8 @@ if(duped()|dupefinished()) {reset()}
 if(first())
 {
     #// INIT VARIABLES \\#
+    Camo = table()
+    Gunner = noentity()
     BLUE = vec(0, 0, 255)
     BLUES = array()
     CAMOLIST = table()
@@ -78,6 +82,35 @@ if(first())
         else{print("[milCamo] "+Message)}
     }
 
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Gunner = MILCAN["GUNNER",entity]
+            Self   = MILCAN["SELF",array]
+        }
+    }
+
+    #[Outputs everything to the bus.
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN)
+        {
+            MILCAN["CAMO",table] = Camo
+        }
+    }
+
+
+
+    #// DELAYED CHECKING \\#
+    milCANIn()
+    milCANOut()
+    if(!->MILCAN) {Self = entity():getConnectedEntities()}
+    timer("check", 1000)
+
 
 
     #// VERSION \\#
@@ -112,3 +145,7 @@ elseif(clk("check"))
         }
     }
 }
+
+
+
+milCANIn()
