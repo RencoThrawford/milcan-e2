@@ -8,7 +8,6 @@
 @persist [FloatingAngles ReloadTriggered]:array [CurrentGun Ready Safety]:number # Runtime Globals
 @persist [GUNS PARENTS RELOADSOUNDS RELOADTIMES RINGS]:array [GUNSETTINGS]:table # Global Variables
 @trigger [MILCAN]
-@strict
 #[
 ///// CREDITS \\\\\
 E2 By:
@@ -20,6 +19,8 @@ E2 By:
 ///// VERSION LOG \\\\\
 V0 (2023-08-28):
     Initial Development
+v1 (2023-08-29):
+    Complete feature parity with renHPTurret
 
 
 
@@ -29,7 +30,15 @@ V0 (2023-08-28):
 
 ///// MILCAN \\\\\
 // MILCAN INPUTS \\
+Aimpos "AIMPOS" [VECTOR] - Position we're aiming at.
+Ballistic_Solution "MAIN_GUN_SELECTED_BALLISTIC_SOLUTION" [VECTOR] - Position offset from aimpos to correct for ballistics.
+Gunner "GUNNER" [ENTITY] - Player controlling the turret(s).
+
+
 // MILCAN OUTPUTS \\
+Current_Gun "MAIN_GUN_SELECTED" [ENTITY] - The currently selected weapon.
+Override "WEAPONS_OVERRIDE" [NUMBER] - Overriding the firing interlock.
+Weapons_Free "WEAPONS_FREE" [NUMBER] - Turret unlocked?
 ]#
 
 
@@ -46,7 +55,7 @@ if(first())
     local RATETRAV = array(ang(15, 20, 0), ang(0, 0, 0), ang(15, 0, 0), ang(0, 0, 0), ang(0, 0, 0)) # Default: array(ang(15, 20, 0), ang(0, 0, 0), ang(15, 0, 0), ang(0, 0, 0), ang(0, 0, 0))
 
     # Unhides holograms so you may position them correctly.
-    local DEBUG = 1 # Default: 0
+    local DEBUG = 0 # Default: 0
 
     # Offset positions/angles; enable debug mode to see the hologram references.
     GUNOFFSETPOS = array(vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0)) # Default: array(vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0), vec(0, 0, 0))
@@ -66,7 +75,7 @@ if(first())
     # The sounds of the guns reloading
     RELOADSOUNDS = array("acf_extra/reload/reload_tankgun_1.wav", "", "", "", "") # Default: array("acf_extra/reload/reload_tankgun_1.wav", "", "", "", "")
     # Set this to the duration that's listed in the right pane of the sound selector.
-    RELOADTIMES = array(2.565, 0, 0, 0) # Default: array(2.565, 0, 0, 0)
+    RELOADTIMES = array(2.6, 0, 0, 0) # Default: array(2.6, 0, 0, 0)
 
 
     #/ FREQUENCIES \#
@@ -202,7 +211,7 @@ if(first())
 
 
     #// VERSION \\#
-    VERSION = "v0"
+    VERSION = "v1r"
     setName("milTurret "+VERSION)
 }
 
@@ -271,6 +280,8 @@ elseif(Gunner:isValid()&(!Ready))
     }
 
     Ready = 1
+    
+    soundPlay("success", 0.8, "buttons/bell1.wav")
     hintGunner("Finished parenting turret(s)!")
 }
 
