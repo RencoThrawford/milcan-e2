@@ -164,7 +164,7 @@ if(first())
             Self   = MILCAN["SELF",array]
             Gunner = MILCAN["GUNNER",entity]
             Aimpos = MILCAN["AIMPOS",vector]
-            Ballistic_Solution = MILCAN["BALLISITC_SOLUTION",vector]
+            Ballistic_Solution = MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector]
         }
     }
 
