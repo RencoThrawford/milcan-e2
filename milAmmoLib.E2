@@ -90,6 +90,26 @@ function array table:milALSelectable()
     return Return
 }
 
+#[Activates the desired ammo type, and deactivates the undesired ammo types.
+Inputs:
+    This [TABLE]    - Table from entity:milALBuild().
+    AIndex [NUMBER] - Number of selected ammo type.
+    Selectable [ARRAY] - Array from table:milALSelectable()
+    Notifier [ENTITY]  - Player/Vehicle to send a hint to.
+]#
+function void table:milALSelect(AIndex:number, Selectable:array, Notifier:entity)
+{
+    if(AIndex > Selectable:count()) {Notifier:milALHint("Impossible selection!")}
+    else
+    {
+        This[Selectable[AIndex,string],array]:milALActive(1)
+        local Temp = This:clone()
+        Temp:removeArray(Selectable[AIndex,string])
+        foreach(_, A:array = Temp) {A:milALActive(0)}
+        Notifier:milALHint(Selectable[AIndex,string]+" selected.")
+    }
+}
+
 #[Updates the built-in table of ammunitions.
 Inputs:
     This [ARRAY] - An array of Guns to build tables for.
