@@ -279,9 +279,10 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     if(Weapons_Free)
                     {
                         timer("turret", FREQUENCY_TURRET)
+                        soundPlay("locker", 0.7, "buttons/lever8.wav") soundVolume("locker", 0.5)
                         for(I=1, GUNSETTINGS:count()) {local G = GUNSETTINGS[I,array] G[1,entity]:soundPlay(I, 0, G[10,string]) soundVolume(I, 0)}
                     }
-                    else{stoptimer("turret")}
+                    else{stoptimer("turret") for(I=1, GUNSETTINGS:count()) {soundStop(I)} soundPlay("locker", 1, "vehicles/atv_ammo_close.wav") soundVolume("locker", 0.5)}
                 }
             break
 
