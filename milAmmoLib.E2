@@ -49,6 +49,27 @@ function void entity:milALHint(Message:string)
 
 
 #// PUBLIC \\#
+#[Builds a table of linkned ammunitions given a Gun Entity.
+Inputs:
+    This [ENTITY] - The Gun the table will be built for.
+Return:
+    [TABLE] - Table of linked ammunition.
+]#
+function table entity:milALBuild()
+{
+    local Return = table()
+
+    foreach(_, L:entity = This:acfLinks())
+    {
+        if(L:acfIsAmmo())
+        {
+            local ShellType = L:acfAmmoType()
+            if(!Return[ShellType,array]:count()) {Return[ShellType,array] = array()}
+            Return[ShellType,array]:pushEntity(L)
+            L:acfActive(0)
+        }
+    }
+}
 
 
 
