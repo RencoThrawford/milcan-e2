@@ -26,6 +26,28 @@ MilAMLib_TYPES_SHORT = array("AP", "APCR", "APDS", "APFSDS", "APHE", "FL", "GLAT
 
 #///// FUNCTIONS \\\\\#
 #// PRIVATE \\#
+#[Sets the activeness of an array of ACF Entities to the desired activeness.
+Inputs:
+    This   [ARRAY]  - The array of ACF Entities.
+    Active [NUMVER] - The desired activeness.
+]#
+function void array:milALActive(Active:number)
+{
+    foreach(_, E:entity = This) {E:acfActive(Active)}
+}
+
+#[Sends someone a message via a hint.
+Inputs:
+    This [ENTITY]    - Either a player (in a vehicle) or a vehicle to send the message to.
+    Message [STRING] - The message to send.
+]#
+function void entity:milALHint(Message:string)
+{
+    if(This:isPlayer()) {This:vehicle():hintDriver("[milAL] "+Message, 5.5)}
+    elseif(This:isVehicle()) {This:hintDriver("[milAL] "+Message, 5.5)}
+}
+
+
 #// PUBLIC \\#
 
 
