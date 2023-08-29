@@ -1,6 +1,7 @@
 @name milFCS
 @inputs [MILCAN]:table # Normal Inputs
 @persist [VERSION]:string # Misc Global
+@trigger [MILCAN]
 @model models/props_lab/reciever01d.mdl
 @strict
 #[
@@ -27,6 +28,11 @@ v0 (2023-08-29):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// LIBRARIES \\#
+    #include "milBallisticsLib"
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milFCS "+VERSION)
