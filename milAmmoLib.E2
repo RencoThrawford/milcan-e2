@@ -50,7 +50,7 @@ function void entity:milALHint(Message:string)
 
 
 #// PUBLIC \\#
-#[Builds a table of linkned ammunitions given a Gun Entity.
+#[Builds a table of linked ammunitions given a Gun Entity.
 Inputs:
     This [ENTITY] - The Gun the table will be built for.
 Return:
@@ -70,6 +70,8 @@ function table entity:milALBuild()
             L:acfActive(0)
         }
     }
+
+    return Return
 }
 
 #[Builds an array of selectable ammunitions in order.
