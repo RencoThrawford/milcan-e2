@@ -1,8 +1,9 @@
 @name milOptics
 @inputs [Cam]:wirelink [Seat Base]:entity # Generic Inputs
 @outputs [MILCAN]:table # Generic Outputs
-@persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR]:number [Aimpos Position Velocity]:vector # MILCAN Outputs
-@persist [FREQUENCY_BUS_UPDATE FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
+@persist [Main_Gun]:entity # MILCAN Inputs
+@persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR Range]:number [Aimpos Position Velocity]:vector # MILCAN Outputs
+@persist [FREQUENCT_AIMER_UPDATE FREQUENCY_BUS_UPDATE FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
 @persist [AIMERS]:array [CAMREF]:number [VERSION]:string # Misc Global
 @persist [Aimer Zoom]:number # Runtime Globals
 @model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
@@ -61,6 +62,7 @@ if(first())
 
     #/ FREQUENCIES \#
     # You really shouldn't mess with these.
+    FREQUENCT_AIMER_UPDATE = 150 # Default: 150 Updates readouts/indicators on the Aimer.
     FREQUENCY_BUS_UPDATE = 50 # Default: 50 Manually updates the bus.
     FREQUENCY_GUNNER_QUERY = 1000 # Default: 1000 Queries the Seat for a Gunner.
     FREQUENCY_SCOPE = 75 # Default: 75 Updates the scopes angles.
@@ -153,7 +155,7 @@ if(first())
     Index = holoEntity(CAMREF):milOLCreateScope(Index)
     Index++
 
-    milOLCreateDayAimer(Gunner, Index)
+    milOLCreateDayAimer(Gunner)
 
     #// FUNCTIONS \\#
     #[Grabs everything from the bus and stores it in global variables.
@@ -164,7 +166,7 @@ if(first())
         {
             #Ballistic_Solution = MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector]
             #Flight_Time        = MILCAN["MAIN_GUN_SELECTED_FLIGHT_TIME",number]
-            #Main_Gun           = MILCAN["MAIN_GUN_SELECTED",entity]
+            Main_Gun           = MILCAN["MAIN_GUN_SELECTED",entity]
             #Weapons_Free       = MILCAN["WEAPONS_FREE",number]
             #Weapons_Override   = MILCAN["WEAPONS_OVERRIDE",number]
             #Fire_Plan_Exe      = MILCAN["FIRE_PLAN_EXECUTED",number]
@@ -188,7 +190,7 @@ if(first())
             MILCAN["BALLISTIC_COMPUTER_LEAD_ON",number]        = 1
             MILCAN["BALLISTIC_COMPUTER_DRIFT_ON",number]       = 1
             MILCAN["BALLISTIC_COMPUTER_PARABOLIC_MODE",number] = 0
-            #MILCAN["RANGE",number]         = Range
+            MILCAN["RANGE",number]         = Range
             MILCAN["AIMPOS",vector]        = Aimpos
             MILCAN["VELOCITY",vector]      = Velocity
             MILCAN["POSITION",vector]      = Position
@@ -240,6 +242,13 @@ if(first())
 
 
 
+elseif(clk("aimer"))
+{
+    timer("aimer", FREQUENCT_AIMER_UPDATE)
+    if(!Cam_Off) {milOLUpdateAimer(Range, Main_Gun:acfReady())}
+}
+
+
 elseif(clk("scope"))
 {
     timer("scope", FREQUENCY_SCOPE)
@@ -262,6 +271,7 @@ elseif(clk("bus_update"))
     Curtime = curtime()
 
     Aimpos = Cam["HitPos",vector]
+    Range = ((holoEntity(CAMREF):pos() - Aimpos):setZ(0):length())/39.37
 
     milCANOut()
 }
@@ -276,8 +286,8 @@ elseif(clk("gunner_query"))
     if(changed(Gunner))
     {
         Gunner:milOLUpdateVis(!Cam_Off,(clamp(Zoom,90,300)-90)>0)
-        if(Gunner:isValid()) {Cam["Activated", number] = !Cam_Off timer("scope", FREQUENCY_SCOPE)}
-        else {Cam["Activated", number] = 0 stoptimer("scope")}
+        if(Gunner:isValid()) {Cam["Activated", number] = !Cam_Off timer("scope", FREQUENCY_SCOPE) timer("aimer", FREQUENCT_AIMER_UPDATE)}
+        else {Cam["Activated", number] = 0 stoptimer("scope") stoptimer("aimer")}
     }
 }
 
@@ -313,11 +323,11 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     switch(Aimer)
                     {
                         case 1,
-                            milOLCreateDayAimer(Gunner, MilOL_AIMERI)
+                            milOLCreateDayAimer(Gunner)
                             FLIR = 0
                         break
                         case 2,
-                            renOLCreateNightAimer(Gunner, MilOL_AIMERI)
+                            renOLCreateNightAimer(Gunner)
                             FLIR = 1
                         break
                     }
