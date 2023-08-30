@@ -1,5 +1,5 @@
 @name milOpticsLib
-@persist [MilOL_AIMERMAT]:string [MilOL_RED MilOL_BLACK MilOL_WHITE]:vector4
+@persist [MilOL_AIMERMAT]:string [MilOL_RED MilOL_GREEN MilOL_WHITE]:vector4
 @persist [MilOL_SCOPEGLASS]:string [MilOL_SCOPECOL]:vector4
 @persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
 @persist [MilOL_AimerTimer MilOL_AIMERRANGEI MilOL_AIMERREADYI]:number
@@ -25,7 +25,7 @@ MilOL_AIMERMAT   = "models/ihvtest/eyeball_l"
 MilOL_RED   = vec4(255,100,100,180)
 #MilOL_BLUE  = vec4(100,100,255,180)
 MilOL_GREEN = vec4(100,255,100,180)
-MilOL_BLACK = vec4(10,10,10,255)
+#MilOL_BLACK = vec4(10,10,10,255)
 MilOL_WHITE = vec4(240,240,240,255)
 
 MilOL_SCOPEGLASS = "HUD/scope_sniper_ll"
