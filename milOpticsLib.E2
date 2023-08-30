@@ -248,7 +248,7 @@ function number milOLCreateDayAimer(Player:entity)
 
     Player:milOLVis(MilOL_AIMERINDEX,0)
     MilOL_AIMERINDEX = MilOL_AIMERINDEX
-    for(D=14,20) {holoDelete(SIndex+D)}
+    for(D=14,20) {holoDelete(MilOL_SCOPEPARENTI+D)}
     return HIndex
 }
 
@@ -346,7 +346,7 @@ function number renOLCreateNightAimer(Player:entity)
     HIndex++
 
     Player:milOLVis(MilOL_AIMERINDEX,0)
-    for(D=10,20) {holoDelete(SIndex+D)}
+    for(D=10,20) {holoDelete(MilOL_SCOPEPARENTI+D)}
     return HIndex
 }
 
