@@ -1,5 +1,6 @@
 @name milMap
-@inputs [MILCAN]:table # Normal Inputs
+@inputs [MILCAN]:table [Screen]:wirelink # Normal Inputs
+@persist [FREQUENCY_MAP]:number # Frequencies
 @persist [VERSION]:string # Global Globals
 @trigger [MILCAN]
 @model models/props_lab/powerbox03a.mdl
@@ -33,7 +34,26 @@ if(first())
 
 
 
+    #// INIT \\#
+    FREQUENCY_MAP = 250 # Default: 250 Updates the map.
+
+
+
+    #// MISC \\#
+    if(->Screen) {timer("map", FREQUENCY_MAP)}
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milMap "+VERSION)
+}
+
+
+
+elseif(clk("map"))
+{
+    timer("map", FREQUENCY_MAP)
+
+    Screen:gtmp(1, 0, 0)
 }
