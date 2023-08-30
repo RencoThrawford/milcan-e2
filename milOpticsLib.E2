@@ -2,7 +2,7 @@
 @persist [MilOL_AIMERMAT]:string [MilOL_RED MilOL_BLACK MilOL_WHITE]:vector4
 @persist [MilOL_SCOPEGLASS]:string [MilOL_SCOPECOL]:vector4
 @persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
-@persist [MilOL_AIMERI]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
+@persist [MilOL_AIMERI MilOL_SCOPEPARENTI]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
 @persist [MilOL_VERSION]:string # Misc
 #[
 ///// CREDITS \\\\\
@@ -39,6 +39,7 @@ MilOL_SIGHTCAMO = array()
 MilOL_SCOPEINDEX = array()
 MilOL_SIGHTINDEX = array()
 MilOL_SCOPEPARENT = noentity()
+MilOL_SCOPEPARENTI = 0
 
 
 
@@ -113,8 +114,8 @@ Output:
 ]#
 function number milOLCreateDayAimer(Player:entity, SIndex:number)
 {
-    MilOL_AIMERI = SIndex
-    local HIndex = SIndex
+    MilOL_AIMERI = MilOL_SCOPEPARENTI+1
+    local HIndex = MilOL_SCOPEPARENTI+1
     MilOL_AIMERINDEX:clear()
 
     #//MAIN\\#
@@ -248,8 +249,8 @@ function number milOLCreateDayAimer(Player:entity, SIndex:number)
 
 function number renOLCreateNightAimer(Player:entity, SIndex:number)
 {
-    local HIndex = MilOL_AIMERI
-    local Old = MilOL_AIMERINDEX:count()
+    MilOL_AIMERI = MilOL_SCOPEPARENTI+1
+    local HIndex = MilOL_SCOPEPARENTI+1
     MilOL_AIMERINDEX:clear()
 
     #//MAIN\\#
@@ -336,7 +337,6 @@ function number renOLCreateNightAimer(Player:entity, SIndex:number)
     holoDisableShading(HIndex,1)
     holoBodygroup(HIndex,0,3)
     MilOL_AIMERINDEX:pushNumber(HIndex)
-    for(I = HIndex, MilOL_AIMERI+Old) {holoDelete(I-1)}
     HIndex++
 
     Player:milOLVis(MilOL_AIMERINDEX,0)
@@ -354,7 +354,6 @@ Return:
 function number entity:milOLCreateScope(Index:number)
 {
     local HIndex = Index
-    MilOL_SCOPEPARENT = This
 
     # Scope Tube
     holoCreate(HIndex, This:toWorld(vec(0, 0, 0)), vec(1, 1, 1.5), This:toWorld(ang(90, 0, 0)), vec(0), "hq_tube_thin")
@@ -373,13 +372,13 @@ function number entity:milOLCreateScope(Index:number)
     HIndex++
 
     # Scope Glass
-    holoCreate(HIndex, This:toWorld(vec(8.5, 0, 0)), vec(0.33, 0.33, 0.01), This:toWorld(ang(-90, 0, 0)), MilOL_SCOPECOL, "models/sprops/misc/domes/size_3/dome_36x18.mdl")
+    MilOL_SCOPEPARENT = holoCreate(HIndex, This:toWorld(vec(8.5, 0, 0)), vec(0.33, 0.33, 0.01), This:toWorld(ang(-90, 0, 0)), MilOL_SCOPECOL, "models/sprops/misc/domes/size_3/dome_36x18.mdl")
     holoParent(HIndex, This)
     holoMaterial(HIndex, MilOL_SCOPEGLASS)
     holoDisableShading(HIndex, 1)
     holoVisible(HIndex, players(), 0)
     MilOL_SCOPEINDEX:pushNumber(HIndex)
-    MilOL_SCOPEPARENT = holoEntity(HIndex)
+    MilOL_SCOPEPARENTI = HIndex
     HIndex++
 
     return Index
