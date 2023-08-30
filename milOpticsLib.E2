@@ -51,8 +51,8 @@ MilOL_AimerTimer = 20
 #// PRIVATE \\#
 #[Sets the submaterial of a Hologram.
 Inputs:
-    This [NUMBER] - Index of the Hologram.
-    SubIndex [NUMBER] - Index of the submaterial.
+    This [NUMBER] - HIndex of the Hologram.
+    SubIndex [NUMBER] - HIndex of the submaterial.
     Material [STRING] - Material to replace the material at the submaterial index.
 ]#
 function void number:milOLSubMaterial(SubIndex:number, Material:string)
@@ -355,13 +355,13 @@ function number renOLCreateNightAimer(Player:entity)
 #[Spawns a Scope Tube.
 Inputs:
     This  [ENTITY] - The Hologram index to parent to.
-    Index [NUMBER] - The starting Hologram index for the Scope.
+    HIndex [NUMBER] - The starting Hologram index for the Scope.
 Return:
     [NUMBER] - The last used Hologram index + 1.
 ]#
-function number entity:milOLCreateScope(Index:number)
+function number entity:milOLCreateScope(HIndex:number)
 {
-    local HIndex = Index
+    local HIndex = HIndex
 
     # Scope Tube
     holoCreate(HIndex, This:toWorld(vec(0, 0, 0)), vec(1, 1, 1.5), This:toWorld(ang(90, 0, 0)), vec(0), "hq_tube_thin")
@@ -389,19 +389,19 @@ function number entity:milOLCreateScope(Index:number)
     MilOL_SCOPEPARENTI = HIndex
     HIndex++
 
-    return Index
+    return HIndex
 }
 
 #[Spwans a Sight.
 Inputs:
     This [ENTITY] - The Entity to spawn the Sight on.
-    Index [NUMBER] - The starting Hologram index for the Sight.
+    HIndex [NUMBER] - The starting Hologram index for the Sight.
 Return:
     [NUMBER] - The last used Hologram index + 1.
 ]#
-function number entity:milOLCreateSight(Index:number)
+function number entity:milOLCreateSight(HIndex:number)
 {
-    local HIndex = Index
+    local HIndex = HIndex
 
     switch (This:model())
     {
@@ -456,6 +456,228 @@ function number entity:milOLCreateSight(Index:number)
             # Reflective Bit
             holoCreate(HIndex,This:toWorld(vec(-3.2,0,0)),vec(0.45,0.45,1),This:toWorld(ang(-90,0,0)),vec(255),"plane")
             holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR1)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+        break
+
+        #1A40-1 based sight
+        case "models/sprops/cuboids/height06/size_1/cube_6x12x6.mdl",
+            #Housing
+            holoCreate(HIndex,This:toWorld(vec(0.06,-0.4,-0.2)),vec(0.8,1.17,0.6),This:toWorld(ang(-1.5,90,0)),vec(255),"models/props_lab/powerbox02c.mdl")
+            holoParent(HIndex,This)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Glass Housing
+            holoCreate(HIndex,This:toWorld(vec(0,0.1,-0.6)),vec(0.5,0.9,-0.6),This:toWorld(ang(-89,90,0)),vec(255),"models/sprops/trans/misc/shiftplate_s.mdl")
+            holoParent(HIndex,This)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Glass
+            holoCreate(HIndex,This:toWorld(vec(0,3.9,-0.8)),vec(0.4,0.4,0.1),This:toWorld(ang(0,0,-91)),vec(255),"models/hunter/plates/plate025x025.mdl")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_GLASS)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Left Sight
+            holoCreate(HIndex,This:toWorld(vec(1.2,3,-0.8)),vec(0.2,0.4,0.4),This:toWorld(ang(0,0,-91)),vec(255),"models/hunter/plates/plate025x025.mdl")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR1)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Right Sight
+            holoCreate(HIndex,This:toWorld(vec(-1.2,3,-0.7)),vec(0.2,0.5,0.4),This:toWorld(ang(0,0,-91)),vec(255),"models/hunter/plates/plate025x025.mdl")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR2)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+        break
+
+        #M36E1 based sight
+        case "models/sprops/rectangles/size_1_5/rect_6x12x3.mdl",
+            #Housing
+            holoCreate(HIndex,This:toWorld(vec(0,-1.1,2.75)),vec(0.3,0.6,0.35),This:toWorld(ang(0,90,0)),vec(255),"models/props_c17/light_decklight01_off.mdl")
+            holoParent(HIndex,This)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Glass housing
+            holoCreate(HIndex,This:toWorld(vec(0,1,3.75)),vec(0.306,0.51,0.51),This:toWorld(ang(0,-90,-90)),vec(255),"models/props_junk/CinderBlock01a.mdl")
+            holoParent(HIndex,This)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Glass
+            holoCreate(HIndex,This:toWorld(vec(0,2.4,3.6)),vec(0.8,0.4,0.05),This:toWorld(ang(0,0,-90)),vec(255),"models/hunter/plates/plate025x025.mdl")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_GLASS)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Left Sight
+            holoCreate(HIndex,This:toWorld(vec(2.5,1.5,4)),vec(0.35,0.4,0.5),This:toWorld(ang(0,0,-90)),vec(255),"models/hunter/plates/plate025x025.mdl")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR1)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Right Sight
+            holoCreate(HIndex,This:toWorld(vec(-2.3,1.3,4)),vec(0.35,0.4,0.5),This:toWorld(ang(0,0,-95)),vec(255),"models/hunter/plates/plate025x025.mdl")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR2)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+        break
+
+
+        #!!DUAL AXIS SIGHTS!!#
+        #Generic dual axis
+        case "models/props_phx/misc/potato_launcher_cap.mdl",
+            RenOL_SIGHTMODE = 1
+            #Azimuth Base
+            holoCreate(HIndex,This:toWorld(vec(0,0,1.45)),vec(1.25,1.25,1),This:toWorld(ang(0)),vec(255),"cplane")
+            holoParent(HIndex,This)
+            RenOL_ROTSIGHTAZI = HIndex
+            local AziBase = holoEntity(HIndex)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Left Holder
+            holoCreate(HIndex,AziBase:toWorld(vec(0,5,5)),vec(0.25,0.15,0.25),This:toWorld(ang(0,90,0)),vec(255),"models/props_c17/gravestone003a.mdl")
+            holoParent(HIndex,AziBase)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Right Holder
+            holoCreate(HIndex,AziBase:toWorld(vec(0,-5,5)),vec(0.25,0.15,0.25),This:toWorld(ang(0,-90,0)),vec(255),"models/props_c17/gravestone003a.mdl")
+            holoParent(HIndex,AziBase)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Elevation Base
+            holoCreate(HIndex,AziBase:toWorld(vec(0,0,7)),vec(0),AziBase:toWorld(ang(0)),vec4(0),"cube")
+            holoParent(HIndex,AziBase)
+            RenOL_ROTSIGHTELE = HIndex
+            local EleBase = holoEntity(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Reflector Holder
+            holoCreate(HIndex,EleBase:toWorld(vec(0)),vec(0.5),EleBase:toWorld(ang(90,0,0)),vec(255),"models/Items/car_battery01.mdl")
+            holoParent(HIndex,EleBase)
+            local RefBase = holoEntity(HIndex)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Glass
+            holoCreate(HIndex,RefBase:toWorld(vec(0,0,2.75)),vec(0.36,0.5,1),RefBase:toWorld(ang(0)),vec(255),"plane")
+            holoParent(HIndex,RefBase)
+            holoMaterial(HIndex,MilOL_GLASS)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Left Reflector
+            holoCreate(HIndex,RefBase:toWorld(vec(0.1,1.35,2.5)),vec(0.36,0.23,1),RefBase:toWorld(ang(0)),vec(255),"plane")
+            holoParent(HIndex,RefBase)
+            holoMaterial(HIndex,MilOL_REFLECTOR1)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Right Reflector
+            holoCreate(HIndex,RefBase:toWorld(vec(0.1,-1.35,2.5)),vec(0.36,0.23,1),RefBase:toWorld(ang(0)),vec(255),"plane")
+            holoParent(HIndex,RefBase)
+            holoMaterial(HIndex,MilOL_REFLECTOR2)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+        break
+
+
+        #!!AZIMUTH SIGHTS!!#
+        #Box Sight
+        case "models/xqm/button1.mdl",
+        case "models/xqm/button2.mdl",
+        case "models/xqm/button3.mdl",
+            RenOL_SIGHTMODE = 2
+            local Scale = 1
+            if(Model == "models/xqm/button1.mdl") {Scale = 0.5}
+            elseif(Model == "models/xqm/button3.mdl") {Scale = 1.5}
+            #Box
+            holoCreate(HIndex,This:toWorld(vec(0,0,5.05)*Scale),vec(0.7)*Scale,This:toWorld(ang(0)),vec(255),"models/props_lab/powerbox02c.mdl")
+            holoParent(HIndex,This)
+            RenOL_ROTSIGHTAZI = HIndex
+            local Box = holoEntity(HIndex)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Reflector
+            holoCreate(HIndex,Box:toWorld(vec(3.3,0,0.4)*Scale),vec(0.5,0.5,1)*Scale,Box:toWorld(ang(90,0,0)),vec(255),"plane")
+            holoParent(HIndex,RenOL_ROTSIGHTAZI)
+            holoMaterial(HIndex,MilOL_REFLECTOR2)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+        break
+
+        #Low Profile
+        case "models/maxofs2d/hover_plate.mdl",
+            RenOL_SIGHTMODE = 2
+            #Body
+            holoCreate(HIndex,This:toWorld(vec(0,0,3.5)),vec(1,0.5,0.3),This:toWorld(ang(0)),vec(255),"models/props_c17/light_decklight01_off.mdl")
+            holoParent(HIndex,This)
+            holoClipEnabled(HIndex,1)
+            holoClip(HIndex,vec(4.5,0,0),vec(-1,0,0),0)
+            RenOL_ROTSIGHTAZI = HIndex
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Sight
+            holoCreate(HIndex,This:toWorld(vec(3.2,0,4.25)),vec(0.79,0.79,0.8),This:toWorld(ang(0)),vec(255),"models/sprops/trans/lights/light_c4.mdl")
+            holoParent(HIndex,RenOL_ROTSIGHTAZI)
+            holoSkin(HIndex,3) #Used as sort of a fall back if the server dosent have submaterial for some reason
+            HIndex:setSubMaterial(0,"WTP/metal_5")
+            HIndex:setSubMaterial(4,"sprops/textures/exh_inner")
+            HIndex:setSubMaterial(7,MilOL_GLASS)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+        break
+
+
+        #!!ELEVATION SIGHTS!!#
+        #Ugly Sight
+        case "models/hunter/plates/plate025x025.mdl",
+            RenOL_SIGHTMODE = 3
+            #Holder
+            holoCreate(HIndex,This:toWorld(vec(0,2.5,5)),vec(0.25,0.25,0.25),This:toWorld(ang(0,90,0)),vec(255),"models/props_c17/gravestone003a.mdl")
+            holoParent(HIndex,This)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Sight Holder
+            holoCreate(HIndex,This:toWorld(vec(0,0,7)),vec(1),This:toWorld(ang(0)),vec(255),"models/props_lab/reciever01d.mdl")
+            holoParent(HIndex,This)
+            RenOL_ROTSIGHTELE = HIndex
+            local Holder = holoEntity(HIndex)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Reflector
+            holoCreate(HIndex,Holder:toWorld(vec(5.8,-2.7,-0.42)),vec(0.21,0.41,1),Holder:toWorld(ang(90,0,0)),vec(255),"plane")
+            holoParent(HIndex,Holder)
             holoMaterial(HIndex,MilOL_REFLECTOR1)
             MilOL_SIGHTINDEX:pushNumber(HIndex)
             HIndex++
