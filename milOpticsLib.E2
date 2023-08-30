@@ -249,7 +249,7 @@ function number milOLCreateDayAimer(Player:entity)
 
     Player:milOLVis(MilOL_AIMERINDEX,0)
     MilOL_AIMERINDEX = MilOL_AIMERINDEX
-    for(D=14,20) {holoDelete(MilOL_SCOPEPARENTI+D)}
+    for(D=15,20) {holoDelete(MilOL_SCOPEPARENTI+D)}
     return HIndex
 }
 
