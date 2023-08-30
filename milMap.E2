@@ -40,7 +40,7 @@ if(first())
     #// INIT \\#
     Map_Point = vec(0)
     Pointer = vec2(0)
-    FREQUENCY_MAP = 250 # Default: 250 Updates the map.
+    FREQUENCY_MAP = 100 # Default: 100 Updates the map.
 
 
 
