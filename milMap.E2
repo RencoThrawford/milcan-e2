@@ -1,5 +1,7 @@
 @name milMap
 @inputs [MILCAN]:table [Screen]:wirelink # Normal Inputs
+@persist [Gunner]:entity [Cam_Off]:number [Position]:vector # MILCAN Inputs
+@persist [Map_Point]:vector # MILCAN Outputs
 @persist [FREQUENCY_MAP]:number # Frequencies
 @persist [VERSION]:string # Global Globals
 @trigger [MILCAN]
@@ -35,7 +37,33 @@ if(first())
 
 
     #// INIT \\#
+    Map_Pont = vec(0)
     FREQUENCY_MAP = 250 # Default: 250 Updates the map.
+
+
+
+    #// FUNCTIONS \\#
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Cam_Off  = MILCAN["CAM_OFF",number]
+            Gunner   = MILCAN["GUNNER",entity]
+            Position = MILCAN["POSITION",vector]
+        }
+    }
+
+    #[Outputs everything to the bus.
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN)
+        {
+            MILCAN["MAP_POINT",vector] = Map_Point
+        }
+    }
 
 
 
@@ -57,3 +85,6 @@ elseif(clk("map"))
 
     Screen:gtmp(1, 0, 0)
 }
+
+
+else{milCANIn()}
