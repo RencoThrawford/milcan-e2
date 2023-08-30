@@ -3,7 +3,7 @@
 @persist [MilOL_SCOPEGLASS]:string [MilOL_SCOPECOL]:vector4
 @persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
 @persist [MilOL_AimerTimer MilOL_AIMERRANGEI MilOL_AIMERREADYI]:number
-@persist [MilOL_SCOPEPARENTI]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
+@persist [MilOL_SCOPEPARENTI MilOL_SIGHTMODE MilOL_ROTSIGHTAZI MilOL_ROTSIGHTELE]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
 @persist [MilOL_VERSION]:string # Misc
 #[
 ///// CREDITS \\\\\
@@ -44,6 +44,9 @@ MilOL_SCOPEPARENTI = 0
 MilOL_AIMERRANGEI = 0
 MilOL_AIMERREADYI = 0
 MilOL_AimerTimer = 20
+MilOL_SIGHTMODE = 0
+MilOL_ROTSIGHTAZI = 0
+MilOL_ROTSIGHTELE = 0
 
 
 
@@ -541,11 +544,11 @@ function number entity:milOLCreateSight(HIndex:number)
         #!!DUAL AXIS SIGHTS!!#
         #Generic dual axis
         case "models/props_phx/misc/potato_launcher_cap.mdl",
-            RenOL_SIGHTMODE = 1
+            MilOL_SIGHTMODE = 1
             #Azimuth Base
             holoCreate(HIndex,This:toWorld(vec(0,0,1.45)),vec(1.25,1.25,1),This:toWorld(ang(0)),vec(255),"cplane")
             holoParent(HIndex,This)
-            RenOL_ROTSIGHTAZI = HIndex
+            MilOL_ROTSIGHTAZI = HIndex
             local AziBase = holoEntity(HIndex)
             MilOL_SIGHTCAMO:pushNumber(HIndex)
             MilOL_SIGHTINDEX:pushNumber(HIndex)
@@ -568,7 +571,7 @@ function number entity:milOLCreateSight(HIndex:number)
             #Elevation Base
             holoCreate(HIndex,AziBase:toWorld(vec(0,0,7)),vec(0),AziBase:toWorld(ang(0)),vec4(0),"cube")
             holoParent(HIndex,AziBase)
-            RenOL_ROTSIGHTELE = HIndex
+            MilOL_ROTSIGHTELE = HIndex
             local EleBase = holoEntity(HIndex)
             MilOL_SIGHTINDEX:pushNumber(HIndex)
             HIndex++
@@ -609,14 +612,14 @@ function number entity:milOLCreateSight(HIndex:number)
         case "models/xqm/button1.mdl",
         case "models/xqm/button2.mdl",
         case "models/xqm/button3.mdl",
-            RenOL_SIGHTMODE = 2
+            MilOL_SIGHTMODE = 2
             local Scale = 1
-            if(Model == "models/xqm/button1.mdl") {Scale = 0.5}
-            elseif(Model == "models/xqm/button3.mdl") {Scale = 1.5}
+            if(This:model() == "models/xqm/button1.mdl") {Scale = 0.5}
+            elseif(This:model() == "models/xqm/button3.mdl") {Scale = 1.5}
             #Box
             holoCreate(HIndex,This:toWorld(vec(0,0,5.05)*Scale),vec(0.7)*Scale,This:toWorld(ang(0)),vec(255),"models/props_lab/powerbox02c.mdl")
             holoParent(HIndex,This)
-            RenOL_ROTSIGHTAZI = HIndex
+            MilOL_ROTSIGHTAZI = HIndex
             local Box = holoEntity(HIndex)
             MilOL_SIGHTCAMO:pushNumber(HIndex)
             MilOL_SIGHTINDEX:pushNumber(HIndex)
@@ -624,7 +627,7 @@ function number entity:milOLCreateSight(HIndex:number)
 
             #Reflector
             holoCreate(HIndex,Box:toWorld(vec(3.3,0,0.4)*Scale),vec(0.5,0.5,1)*Scale,Box:toWorld(ang(90,0,0)),vec(255),"plane")
-            holoParent(HIndex,RenOL_ROTSIGHTAZI)
+            holoParent(HIndex,MilOL_ROTSIGHTAZI)
             holoMaterial(HIndex,MilOL_REFLECTOR2)
             MilOL_SIGHTINDEX:pushNumber(HIndex)
             HIndex++
@@ -632,24 +635,24 @@ function number entity:milOLCreateSight(HIndex:number)
 
         #Low Profile
         case "models/maxofs2d/hover_plate.mdl",
-            RenOL_SIGHTMODE = 2
+            MilOL_SIGHTMODE = 2
             #Body
             holoCreate(HIndex,This:toWorld(vec(0,0,3.5)),vec(1,0.5,0.3),This:toWorld(ang(0)),vec(255),"models/props_c17/light_decklight01_off.mdl")
             holoParent(HIndex,This)
             holoClipEnabled(HIndex,1)
             holoClip(HIndex,vec(4.5,0,0),vec(-1,0,0),0)
-            RenOL_ROTSIGHTAZI = HIndex
+            MilOL_ROTSIGHTAZI = HIndex
             MilOL_SIGHTCAMO:pushNumber(HIndex)
             MilOL_SIGHTINDEX:pushNumber(HIndex)
             HIndex++
 
             #Sight
             holoCreate(HIndex,This:toWorld(vec(3.2,0,4.25)),vec(0.79,0.79,0.8),This:toWorld(ang(0)),vec(255),"models/sprops/trans/lights/light_c4.mdl")
-            holoParent(HIndex,RenOL_ROTSIGHTAZI)
+            holoParent(HIndex,MilOL_ROTSIGHTAZI)
             holoSkin(HIndex,3) #Used as sort of a fall back if the server dosent have submaterial for some reason
-            HIndex:setSubMaterial(0,"WTP/metal_5")
-            HIndex:setSubMaterial(4,"sprops/textures/exh_inner")
-            HIndex:setSubMaterial(7,MilOL_GLASS)
+            HIndex:milOLSubMaterial(0,"WTP/metal_5")
+            HIndex:milOLSubMaterial(4,"sprops/textures/exh_inner")
+            HIndex:milOLSubMaterial(7,MilOL_GLASS)
             MilOL_SIGHTINDEX:pushNumber(HIndex)
             HIndex++
         break
@@ -658,7 +661,7 @@ function number entity:milOLCreateSight(HIndex:number)
         #!!ELEVATION SIGHTS!!#
         #Ugly Sight
         case "models/hunter/plates/plate025x025.mdl",
-            RenOL_SIGHTMODE = 3
+            MilOL_SIGHTMODE = 3
             #Holder
             holoCreate(HIndex,This:toWorld(vec(0,2.5,5)),vec(0.25,0.25,0.25),This:toWorld(ang(0,90,0)),vec(255),"models/props_c17/gravestone003a.mdl")
             holoParent(HIndex,This)
@@ -669,7 +672,7 @@ function number entity:milOLCreateSight(HIndex:number)
             #Sight Holder
             holoCreate(HIndex,This:toWorld(vec(0,0,7)),vec(1),This:toWorld(ang(0)),vec(255),"models/props_lab/reciever01d.mdl")
             holoParent(HIndex,This)
-            RenOL_ROTSIGHTELE = HIndex
+            MilOL_ROTSIGHTELE = HIndex
             local Holder = holoEntity(HIndex)
             MilOL_SIGHTCAMO:pushNumber(HIndex)
             MilOL_SIGHTINDEX:pushNumber(HIndex)
@@ -720,6 +723,33 @@ function void milOLUpdateAimer(Range:number,GunReady:number)
     }
 
     if(MilOL_AimerTimer) {MilOL_AimerTimer = MilOL_AimerTimer-1} else{MilOL_AimerTimer = 20}
+}
+
+#[Makes the sight rotate twords Aimpos if eligible.
+Inputs:
+    Aimpos [VECTOR] - Position to rotate twords.
+]#
+function void milOLUpdateSight(Aimpos:vector)
+{
+    switch(MilOL_SIGHTMODE)
+    {
+        case 1,
+            local AziEnt = holoEntity(MilOL_ROTSIGHTAZI)
+            local EleEnt = holoEntity(MilOL_ROTSIGHTELE)
+            holoAng(MilOL_ROTSIGHTAZI,AziEnt:toWorld(ang(0,AziEnt:bearing(Aimpos)*-0.5,0)))
+            holoAng(MilOL_ROTSIGHTELE,EleEnt:toWorld(ang(EleEnt:elevation(Aimpos)*-0.5,0,0)))
+        break
+
+        case 2,
+            local AziEnt = holoEntity(MilOL_ROTSIGHTAZI)
+            holoAng(MilOL_ROTSIGHTAZI,AziEnt:toWorld(ang(0,AziEnt:bearing(Aimpos)*-0.5,0)))
+        break
+
+        case 3,
+            local EleEnt = holoEntity(MilOL_ROTSIGHTELE)
+            holoAng(MilOL_ROTSIGHTELE,EleEnt:toWorld(ang(EleEnt:elevation(Aimpos)*-0.5,0,0)))
+        break
+    }
 }
 
 
