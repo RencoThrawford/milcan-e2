@@ -2,7 +2,7 @@
 @inputs [MILCAN]:table # Normal Inputs
 @persist [VERSION]:string # Global Globals
 @trigger [MILCAN]
-@model 
+@model models/props_lab/powerbox03a.mdl
 #[
 ///// CREDITS \\\\\
 E2 By:
@@ -29,7 +29,7 @@ if(first())
 {
     #// LIBRARIES \\#
     #include "GTMP3_Lib"
-    #include "milKeyLib"
+    #include "milKeysLib"
 
 
 
