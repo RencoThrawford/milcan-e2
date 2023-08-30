@@ -93,56 +93,6 @@ if(first())
     SOURCES = array("Aimpos", "SCRL", "GTMP", "Drone", "Test")
 
     MILCAN = table()
-    MILCAN["GUNNER",entity]       = noentity()
-    MILCAN["DRONE_TARGET",vector] = vec()
-    MILCAN["AIMPOS",vector]       = vec()
-    MILCAN["VELOCITY",vector]     = vec()
-    MILCAN["FIRE_COMMAND",number] = 0
-    MILCAN["SELF",array]          = array()
-    MILCAN["MAIN_GUN_SELECTED_FLIGHT_TIME",number] = 0
-    MILCAN["TARGET_TRACK",vector]          = vec()
-    MILCAN["MAIN_GUN_SELECTED",entity]     = noentity()
-    MILCAN["WEAPONS_FREE",number]          = 0
-    MILCAN["MAIN_GUN_IS_PARABOLIC",number] = 0
-    MILCAN["SPD_RATIO",number]             = 0
-    MILCAN["DRIVER",entity]                = noentity()
-    MILCAN["STEERING_INPUT",number]        = 0
-    MILCAN["FLIR",number]                  = 0
-    MILCAN["BALLISTIC_COMPUTER_POWER_ON",number]          = 0
-    MILCAN["BALLISTIC_COMPUTER_LEAD_ON",number]           = 0
-    MILCAN["BALLISTIC_COMPUTER_DRIFT_ON",number]          = 0
-    MILCAN["BALLISTIC_COMPUTER_PARABOLIC_MODE",number]    = 0
-    MILCAN["TARGET_SPEED",vector]                         = vec(0)
-    MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector] = vec(0)
-    MILCAN["BALLISTIC_COMPUTER_TABLE",table]              = table()
-    MILCAN["CMDR_TARGET",vector]    = vec(0)
-    MILCAN["POSITION",vector]       = Base:pos()
-    MILCAN["ALERT_LEVEL",number]    = 0
-    MILCAN["THREAT_DATA",array]     = array()
-    MILCAN["COUNTER_TARGET",entity] = noentity()
-    MILCAN["COUNTER_SPEED",vector]  = vec(0)
-    MILCAN["RADAR_DATA",array]      = array()
-    MILCAN["BREAKS_APPLIED",number] = 0
-    MILCAN["SUSPENSION_HEIGHT_SETTING",number] = 0
-    MILCAN["MAP_POINT",vector]   = vec(0)
-    MILCAN["RPM",number]         = 0
-    MILCAN["ENGINES",array]      = array()
-    MILCAN["FUEL_ON",number]     = 0
-    MILCAN["POWERBAND",vector]   = vec(0)
-    MILCAN["MOUSE_STEER",number] = 0
-    MILCAN["TRANSMISSION_MODE",number]  = 0
-    MILCAN["WEAPONS_OVERRIDE",number]   = 0
-    MILCAN["FIRE_PLAN_EXECUTED",number] = 0
-    MILCAN["TEST_TARGET",vector]        = vec(0)
-    MILCAN["RANGE",number]              = 0
-    MILCAN["ANGLE",angle]               = Base:angles()
-    MILCAN["CAM_OFF",number]            = 0
-    MILCAN["AUTOMATIC_COUNTERMEASURES",number] = 0
-    MILCAN["CURTIME",number]        = curtime()
-    MILCAN["REARVIEW",number]       = 0
-    MILCAN["NODE_LISTING",array]    = array()
-    MILCAN["NODE_NAMES",array]      = array()
-    MILCAN["NODE_ERROR_MSGS",array] = array()
 
 
 
