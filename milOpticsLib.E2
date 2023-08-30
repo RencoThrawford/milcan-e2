@@ -3,7 +3,7 @@
 @persist [MilOL_SCOPEGLASS]:string [MilOL_SCOPECOL]:vector4
 @persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
 @persist [MilOL_AimerTimer MilOL_AIMERRANGEI MilOL_AIMERREADYI]:number
-@persist [MilOL_SCOPEPARENTI MilOL_SIGHTMODE MilOL_ROTSIGHTAZI MilOL_ROTSIGHTELE]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
+@persist [MilOL_SCOPEPARENTI MilOL_SIGHTMODE MilOL_ROTSIGHTAZI MilOL_ROTSIGHTELE]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity [MilOL_CAMOMAT]:string [MilOL_CAMOCOL]:table
 @persist [MilOL_VERSION]:string # Misc
 #[
 ///// CREDITS \\\\\
@@ -47,6 +47,13 @@ MilOL_AimerTimer = 20
 MilOL_SIGHTMODE = 0
 MilOL_ROTSIGHTAZI = 0
 MilOL_ROTSIGHTELE = 0
+
+MilOL_CAMOCOL = table()
+MilOL_CAMOCOL["red",vector]    = vec(255, 0, 0)
+MilOL_CAMOCOL["blue",vector]   = vec(0, 0, 255)
+MilOL_CAMOCOL["yellow",vector] = vec(255, 255, 0)
+MilOL_CAMOCOL["teal",vector]   = vec(0, 255, 255)
+MilOL_CAMOMAT = "sprops/textures/sprops_metal6"
 
 
 
@@ -749,6 +756,21 @@ function void milOLUpdateSight(Aimpos:vector)
             local EleEnt = holoEntity(MilOL_ROTSIGHTELE)
             holoAng(MilOL_ROTSIGHTELE,EleEnt:toWorld(ang(EleEnt:elevation(Aimpos)*-0.5,0,0)))
         break
+    }
+}
+
+#[Applies a camo scheme to the sight if one is used. Also applies the camo scheme to the E2 itself.
+Inputs:
+    Color [STRING] - "red", "blue", "teal", or "yellow".
+]#
+function void milOLCamoSight(Color:string)
+{
+    if(MilOL_SIGHTCAMO:count())
+    {
+        local Color = MilOL_CAMOCOL[Color:lower(),vector]
+        foreach(_, H:number = MilOL_SIGHTCAMO) {holoColor(H, Color) holoMaterial(H, MilOL_CAMOMAT)}
+        entity():setColor(Color)
+        entity():setMaterial(MilOL_CAMOMAT)
     }
 }
 
