@@ -307,7 +307,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case MilKL_KEYS["AIMER-CYCLE",string],
                 if(Pressed)
                 {
-                    if(Aimer+1 > AIMERS:count()) {Aimer = 1} else{Aimer++}
+                    if(Aimer+1 > 2) {Aimer = 1} else{Aimer++}
                     soundPlay("aimer switch",1.1,"buttons/button1.wav")
                     soundVolume("aimer switch",0.5)
                     switch(Aimer)
@@ -319,9 +319,6 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                         case 2,
                             renOLCreateNightAimer(Gunner, MilOL_AIMERI)
                             FLIR = 1
-                        break
-                        case 3,
-                            FLIR = 0
                         break
                     }
                     hintGunner("Aimer switched to: "+AIMERS[Aimer, string]+".")
