@@ -115,7 +115,6 @@ function number milOLCreateDayAimer(Player:entity, SIndex:number)
 {
     MilOL_AIMERI = SIndex
     local HIndex = SIndex
-    foreach(_, I:number = MilOL_AIMERINDEX) {holoDelete(I)}
     MilOL_AIMERINDEX:clear()
 
     #//MAIN\\#
@@ -243,6 +242,7 @@ function number milOLCreateDayAimer(Player:entity, SIndex:number)
 
     Player:milOLVis(MilOL_AIMERINDEX,0)
     MilOL_AIMERINDEX = MilOL_AIMERINDEX
+    for(D=14,20) {holoDelete(SIndex+D)}
     return HIndex
 }
 
@@ -340,6 +340,7 @@ function number renOLCreateNightAimer(Player:entity, SIndex:number)
     HIndex++
 
     Player:milOLVis(MilOL_AIMERINDEX,0)
+    for(D=10,20) {holoDelete(SIndex+D)}
     return HIndex
 }
 
@@ -356,7 +357,15 @@ function number entity:milOLCreateScope(Index:number)
     MilOL_SCOPEPARENT = This
 
     # Scope Tube
-    holoCreate(HIndex, This:toWorld(vec(2.5, 0, 0)), vec(1), This:toWorld(ang(90, 0, 0)), vec(0), "hq_tube_thin")
+    holoCreate(HIndex, This:toWorld(vec(0, 0, 0)), vec(1, 1, 1.5), This:toWorld(ang(90, 0, 0)), vec(0), "hq_tube_thin")
+    holoParent(HIndex, This)
+    holoDisableShading(HIndex, 1)
+    holoVisible(HIndex, players(), 0)
+    MilOL_SCOPEINDEX:pushNumber(HIndex)
+    HIndex++
+
+    # Scope Rear
+    holoCreate(HIndex, This:toWorld(vec(-8.5, 0, 0)), vec(1), This:toWorld(ang(90, 0, 0)), vec(0), "cplane")
     holoParent(HIndex, This)
     holoDisableShading(HIndex, 1)
     holoVisible(HIndex, players(), 0)
@@ -371,7 +380,7 @@ function number entity:milOLCreateScope(Index:number)
     holoVisible(HIndex, players(), 0)
     MilOL_SCOPEINDEX:pushNumber(HIndex)
     MilOL_SCOPEPARENT = holoEntity(HIndex)
-    Index++
+    HIndex++
 
     return Index
 }
