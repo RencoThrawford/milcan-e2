@@ -84,6 +84,7 @@ elseif(clk("map"))
     timer("map", FREQUENCY_MAP)
 
     Screen:gtmp(1, 0, 0)
+    gtmp_trackCoordinate(50, Position)
 }
 
 
