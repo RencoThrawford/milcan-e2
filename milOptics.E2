@@ -62,7 +62,7 @@ if(first())
 
     #/ FREQUENCIES \#
     # You really shouldn't mess with these.
-    FREQUENCT_AIMER_UPDATE = 150 # Default: 150 Updates readouts/indicators on the Aimer.
+    FREQUENCT_AIMER_UPDATE = 150 # Default: 150 Updates readouts/indicators on the Aimer, and updates the position of the Sight.
     FREQUENCY_BUS_UPDATE = 50 # Default: 50 Manually updates the bus.
     FREQUENCY_GUNNER_QUERY = 1000 # Default: 1000 Queries the Seat for a Gunner.
     FREQUENCY_SCOPE = 75 # Default: 75 Updates the scopes angles.
@@ -245,6 +245,7 @@ if(first())
 elseif(clk("aimer"))
 {
     timer("aimer", FREQUENCT_AIMER_UPDATE)
+    milOLUpdateSight(Aimpos)
     if(!Cam_Off) {milOLUpdateAimer(Range, Main_Gun:acfReady())}
 }
 
