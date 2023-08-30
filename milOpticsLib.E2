@@ -116,7 +116,7 @@ Inputs:
 Output:
     [NUMBER] - The last Hologram index used + 1.
 ]#
-function number milOLCreateDayAimer(Player:entity, SIndex:number)
+function number milOLCreateDayAimer(Player:entity)
 {
     local HIndex = MilOL_SCOPEPARENTI+1
     MilOL_AIMERINDEX:clear()
@@ -252,7 +252,7 @@ function number milOLCreateDayAimer(Player:entity, SIndex:number)
     return HIndex
 }
 
-function number renOLCreateNightAimer(Player:entity, SIndex:number)
+function number renOLCreateNightAimer(Player:entity)
 {
     local HIndex = MilOL_SCOPEPARENTI+1
     MilOL_AIMERINDEX:clear()
