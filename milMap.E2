@@ -3,6 +3,7 @@
 @persist [Gunner]:entity [Cam_Off]:number [Position]:vector # MILCAN Inputs
 @persist [Map_Point]:vector # MILCAN Outputs
 @persist [FREQUENCY_MAP]:number # Frequencies
+@persist [Pointer]:vector2 # Runtime Globals
 @persist [VERSION]:string # Global Globals
 @trigger [MILCAN]
 @model models/props_lab/powerbox03a.mdl
@@ -37,7 +38,8 @@ if(first())
 
 
     #// INIT \\#
-    Map_Pont = vec(0)
+    Map_Point = vec(0)
+    Pointer = vec2(0)
     FREQUENCY_MAP = 250 # Default: 250 Updates the map.
 
 
@@ -85,6 +87,16 @@ elseif(clk("map"))
 
     Screen:gtmp(1, 0, 0)
     gtmp_trackCoordinate(50, Position)
+
+    if(Cam_Off & (!Gunner:isTyping()))
+    {
+        local PointerSpeed =  0.01 + (Gunner:keyPressed(MilKL_KEYS["MAP_SPEED",string]) * 0.03)
+        Pointer = clamp(Pointer + vec2(Gunner:keyPressed(MilKL_KEYS["MAP_UP",string]) - Gunner:keyPressed(MilKL_KEYS["MAP_DOWN",string])
+        ,Gunner:keyPressed(MilKL_KEYS["MAP_LEFT",string]) - Gunner:keyPressed(MilKL_KEYS["MAP_RIGHT",string])) * PointerSpeed,vec2(-1),vec2(1))
+        Map_Point = gtmp_plotProportion(10,Pointer)
+
+        milCANOut()
+    }
 }
 
 
