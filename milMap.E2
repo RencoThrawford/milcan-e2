@@ -90,9 +90,9 @@ elseif(clk("map"))
 
     if(Cam_Off & (!Gunner:isTyping()))
     {
-        local PointerSpeed =  0.01 + (Gunner:keyPressed(MilKL_KEYS["MAP_SPEED",string]) * 0.03)
-        Pointer = clamp(Pointer + vec2(Gunner:keyPressed(MilKL_KEYS["MAP_UP",string]) - Gunner:keyPressed(MilKL_KEYS["MAP_DOWN",string])
-        ,Gunner:keyPressed(MilKL_KEYS["MAP_LEFT",string]) - Gunner:keyPressed(MilKL_KEYS["MAP_RIGHT",string])) * PointerSpeed,vec2(-1),vec2(1))
+        local PointerSpeed =  0.01 + (Gunner:keyPressed(MilKL_KEYS["MAP-SPEED",string]) * 0.03)
+        Pointer = clamp(Pointer + vec2(Gunner:keyPressed(MilKL_KEYS["MAP-UP",string]) - Gunner:keyPressed(MilKL_KEYS["MAP-DOWN",string])
+        ,Gunner:keyPressed(MilKL_KEYS["MAP-LEFT",string]) - Gunner:keyPressed(MilKL_KEYS["MAP-RIGHT",string])) * PointerSpeed,vec2(-1),vec2(1))
         Map_Point = gtmp_plotProportion(10,Pointer)
 
         milCANOut()
