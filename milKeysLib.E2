@@ -79,7 +79,7 @@ MilKL_KEYS["LASE",string] = "mouse_5" # Default: "mouse_5"
 MilKL_KEYS["PARA-TOGGLE",string] = "g" # Default: "g"
 
 # Switches between the different aimpoint sources.
-MilKL_KEYS["SOURCE-CYCLE",string] = "I" # Default: "i"
+MilKL_KEYS["SOURCE-CYCLE",string] = "i" # Default: "i"
 
 # Raise/lower the white flag.
 MilKL_KEYS["FLAG",string] = "y" # Default: "y"
