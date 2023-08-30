@@ -18,12 +18,20 @@ E2 By:
 ///// VERSION LOG \\\\\
 v0 (2023-08-30):
     Initial Development
+v1 (2023-08-30):
+    Full feature parity with renMap
 
 
 
-///// INIT \\\\\
+///// MILCAN \\\\\
 // MILCAN INPUTS \\
+Gunner   "GUNNER" [ENTITY] - Gunner who will controls the Map.
+Cam_Off  "CAM_OFF" [NUMBER] - Gunner can only control when the camera is disabled (first person).
+Position "POSITION" [VECTOR] - Our current position, plots it onto the map to aid with navigation.
+
+
 // MILCAN OUTPUTS \\
+Map_Point "MAP_POINT" [VECTOR] - World map position of the selected point on the Map.
 ]#
 
 
@@ -75,7 +83,7 @@ if(first())
 
 
     #// VERSION \\#
-    VERSION = "v0"
+    VERSION = "v1r"
     setName("milMap "+VERSION)
 }
 
