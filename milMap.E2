@@ -27,6 +27,12 @@ v0 (2023-08-30):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// LIBRARIES \\#
+    #include "GTMP3_Lib"
+    #include "milKeyLib"
+
+
+
     #// VERSION \\#
     VERSION = "v0"
     setName("milMap "+VERSION)
