@@ -2,7 +2,8 @@
 @persist [MilOL_AIMERMAT]:string [MilOL_RED MilOL_BLACK MilOL_WHITE]:vector4
 @persist [MilOL_SCOPEGLASS]:string [MilOL_SCOPECOL]:vector4
 @persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
-@persist [MilOL_AIMERI MilOL_SCOPEPARENTI]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
+@persist [MilOL_AimerTimer MilOL_AIMERRANGEI MilOL_AIMERREADYI]:number
+@persist [MilOL_SCOPEPARENTI]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity
 @persist [MilOL_VERSION]:string # Misc
 #[
 ///// CREDITS \\\\\
@@ -23,7 +24,7 @@ v0 (2023-08-25):
 MilOL_AIMERMAT   = "models/ihvtest/eyeball_l"
 MilOL_RED   = vec4(255,100,100,180)
 #MilOL_BLUE  = vec4(100,100,255,180)
-#MilOL_GREEN = vec4(100,255,100,180)
+MilOL_GREEN = vec4(100,255,100,180)
 MilOL_BLACK = vec4(10,10,10,255)
 MilOL_WHITE = vec4(240,240,240,255)
 
@@ -40,6 +41,9 @@ MilOL_SCOPEINDEX = array()
 MilOL_SIGHTINDEX = array()
 MilOL_SCOPEPARENT = noentity()
 MilOL_SCOPEPARENTI = 0
+MilOL_AIMERRANGEI = 0
+MilOL_AIMERREADYI = 0
+MilOL_AimerTimer = 20
 
 
 
@@ -114,7 +118,6 @@ Output:
 ]#
 function number milOLCreateDayAimer(Player:entity, SIndex:number)
 {
-    MilOL_AIMERI = MilOL_SCOPEPARENTI+1
     local HIndex = MilOL_SCOPEPARENTI+1
     MilOL_AIMERINDEX:clear()
 
@@ -203,6 +206,7 @@ function number milOLCreateDayAimer(Player:entity, SIndex:number)
     holoDisableShading(HIndex,1)
     holoBodygroup(HIndex,0,3)
     MilOL_AIMERINDEX:pushNumber(HIndex)
+    MilOL_AIMERRANGEI = HIndex
     HIndex++
 
     #Middle Range Digit
@@ -239,6 +243,7 @@ function number milOLCreateDayAimer(Player:entity, SIndex:number)
     holoMaterial(HIndex,MilOL_AIMERMAT)
     holoDisableShading(HIndex,1)
     MilOL_AIMERINDEX:pushNumber(HIndex)
+    MilOL_AIMERREADYI = HIndex
     HIndex++
 
     Player:milOLVis(MilOL_AIMERINDEX,0)
@@ -249,9 +254,9 @@ function number milOLCreateDayAimer(Player:entity, SIndex:number)
 
 function number renOLCreateNightAimer(Player:entity, SIndex:number)
 {
-    MilOL_AIMERI = MilOL_SCOPEPARENTI+1
     local HIndex = MilOL_SCOPEPARENTI+1
     MilOL_AIMERINDEX:clear()
+    MilOL_AIMERREADYI = 0
 
     #//MAIN\\#
     #Middle Vertical
@@ -319,6 +324,7 @@ function number renOLCreateNightAimer(Player:entity, SIndex:number)
     holoDisableShading(HIndex,1)
     holoBodygroup(HIndex,0,3)
     MilOL_AIMERINDEX:pushNumber(HIndex)
+    MilOL_AIMERRANGEI = HIndex
     HIndex++
 
     #Middle Range Digit
@@ -473,6 +479,24 @@ function void entity:milOLUpdateVis(CamOn:number, ThirdPerson:number)
     Player:milOLVis(MilOL_AIMERINDEX, 0)
 }
 
+#[Updates all of the indicators and stuff.
+Inputs:
+    Range [NUMBER] - The current range to whatever we're aiming at.
+    GunReady [NUMBER] - Gun ready to fire?
+]#
+function void milOLUpdateAimer(Range:number,GunReady:number)
+{
+    if(((MilOL_AimerTimer % 16)==1) & MilOL_AIMERRANGEI)
+    {
+        MilOL_AIMERRANGEI:milOLUpdateDigits(Range)
+    }
+    elseif(((MilOL_AimerTimer % 8)) & MilOL_AIMERREADYI)
+    {
+        holoColor(MilOL_AIMERREADYI, GunReady ? MilOL_GREEN : MilOL_RED)
+    }
+
+    if(MilOL_AimerTimer) {MilOL_AimerTimer = MilOL_AimerTimer-1} else{MilOL_AimerTimer = 20}
+}
 
 
 #///// MISC \\\\\#
