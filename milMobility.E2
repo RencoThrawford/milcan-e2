@@ -541,7 +541,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["MOUSE-TOGGLE",string],
-                if(Pressed) {Mouse_Steer = !Mouse_Steer hintOperator("Mouse Steer: "+ACTIVATIONS[Mouse_Steer, string]+".")}
+                if(Pressed) {Mouse_Steer = !Mouse_Steer hintOperator("Mouse Steer: "+ACTIVATIONS[Mouse_Steer, string]+".") AD = 0}
             break
 
             case MilKL_KEYS["SAFETY",string],
