@@ -1,6 +1,6 @@
 @name milLights
 @inputs [MILCAN]:table [Light Plate]:entity [Lights Plates]:array # Normal Inputs
-@persist [Breaks_Applied]:number [Transmission_Mode]:string # MILCAN Inputs
+@persist [Brakes_Applied]:number [Transmission_Mode]:string # MILCAN Inputs
 @persist [BREAKLIGHTINDEXES BREAKLIGHTS REVERSELIGHTSINDEXES REVERSELIGHTS]:array [SERIALNUMBER]:number [VERSION]:string # Global Globals
 @trigger [MILCAN]
 @model models/sprops/cuboids/height06/size_1/cube_6x6x6.mdl
@@ -22,7 +22,7 @@ v1 (2023-08-29):
 
 ///// MILCAN \\\\\
 // MILCAN INPUTS \\
-Breaks_Applied BREAKS_APPLIED" [NUMBER] - Used for lights.
+Brakes_Applied Brakes_Applied" [NUMBER] - Used for lights.
 Transmission_Mode TRANSMISSION_MODE" [STRING] - Also used for lights
 ]#
 
@@ -184,7 +184,7 @@ if(first())
     {
         if(->MILCAN)
         {
-            Breaks_Applied    = MILCAN["BREAKS_APPLIED",number]
+            Brakes_Applied    = MILCAN["BRAKES_APPLIED",number]
             Transmission_Mode = MILCAN["TRANSMISSION_MODE",string]
         }
     }
@@ -208,7 +208,7 @@ if(first())
 
 else
 {
-    if(changed(Breaks_Applied)) {foreach(_, BL:number = BREAKLIGHTINDEXES) {holoColor(BL, BREAKLIGHTS[Breaks_Applied,vector]) holoDisableShading(BL, Breaks_Applied)}}
+    if(changed(Brakes_Applied)) {foreach(_, BL:number = BREAKLIGHTINDEXES) {holoColor(BL, BREAKLIGHTS[Brakes_Applied,vector]) holoDisableShading(BL, Brakes_Applied)}}
     if(changed(Transmission_Mode))
     {
         local Reversing = (Transmission_Mode == "REVERSE")
