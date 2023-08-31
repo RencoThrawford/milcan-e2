@@ -236,9 +236,8 @@ else
 
 event removed(_:number)
 {
-    Solution = vec(0)
-    Flight_Time = 0
-    milCANOut()
+    MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector] = vec(0)
+    MILCAN["MAIN_GUN_SELECTED_FLIGHT_TIME",number]        = 0
 }
 
 
