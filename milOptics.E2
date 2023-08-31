@@ -192,6 +192,7 @@ if(first())
     #// BUS \\#
     milCANIn()
     Self = (->Base ? Base : entity()):getConnectedEntities()
+    Cam["Filter",array] = Self
     milCANOut()
 
 
