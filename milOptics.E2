@@ -1,6 +1,6 @@
 @name milOptics
 @inputs [Cam]:wirelink [Seat Base]:entity # Generic Inputs
-@outputs [MILCAN]:table # Generic Outputs
+@outputs [MILCAN]:table [Countermeasures]:number # Generic Outputs
 @persist [Main_Gun]:entity [Drone_Target Map_Point Test_Target]:vector # MILCAN Inputs
 @persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR Range]:number [Aimpos Position Velocity]:vector # MILCAN Outputs
 @persist [FREQUENCT_AIMER_UPDATE FREQUENCY_BUS_UPDATE FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
@@ -328,6 +328,10 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     hintGunner("Aimer switched to: "+AIMERS[Aimer, string]+".")
                     Cam["FLIR",number] = FLIR
                 }
+            break
+
+            case MilKL_KEYS["COUNTERMEASURES",string],
+                Countermeasures = Pressed
             break
 
             case MilKL_KEYS["SOURCE-CYCLE",string],
