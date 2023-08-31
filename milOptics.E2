@@ -263,6 +263,30 @@ elseif(clk("gunner_query"))
 
 
 
+event chat(Chatter:entity, Message:string, _:number)
+{
+    if(Chatter == Gunner)
+    {
+        local Split = Message:lower():explode(" ")
+        switch(Split[1,string])
+        {
+            case "freezeself",
+            case "fs",
+                foreach(_, E:entity = Self)
+                {
+                    #ifdef entity:propFreeze(number)
+                        E:propFreeze(Split[2,string]:toNumber())
+                    #endif
+
+                    hideChat(1)
+                }
+            break
+        }
+    }
+}
+
+
+
 event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 {
     if(Keyer == Gunner & !Gunner:isTyping())
