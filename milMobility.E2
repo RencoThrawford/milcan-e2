@@ -380,6 +380,7 @@ if(first())
         holoVisible(1, players(), 0)
         Cam["Parent",entity] = holoEntity(1)
         Cam["FOV",number] = Zoom
+        Cam["FilterEntities",array] = Self
     }
     milCANIn()
     milCANOut()
