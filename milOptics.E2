@@ -84,7 +84,6 @@ if(first())
     Velocity = vec(0)
     Position = vec(0)
     Angle = ang(0)
-    Self = (->Base ? Base : entity()):getConnectedEntities() # If Base is wired, getconnectedentities from that, else use the e2 itself.
     Curtime = curtime()
     Range = 0
     Aimpos = vec(0)
@@ -192,6 +191,7 @@ if(first())
 
     #// BUS \\#
     milCANIn()
+    Self = (->Base ? Base : entity()):getConnectedEntities()
     milCANOut()
 
 
