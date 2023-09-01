@@ -410,7 +410,7 @@ elseif(clk("gearing"))
 elseif(clk("misc"))
 {
     timer("misc", FREQUENCY_MISC)
-    Throttle = (WS|Throttle_Lock)*100
+    Throttle = TYPE ? (WS|AD|Throttle_Lock)*100 : (WS|Throttle_Lock)*100
     milCANOut()
 }
 
