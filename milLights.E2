@@ -55,7 +55,7 @@ if(first())
     #[Creates holograms for a Light Cluster.
     Inputs:
         This [ENTITY] - The Entity to spawn the lights on.
-        Index [NUMBER] - The hologrma index the lights will start to spawn at.
+        Index [NUMBER] - The hologram index the lights will start to spawn at.
     Return:
         [NUMBER] - The last used hologram index + 1.
     ]#
@@ -128,8 +128,8 @@ if(first())
 
     #[Creates holograms for a Serial Plate.
     Inputs:
-        This [ENTITY] - The Entity to spawn the lights on.
-        Index [NUMBER] - The hologrma index the lights will start to spawn at.
+        This [ENTITY] - The Entity to spawn the numbers on.
+        Index [NUMBER] - The hologram index the numbers will start to spawn at.
     Return:
         [NUMBER] - The last used hologram index + 1.
     ]#
