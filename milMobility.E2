@@ -64,7 +64,7 @@ if(first())
     ]#
     TYPE = 1 # Default: 1
 
-    BRAKEFORCE = 10 # Default: 10
+    BRAKEFORCE = 100 # Default: 100
 
     # Sets the camera position for the Driver camera.
     local DRIVERCAMPOS = vec(0, 0, 100) # Default: vec(0, 100, 0)
