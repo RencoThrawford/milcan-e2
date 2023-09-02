@@ -12,7 +12,7 @@
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
 @persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering WS Zoom]:number # Runtime Globals
-@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number # Global Globals
+@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [HORN]:string # Global Globals
 @trigger [MSGBUS]
 @strict
 #[
@@ -95,6 +95,9 @@ if(first())
 
 
     #/ MISC \#
+    # The sound that plays when you press 'SAFTEY' + 'HORN'.
+    HORN = "acf_mikespack_two/other/horns/clown_horn.wav" # Default: "acf_mikespack_two/other/horns/clown_horn.wav"
+
     # Are you using a CVT for your gearbox?
     ISCVT = 0 # Default: 0
 
@@ -517,6 +520,10 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case MilKL_KEYS["BACKWARD",string],
                 WS = (Key == MilKL_KEYS["FORWARD",string] & Pressed)-(Key == MilKL_KEYS["BACKWARD",string] & Pressed)
                 if(changed(WS)&WS) {Last_WS = WS Transmission_Mode = TRANSMISSION_MODES[Last_WS, string]} # The last direction we were going in.
+            break
+
+            case MilKL_KEYS["HORN",string],
+                if(Safety & Pressed) {soundPlay("horn", soundDuration(HORN), HORN)}
             break
 
             case MilKL_KEYS["IGNITION",string],
