@@ -246,22 +246,29 @@ elseif(clk("bus_update"))
     milCANOut()
 }
 
-
-elseif(clk("gunner_query"))
+event playerEnteredVehicle(Player:entity, Vehicle:entity)
 {
-    timer("gunner_query",(Gunner) ? (FREQUENCY_GUNNER_QUERY) : (FREQUENCY_GUNNER_QUERY >> 1))
-    Gunner = Seat:driver()
-
-    # Activates the Camera (If enabled) and starts some cam timers.
-    if(changed(Gunner))
+    if(Vehicle == Seat)
     {
+        Gunner = Player
         Gunner:milOLUpdateVis(!Cam_Off,(clamp(Zoom,90,300)-90)>0)
-        if(Gunner:isValid()) {Cam["Activated", number] = !Cam_Off timer("scope", FREQUENCY_SCOPE) timer("aimer", FREQUENCT_AIMER_UPDATE)}
-        else {Cam["Activated", number] = 0 stoptimer("scope") stoptimer("aimer")}
+        Cam["Activated", number] = !Cam_Off
+        timer("scope", FREQUENCY_SCOPE)
+        timer("aimer", FREQUENCT_AIMER_UPDATE)
     }
 }
 
-
+event playerLeftVehicle(Player:entity, Vehicle:entity)
+{
+    if(Vehicle == Seat)
+    {
+        Gunner = noentity()
+        Gunner:milOLUpdateVis(!Cam_Off,(clamp(Zoom,90,300)-90)>0)
+        Cam["Activated", number] = 0
+        stoptimer("scope")
+        stoptimer("aimer")
+    }
+}
 
 event chat(Chatter:entity, Message:string, _:number)
 {
