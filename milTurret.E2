@@ -130,6 +130,13 @@ elseif(clk("turret"))
 }
 
 
+elseif(clk("r1")) {GUNS[1,entity]:soundPlay("r1", RELOADTIMES[1,number], RELOADSOUNDS[1,string])}
+elseif(clk("r2")) {GUNS[1,entity]:soundPlay("r2", RELOADTIMES[2,number], RELOADSOUNDS[2,string])}
+elseif(clk("r3")) {GUNS[1,entity]:soundPlay("r3", RELOADTIMES[3,number], RELOADSOUNDS[3,string])}
+elseif(clk("r4")) {GUNS[1,entity]:soundPlay("r4", RELOADTIMES[4,number], RELOADSOUNDS[4,string])}
+elseif(clk("r5")) {GUNS[1,entity]:soundPlay("r6", RELOADTIMES[5,number], RELOADSOUNDS[5,string])}
+
+
 
 event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 {
