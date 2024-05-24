@@ -35,4 +35,43 @@ Weapons_Free "WEAPONS_FREE" [NUMBER] - Turret unlocked?
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// FUNCTIONS \\#
+    #[Notifies the Gunner via a hint.
+    Inputs:
+        Message [STRING] - Message that will be hinted to the Gunner.
+    ]#
+    function void hintGunner(Message:string)
+    {
+        Gunner:vehicle():hintDriver("[milTurret] "+Message, 5.5)
+    }
+
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Gunner = MILCAN["GUNNER",entity]
+            Aimpos = MILCAN["AIMPOS",vector]
+            Ballistic_Solution = MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector]
+        }
+    }
+
+    #[Outputs everything to the bus.
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN)
+        {
+            MILCAN["MAIN_GUN_SELECTED",entity] = Current_Gun
+            MILCAN["WEAPONS_OVERRIDE",number]  = Override
+            MILCAN["WEAPONS_FREE",number]      = Weapons_Free
+        }
+    }
+
+
+
+    #// VERSION \\#
+    VERSION = "v1r"
+    setName("milTurret "+VERSION)
 }
