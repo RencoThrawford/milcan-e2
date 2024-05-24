@@ -40,6 +40,27 @@ Weapons_Free "WEAPONS_FREE" [NUMBER] - Turret unlocked?
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// SETTINGS \\#
+    # The sounds of the guns reloading
+    RELOADSOUNDS = array("acf_extra/reload/reload_tankgun_1.wav", "", "", "", "") # Default: array("acf_extra/reload/reload_tankgun_1.wav", "", "", "", "")
+    # Set this to the duration that's listed in the right pane of the sound selector.
+    RELOADTIMES = array(2.6, 0, 0, 0) # Default: array(2.6, 0, 0, 0)
+
+
+
+    #/ FREQUENCIES \#
+    # You really shouln't mess with these.
+    FREQUENCY_TURRET = 50 # Default: 50 Moves all the turrets. Ideally equal to optics manual refresh rate.
+
+
+    
+    #// LIBRARIES \\#
+    #include "milAmmoLib"
+    #include "milKeysLib"
+    #include "milTurretLib"
+
+
+
     #// FUNCTIONS \\#
     #[Notifies the Gunner via a hint.
     Inputs:
