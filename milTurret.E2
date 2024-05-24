@@ -105,6 +105,30 @@ if(first())
 
 
 
+elseif(clk("turret"))
+{
+    timer("turret", FREQUENCY_TURRET)
+
+    Aim = Ballistic_Solution+Aimpos
+
+    if(Gunner:keyAttack1())
+    {
+        local Fire = Current_Gun:milTurretInterlock(TargetPos, Safety)
+
+        Gun1Fire = Fire & (CurrentGun == 1)
+        Gun2Fire = Fire & (CurrentGun == 2)
+        Gun3Fire = Fire & (CurrentGun == 3)
+        Gun4Fire = Fire & (CurrentGun == 4)
+        Gun5Fire = Fire & (CurrentGun == 5)
+    }
+    else {Gun1Fire=Gun2Fire=Gun3Fire=Gun4Fire=Gun5Fire = 0}
+
+    foreach(I, G:entity = GUNS) {if(G:acfIsReloading() & (G:acfMagRounds()==0))
+    {if(!ReloadTriggered[I,number]) {timer("r"+I, (max(G:acfReloadTime(), G:acfMagReloadTime())-RELOADTIMES[I,number])*1000) ReloadTriggered[I,number] = 1}} else{ReloadTriggered[I,number] = 0}}
+}
+
+
+
 event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 {
     if(Keyer == Gunner & !Gunner:isTyping())
