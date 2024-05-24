@@ -18,6 +18,8 @@ E2 By:
 
 
 ///// VERSION LOG \\\\\
+v0 (2024-05-23):
+    Initial Development
 
 
 
@@ -108,7 +110,7 @@ if(first())
 
 
     #// VERSION \\#
-    VERSION = "v1r"
+    VERSION = "v0r"
     setName("milTurret "+VERSION)
 }
 
