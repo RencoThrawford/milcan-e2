@@ -6,6 +6,7 @@
 @persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MSGBUS Inputs
 @persist [Current_Gun]:entity [Override]:number # MSGBUS Outputs
 @persist [FREQUENCY_TURRET]:number # Update Frequencies
+@persist [ReloadTriggered]:array [CurrentGun Safety]:number
 @persist [GUNS RELOADSOUNDS RELOADTIMES]:array # Global Variables
 @trigger [MILCAN]
 #[
@@ -120,12 +121,8 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     Weapons_Free = !Weapons_Free
                     Gun1Fire=Gun2Fire=Gun3Fire=Gun4Fire=Gun5Fire = 0
 
-                    if(Weapons_Free)
-                    {
-                        timer("turret", FREQUENCY_TURRET)
-                        soundPlay("locker", 0.7, "buttons/lever8.wav") soundVolume("locker", 0.5)
-                    }
-                    else{stoptimer("turret") for(I=1, GUNSETTINGS:count()) {soundStop(I)} soundPlay("locker", 1, "vehicles/atv_ammo_close.wav") soundVolume("locker", 0.5)}
+                    if(Weapons_Free) {timer("turret", FREQUENCY_TURRET) soundPlay("locker", 0.7, "buttons/lever8.wav") soundVolume("locker", 0.5)}
+                    else{stoptimer("turret") soundPlay("locker", 1, "vehicles/atv_ammo_close.wav") soundVolume("locker", 0.5)}
                 }
             break
 
@@ -133,7 +130,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 if(Safety) {Reload = Pressed}
                 elseif(Pressed)
                 {
-                    CurrentGun = GUNS[CurrentGun+1,entity]:isValid() ? CurrentGun = 1 : CurrentGun = CurrentGun+1
+                    CurrentGun = GUNS[CurrentGun+1,entity]:isValid() ? 1 : CurrentGun + 1
                     Current_Gun = GUNS[CurrentGun,entity]
                     hintGunner("Current Gun: "+Current_Gun:acfCaliber()+"mm "+Current_Gun:acfType()+".")
                     CurrentGun:milALNotify(Gunner)
