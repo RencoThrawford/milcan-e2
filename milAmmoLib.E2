@@ -44,7 +44,7 @@ Inputs:
 ]#
 function void array:milALActive(Active:number)
 {
-    foreach(_, E:entity = This) {E:acfActive(Active)}
+    foreach(_:number, E:entity = This) {E:acfActive(Active)}
 }
 
 #[Sends someone a message via a hint.
@@ -70,7 +70,7 @@ function table entity:milALBuild()
 {
     local Return = table()
 
-    foreach(_, L:entity = This:acfLinks())
+    foreach(_:number, L:entity = This:acfLinks())
     {
         if(L:acfIsAmmo())
         {
@@ -93,7 +93,7 @@ Return:
 function array table:milALSelectable()
 {
     local Return = array()
-    foreach(_, T:string = MilAMLib_TYPES_SHORT) {if(This:exists(T)) {Return:pushString(T)}}
+    foreach(_:number, T:string = MilAMLib_TYPES_SHORT) {if(This:exists(T)) {Return:pushString(T)}}
     This[Return[1,string],array]:milALActive(1)
     return Return
 }
@@ -113,7 +113,7 @@ function void table:milALSelect(AIndex:number,Selectable:array,Notifier:entity)
         This[Selectable[AIndex,string],array]:milALActive(1)
         local Temp = This:clone()
         Temp:removeArray(Selectable[AIndex,string])
-        foreach(_, A:array = Temp) {A:milALActive(0)}
+        foreach(_:string, A:array = Temp) {A:milALActive(0)}
         Notifier:milALHint(Selectable[AIndex,string]+" selected.")
     }
 }
@@ -126,7 +126,7 @@ Inputs:
 function void array:milALNotify(Notifier:entity)
 {
     local Message = "Selectable Munitions: "
-    foreach(I, T:string = This)
+    foreach(I:number, T:string = This)
     {
         if(I == This:count()) {Message = Message+I+":"+T+"."}
         else{Message = Message+I+":"+T+","}
@@ -140,7 +140,7 @@ Inputs:
 ]#
 function void array:milALBuild()
 {
-    foreach(I, G:entity = This)
+    foreach(I:number, G:entity = This)
     {
         MilAMLib_Ammos[I,table] = table()
         MilAMLib_Ammos[I,table] = G:milALBuild()

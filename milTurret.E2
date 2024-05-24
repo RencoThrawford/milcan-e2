@@ -62,6 +62,15 @@ if(first())
 
 
 
+    #// INIT \\#
+    Gunner = noentity()
+    Current_Gun = Gun1
+    Override=Weapons_Free=Safety=CurrentGun = 0
+    ReloadTriggered = array()
+    GUNS = array(Gun1, Gun2, Gun3, Gun4, Gun5)
+
+
+
     #// FUNCTIONS \\#
     #[Notifies the Gunner via a hint.
     Inputs:
@@ -123,7 +132,7 @@ elseif(clk("turret"))
     }
     else {Gun1Fire=Gun2Fire=Gun3Fire=Gun4Fire=Gun5Fire = 0}
 
-    foreach(I, G:entity = GUNS) {if(G:acfIsReloading() & (G:acfMagRounds()==0))
+    foreach(I:number, G:entity = GUNS) {if(G:acfIsReloading() & (G:acfMagRounds()==0))
     {if(!ReloadTriggered[I,number]) {timer("r"+I, (max(G:acfReloadTime(), G:acfMagReloadTime())-RELOADTIMES[I,number])*1000) ReloadTriggered[I,number] = 1}} else{ReloadTriggered[I,number] = 0}}
 
     milCANOut()
