@@ -104,4 +104,57 @@ if(first())
 
 
 
+event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
+{
+    if(Keyer == Gunner & !Gunner:isTyping())
+    {
+        switch(Key)
+        {
+            case MilKL_KEYS["SAFETY",string],
+                Safety = Pressed
+            break
+
+            case MilKL_KEYS["TURRET-TOGGLE",string],
+                if(Pressed)
+                {
+                    Weapons_Free = !Weapons_Free
+                    Gun1Fire=Gun2Fire=Gun3Fire=Gun4Fire=Gun5Fire = 0
+
+                    if(Weapons_Free)
+                    {
+                        timer("turret", FREQUENCY_TURRET)
+                        soundPlay("locker", 0.7, "buttons/lever8.wav") soundVolume("locker", 0.5)
+                    }
+                    else{stoptimer("turret") for(I=1, GUNSETTINGS:count()) {soundStop(I)} soundPlay("locker", 1, "vehicles/atv_ammo_close.wav") soundVolume("locker", 0.5)}
+                }
+            break
+
+            case MilKL_KEYS["WEAPON-CYCLE",string],
+                if(Safety) {Reload = Pressed}
+                elseif(Pressed)
+                {
+                    CurrentGun = GUNS[CurrentGun+1,entity]:isValid() ? CurrentGun = 1 : CurrentGun = CurrentGun+1
+                    Current_Gun = GUNS[CurrentGun,entity]
+                    hintGunner("Current Gun: "+Current_Gun:acfCaliber()+"mm "+Current_Gun:acfType()+".")
+                    CurrentGun:milALNotify(Gunner)
+                }
+            break
+
+            case "1",
+            case "2",
+            case "3",
+            case "4",
+            case "5",
+            case "6",
+            case "7",
+            case "8",
+            case "9",
+                if(Pressed) {CurrentGun:milALSelect(Key:toNumber(), Gunner)}
+            break
+        }
+    }
+}
+
+
+
 milCANIn()
