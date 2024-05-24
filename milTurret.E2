@@ -1,8 +1,8 @@
 @name milTurret
-@inputs
+@inputs [MILCAN]:table # Generic Input
 @outputs
 @persist
-@trigger
+@trigger [MILCAN]
 #[
 ///// CREDITS \\\\\
 E2 By:
@@ -75,3 +75,7 @@ if(first())
     VERSION = "v1r"
     setName("milTurret "+VERSION)
 }
+
+
+
+milCANIn()
