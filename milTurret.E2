@@ -1,7 +1,12 @@
 @name milTurret
 @inputs [MILCAN]:table # Generic Input
-@outputs
-@persist
+@inputs [Gun1 Gun2 Gun3 Gun4 Gun5]:entity # Gun Inputs
+@outputs [Gun1Fire Gun2Fire Gun3Fire Gun4Fire Gun5Fire]:number [Reload]:number # Gun Outputs
+@outputs [Weapons_Free Calculate]:number [Aim]:vector # ACF Entity Outputs
+@persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MSGBUS Inputs
+@persist [Current_Gun]:entity [Override]:number # MSGBUS Outputs
+@persist [FREQUENCY_TURRET]:number # Update Frequencies
+@persist [GUNS RELOADSOUNDS RELOADTIMES]:array # Global Variables
 @trigger [MILCAN]
 #[
 ///// CREDITS \\\\\
