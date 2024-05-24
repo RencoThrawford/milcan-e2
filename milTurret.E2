@@ -125,6 +125,8 @@ elseif(clk("turret"))
 
     foreach(I, G:entity = GUNS) {if(G:acfIsReloading() & (G:acfMagRounds()==0))
     {if(!ReloadTriggered[I,number]) {timer("r"+I, (max(G:acfReloadTime(), G:acfMagReloadTime())-RELOADTIMES[I,number])*1000) ReloadTriggered[I,number] = 1}} else{ReloadTriggered[I,number] = 0}}
+
+    milCANOut()
 }
 
 
