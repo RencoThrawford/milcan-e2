@@ -113,7 +113,7 @@ elseif(clk("turret"))
 
     if(Gunner:keyAttack1())
     {
-        local Fire = Current_Gun:milTurretInterlock(TargetPos, Safety)
+        local Fire = Current_Gun:milTurretInterlock(Aim, Safety)
 
         Gun1Fire = Fire & (CurrentGun == 1)
         Gun2Fire = Fire & (CurrentGun == 2)
