@@ -70,6 +70,7 @@ if(first())
     Override=Weapons_Free=Safety=CurrentGun = 0
     ReloadTriggered = array()
     GUNS = array(Gun1, Gun2, Gun3, Gun4, Gun5)
+    GUNS:milALBuild() # Init milAmmoLib
 
 
 
