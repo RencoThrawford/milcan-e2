@@ -175,7 +175,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 if(Safety) {Reload = Pressed}
                 elseif(Pressed)
                 {
-                    CurrentGun = GUNS[CurrentGun+1,entity]:isValid() ? 1 : CurrentGun + 1
+                    CurrentGun = GUNS[CurrentGun+1,entity]:isValid() ? CurrentGun + 1 : 1
                     Current_Gun = GUNS[CurrentGun,entity]
                     hintGunner("Current Gun: "+Current_Gun:acfCaliber()+"mm "+Current_Gun:acfType()+".")
                     CurrentGun:milALNotify(Gunner)
