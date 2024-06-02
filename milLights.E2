@@ -4,7 +4,6 @@
 @persist [BREAKLIGHTINDEXES BREAKLIGHTS REVERSELIGHTSINDEXES REVERSELIGHTS]:array [SERIALNUMBER]:number [VERSION]:string # Global Globals
 @trigger [MILCAN]
 @model models/sprops/cuboids/height06/size_1/cube_6x6x6.mdl
-@strict
 #[
 ///// CREDITS \\\\\
 E2 by:
