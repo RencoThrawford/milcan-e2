@@ -11,7 +11,7 @@
 @persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Transmission_Mode]:string [Powerband]:vector4 # MILCAN Outputs
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
-@persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering WS Zoom]:number # Runtime Globals
+@persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number # Runtime Globals
 @persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [HORN]:string # Global Globals
 @trigger [MSGBUS]
 #[
@@ -148,6 +148,7 @@ if(first())
     ACTIVATIONS[0,string] = "off"
     ACTIVATIONS[1,string] = "on"
     if(->Gearbox) {foreach(_:number, E:entity = Gearbox:acfLinks()) {if(E:acfIsEngine()) {Engines:pushEntity(E)}}}
+    TrackSteeringL = 0
 
 
 
@@ -451,7 +452,8 @@ elseif(clk("steering"))
 
         TrackSteering = clamp(redSteerPID(((Steering_Input*MAXYAWVEL)-(BaseAngVel:yaw()*Last_WS)), TRACKPIDSETTING, TrackedPidState, TRACKDEADZONE)+Steering_Input, -1, 1)
 
-        CrossLatch = (abs(TrackSteering) < 0.05) & (abs($TrackSteering) < 0.1)
+        CrossLatch = (abs(TrackSteering) < 0.05) & (abs(TrackSteering-TrackSteeringL) < 0.1)
+        TrackSteeringL = TrackSteering
 
         if(!Brakes_Applied)
         {
