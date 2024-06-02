@@ -133,7 +133,7 @@ if(first())
     RPM = 0
     Safety = 0
     Started = 0
-    Self = ->MILCAN ? array() : Base:getConnectedEntities()
+    Self = ->MILCAN ? MILCAN["SELF", array] : Base:getConnectedEntities()
     Steering_Input = 0
     Throttle = 0
     Throttle_Lock = 0
