@@ -4,7 +4,7 @@
 @persist [Main_Gun]:entity [Drone_Target Map_Point Test_Target]:vector # MILCAN Inputs
 @persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR Range]:number [Aimpos Position Velocity]:vector # MILCAN Outputs
 @persist [FREQUENCT_AIMER_UPDATE FREQUENCY_BUS_UPDATE FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
-@persist [AIMERS SOURCES]:array [CAMREF]:number [VERSION]:string # Misc Global
+@persist [AIMERS SOURCES]:array [CAMREF CAMREF2]:number [VERSION]:string # Misc Global
 @persist [Aimer Source Zoom]:number # Runtime Globals
 @model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
 #[
@@ -51,8 +51,14 @@ if(first())
 {
     #// SETTINGS \\#
     #/ CAMERA \#
+    # Shows Camera position with models.
+    local CAM_DEBUG = 0 # Default: 0
+
     # This sets the position of the Camera relative to the Base entity input if you're not uisng a sight.
     local CAM_POS = vec(0, 0, 100) # Default: vec(0, 0, 100)
+
+    # This sets the position of the 3rd person Camera relative to the Base Entity.
+    local CAM_POS2 = vec(0, 0, 100) # Default: vec(0, 0, 100)
 
     # If you want your Camera to be disabled on spawn, set this to 1.
     Cam_Off = 0 # Default: 0
@@ -102,11 +108,19 @@ if(first())
     Index = entity():milOLCreateSight(Index)
 
     #/ CAM REF \#
-    holoCreate(Index, MilOL_SIGHTINDEX:count() ? entity():toWorld(vec(0, 0, 8)) : Base:toWorld(CAM_POS), vec(0), entity():toWorld(ang(0)), vec4(0), "plane")
+    # Sight Ref
+    holoCreate(Index, MilOL_SIGHTINDEX:count() ? entity():toWorld(vec(0, 0, 8)) : Base:toWorld(CAM_POS), CAM_DEBUG ? vec(1) : vec(0), entity():toWorld(ang(0)), CAM_DEBUG ? vec4(255) : vec4(0), CAM_DEBUG ? "models/editor/camera.mdl" : "plane")
     holoParent(Index, MilOL_SIGHTINDEX:count() ? entity() : Base)
-    holoVisible(Index, players(), 0)
+    holoVisible(Index, players(), CAM_DEBUG)
     CAMREF = Index
     Cam["Parent", entity] = holoEntity(Index)
+    Index++
+
+    # 3rd Person Ref
+    holoCreate(Index, Base:toWorld(CAM_POS2), CAM_DEBUG ? vec(1) : vec(0), entity():toWorld(ang(0)), CAM_DEBUG ? vec4(255) : vec4(0), CAM_DEBUG ? "models/editor/camera.mdl" : "plane")
+    holoParent(Index, MilOL_SIGHTINDEX:count() ? entity() : Base)
+    holoVisible(Index, players(), CAM_DEBUG)
+    CAMREF2 = Index
     Index++
 
     #/ SCOPE AND AIMER \#
