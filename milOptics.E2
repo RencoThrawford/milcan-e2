@@ -4,7 +4,7 @@
 @persist [Main_Gun]:entity [Drone_Target Map_Point Test_Target]:vector # MILCAN Inputs
 @persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR Range]:number [Aimpos Position Velocity]:vector # MILCAN Outputs
 @persist [FREQUENCT_AIMER_UPDATE FREQUENCY_BUS_UPDATE FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
-@persist [AIMERS SOURCES]:array [CAMREF CAMREF2]:number [MAXFOV MINFOV CAMDIST]:number [VERSION]:string # Misc Global
+@persist [AIMERS SOURCES]:array [CAMREF CAMREF2]:number [MAXFOV MINFOV THRFOV CAMDIST]:number [VERSION]:string # Misc Global
 @persist [Aimer Source Zoom]:number # Runtime Globals
 @model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
 #[
@@ -66,9 +66,10 @@ if(first())
     # The default zoom value. Values 1-4 are in the scope, Value 5 is without scope, and Value 6 is 3rd person.
     Zoom = 6 # Default: 6
 
-    # Define minimum (Zoomed in), and maximum (Zoomed out, 3rd person) FOV.
+    # Define minimum (Zoomed in), maximum (Zoomed out), and third person FOV.
     MAXFOV = 100 # Default: 100
-    MINFOV = 10 # Default: 10
+    MINFOV = 10  # Default: 10
+    THRFOV = 100 # Default: 100
 
     # Define the distance of the Camera for 3rd person.
     CAMDIST = 300 # Default: 300
@@ -329,7 +330,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
                     Cam["Parent", entity] = Zoom==6 ? holoEntity(CAMREF2) : holoEntity(CAMREF)
                     Cam["Distance", number] = Zoom==6 ? CAMDIST : 0
-                    Cam["FOV", number] = Zoom==6 ? MAXFOV : lerp(MINFOV, MAXFOV, Zoom/5)
+                    Cam["FOV", number] = Zoom==6 ? THRFOV : lerp(MINFOV, MAXFOV, Zoom/5)
 
                     Gunner:milOLUpdateVis(!Cam_Off, Zoom>=5)
                 }
