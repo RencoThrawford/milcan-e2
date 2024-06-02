@@ -325,8 +325,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case "mouse_wheel_up",
                 if(!Cam_Off & Pressed)
                 {
-                    local ZoomInc = ((Key=="mouse_wheel_down")-(Key=="mouse_wheel_up"))
-                    Zoom = clamp(Zoom+ZoomInc, 1, 6)
+                    Zoom = clamp(Zoom+((Key=="mouse_wheel_down")-(Key=="mouse_wheel_up")), 1, 6)
 
                     Cam["Parent", entity] = Zoom==6 ? holoEntity(CAMREF2) : holoEntity(CAMREF)
                     Cam["Distance", number] = Zoom==6 ? CAMDIST : 0
