@@ -406,7 +406,7 @@ elseif(clk("gearing"))
 {
     timer("gearing", FREQUENCY_GEARING)
     RPM = Engines[1,entity]:acfRPM()
-    Gear += redEvalShift(Gear, RPM, Powerband[2], Powerband[3], Powerband[4], Throttle_Lock ? Last_WS : WS, GEARRATIOS, ISCVT, Throttle, 0, Base:angles():pitch())
+    Gear += Brakes_Applied ? 0 : redEvalShift(Gear, RPM, Powerband[2], Powerband[3], Powerband[4], Throttle_Lock ? Last_WS : WS, GEARRATIOS, ISCVT, Throttle, 0, Base:angles():pitch())
 }
 
 
