@@ -327,7 +327,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
                     Cam["Parent", entity] = Zoom==6 ? holoEntity(CAMREF2) : holoEntity(CAMREF)
                     Cam["Distance", number] = Zoom==6 ? 300 : 0
-                    Cam["FOV", number] = Zoom==6 ? 90 : lerp(MINFOV, MAXFOV, Zoom/4)
+                    Cam["FOV", number] = Zoom==6 ? 90 : lerp(MINFOV, MAXFOV, Zoom/5)
 
                     Gunner:milOLUpdateVis(!Cam_Off, Zoom>=5)
                 }
