@@ -14,7 +14,6 @@
 @persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering WS Zoom]:number # Runtime Globals
 @persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [HORN]:string # Global Globals
 @trigger [MSGBUS]
-@strict
 #[
 ///// CREDITS \\\\\
 E2 By:
