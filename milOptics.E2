@@ -287,7 +287,7 @@ event playerEnteredVehicle(Player:entity, Vehicle:entity)
     if(Vehicle == Seat)
     {
         Gunner = Player
-        Gunner:milOLUpdateVis(!Cam_Off,(clamp(Zoom,90,300)-90)>0)
+        Gunner:milOLUpdateVis(!Cam_Off, Zoom>=5)
         Cam["Activated", number] = !Cam_Off
         timer("scope", FREQUENCY_SCOPE)
         timer("aimer", FREQUENCT_AIMER_UPDATE)
@@ -299,7 +299,7 @@ event playerLeftVehicle(Player:entity, Vehicle:entity)
     if(Vehicle == Seat)
     {
         Gunner = noentity()
-        Gunner:milOLUpdateVis(!Cam_Off,(clamp(Zoom,90,300)-90)>0)
+        Gunner:milOLUpdateVis(!Cam_Off, Zoom>=5)
         Cam["Activated", number] = 0
         stoptimer("scope")
         stoptimer("aimer")
