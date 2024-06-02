@@ -57,6 +57,9 @@ if(first())
     # This sets the position of the Camera relative to the Base entity input if you're not uisng a sight.
     local CAM_POS = vec(0, 0, 100) # Default: vec(0, 0, 100)
 
+    # This sets the position of the Camera relative to the Chip if you're using a sight.
+    local CAM_POSO = vec(0, 0, 8) # Default: vec(0, 0, 8)
+
     # This sets the position of the 3rd person Camera relative to the Base Entity.
     local CAM_POS2 = vec(0, 0, 100) # Default: vec(0, 0, 100)
 
@@ -117,7 +120,7 @@ if(first())
 
     #/ CAM REF \#
     # Sight Ref
-    holoCreate(Index, MilOL_SIGHTINDEX:count() ? entity():toWorld(vec(0, 0, 8)) : Base:toWorld(CAM_POS), CAM_DEBUG ? vec(1) : vec(0), Base:toWorld(ang(0)), CAM_DEBUG ? vec4(255) : vec4(0), CAM_DEBUG ? "models/editor/camera.mdl" : "plane")
+    holoCreate(Index, MilOL_SIGHTINDEX:count() ? entity():toWorld(CAM_POSO) : Base:toWorld(CAM_POS), CAM_DEBUG ? vec(1) : vec(0), Base:toWorld(ang(0)), CAM_DEBUG ? vec4(255) : vec4(0), CAM_DEBUG ? "models/editor/camera.mdl" : "plane")
     holoParent(Index, MilOL_SIGHTINDEX:count() ? entity() : Base)
     holoVisible(Index, players(), CAM_DEBUG)
     CAMREF = Index
