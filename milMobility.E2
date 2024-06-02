@@ -526,7 +526,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed Engines:acfActive(Started) Base:propFreeze(!Started) foreach(_:number, E:entity = Self) {if(E:isValidPhysics()) {if(E:redCheckSphericalWheel()) {E:propFreeze(!Started)}}}}
+                if(Safety) {Started = Pressed ? !Started : Started Engines:acfActive(Started) Base:propFreeze(!Started) foreach(_:number, E:entity = Self) {if(E:isValidPhysics()) {if(E:redCheckSphericalWheel()) {E:propFreeze(!Started)}}}}
                 if(Started)
                 {
                     timer("gearing", FREQUENCY_GEARING)
