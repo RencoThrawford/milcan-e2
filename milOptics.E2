@@ -109,7 +109,7 @@ if(first())
 
     #/ CAM REF \#
     # Sight Ref
-    holoCreate(Index, MilOL_SIGHTINDEX:count() ? entity():toWorld(vec(0, 0, 8)) : Base:toWorld(CAM_POS), CAM_DEBUG ? vec(1) : vec(0), entity():toWorld(ang(0)), CAM_DEBUG ? vec4(255) : vec4(0), CAM_DEBUG ? "models/editor/camera.mdl" : "plane")
+    holoCreate(Index, MilOL_SIGHTINDEX:count() ? entity():toWorld(vec(0, 0, 8)) : Base:toWorld(CAM_POS), CAM_DEBUG ? vec(1) : vec(0), Base:toWorld(ang(0)), CAM_DEBUG ? vec4(255) : vec4(0), CAM_DEBUG ? "models/editor/camera.mdl" : "plane")
     holoParent(Index, MilOL_SIGHTINDEX:count() ? entity() : Base)
     holoVisible(Index, players(), CAM_DEBUG)
     CAMREF = Index
@@ -117,7 +117,7 @@ if(first())
     Index++
 
     # 3rd Person Ref
-    holoCreate(Index, Base:toWorld(CAM_POS2), CAM_DEBUG ? vec(1) : vec(0), entity():toWorld(ang(0)), CAM_DEBUG ? vec4(255) : vec4(0), CAM_DEBUG ? "models/editor/camera.mdl" : "plane")
+    holoCreate(Index, Base:toWorld(CAM_POS2), CAM_DEBUG ? vec(1) : vec(0), Base:toWorld(ang(0)), CAM_DEBUG ? vec4(255) : vec4(0), CAM_DEBUG ? "models/editor/camera.mdl" : "plane")
     holoParent(Index, MilOL_SIGHTINDEX:count() ? entity() : Base)
     holoVisible(Index, players(), CAM_DEBUG)
     CAMREF2 = Index
