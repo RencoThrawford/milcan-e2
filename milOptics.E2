@@ -4,7 +4,7 @@
 @persist [Main_Gun]:entity [Drone_Target Map_Point Test_Target]:vector # MILCAN Inputs
 @persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR Range]:number [Aimpos Position Velocity]:vector # MILCAN Outputs
 @persist [FREQUENCT_AIMER_UPDATE FREQUENCY_BUS_UPDATE FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
-@persist [AIMERS SOURCES]:array [CAMREF CAMREF2]:number [VERSION]:string # Misc Global
+@persist [AIMERS SOURCES]:array [CAMREF CAMREF2]:number [MAXFOV MINFOV]:number [VERSION]:string # Misc Global
 @persist [Aimer Source Zoom]:number # Runtime Globals
 @model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
 #[
@@ -63,8 +63,12 @@ if(first())
     # If you want your Camera to be disabled on spawn, set this to 1.
     Cam_Off = 0 # Default: 0
 
-    # The default zoom value. Values 10-90 are in scope, Values 90-300 are out of scope.
-    Zoom = 100
+    # The default zoom value. Values 1-4 are in the scope, Value 5 is without scope, and Value 6 is 3rd person.
+    Zoom = 6 # Default: 6
+
+    # Define minimum (Zoomed in), and maximum (Zoomed out, 3rd person) FOV.
+    MAXFOV = 100 # Default: 100
+    MINFOV = 10 # Default: 10
 
     # Sets the camo of the sight. (If you're using one.)
     # Possible choices are: "red", "blue", "yellow", "teal"
@@ -318,14 +322,15 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case "mouse_wheel_up",
                 if(!Cam_Off)
                 {
-                    local ZoomInc = ((Key=="mouse_wheel_down")-(Key=="mouse_wheel_up"))*10
-                    Zoom = clamp(Zoom+ZoomInc, 10, 300)
+                    local ZoomInc = ((Key=="mouse_wheel_down")-(Key=="mouse_wheel_up"))
+                    Zoom = clamp(Zoom+ZoomInc, 1, 6)
                     local Dist = max(clamp(Zoom, 90, 300)-90, 0)
 
-                    Cam["Distance", number] = max(clamp(Zoom, 90, 300)-90, 0)
-                    Cam["FOV", number] = clamp(Zoom,10,90)
+                    Cam["Parent", entity] = Zoom==6 ? holoEntity(CAMREF2) : holoEntity(CAMREF)
+                    Cam["Distance", number] = Zoom==6 ? 300 : 0
+                    Cam["FOV", number] = Zoom==6 ? 90 : lerp(MINFOV, MAXFOV, Zoom/4)
 
-                    Gunner:milOLUpdateVis(!Cam_Off, Dist>0)
+                    Gunner:milOLUpdateVis(!Cam_Off, Zoom>=5)
                 }
             break
 
