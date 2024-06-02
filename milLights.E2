@@ -193,8 +193,8 @@ if(first())
 
     #// MISC \\#
     local Index = 1
-    foreach(_, L:entity = Lights:add(array(entity(), Light))) {Index = L:createLights(Index)}
-    foreach(_, P:entity = Plates:add(array(entity(), Plate))) {Index = P:createNumbers(Index)}
+    foreach(_:number, L:entity = Lights:add(array(entity(), Light))) {Index = L:createLights(Index)}
+    foreach(_:number, P:entity = Plates:add(array(entity(), Plate))) {Index = P:createNumbers(Index)}
     milCANIn()
 
 
@@ -208,11 +208,11 @@ if(first())
 
 else
 {
-    if(changed(Brakes_Applied)) {foreach(_, BL:number = BREAKLIGHTINDEXES) {holoColor(BL, BREAKLIGHTS[Brakes_Applied,vector]) holoDisableShading(BL, Brakes_Applied)}}
+    if(changed(Brakes_Applied)) {foreach(_:number, BL:number = BREAKLIGHTINDEXES) {holoColor(BL, BREAKLIGHTS[Brakes_Applied,vector]) holoDisableShading(BL, Brakes_Applied)}}
     if(changed(Transmission_Mode))
     {
         local Reversing = (Transmission_Mode == "REVERSE")
-        foreach(_, RL:number = REVERSELIGHTSINDEXES) {holoColor(RL, REVERSELIGHTS[Reversing,vector]) holoDisableShading(RL, Reversing)}
+        foreach(_:number, RL:number = REVERSELIGHTSINDEXES) {holoColor(RL, REVERSELIGHTS[Reversing,vector]) holoDisableShading(RL, Reversing)}
     }
 }
 

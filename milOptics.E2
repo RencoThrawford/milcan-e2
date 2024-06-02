@@ -279,7 +279,7 @@ event chat(Chatter:entity, Message:string, _:number)
         {
             case "freezeself",
             case "fs",
-                foreach(_, E:entity = Self)
+                foreach(_:number, E:entity = Self)
                 {
                     #ifdef entity:propFreeze(number)
                         E:propFreeze(Split[2,string]:toNumber())

@@ -148,7 +148,7 @@ if(first())
     ACTIVATIONS = array()
     ACTIVATIONS[0,string] = "off"
     ACTIVATIONS[1,string] = "on"
-    if(->Gearbox) {foreach(_, E:entity = Gearbox:acfLinks()) {if(E:acfIsEngine()) {Engines:pushEntity(E)}}}
+    if(->Gearbox) {foreach(_:number, E:entity = Gearbox:acfLinks()) {if(E:acfIsEngine()) {Engines:pushEntity(E)}}}
 
 
 
@@ -212,7 +212,7 @@ if(first())
         #evaluation of next shift point
         local UpRatio = TransmissionGearRatios[CurrentGear + 1,number]
         local DownRatio = TransmissionGearRatios[CurrentGear - 1,number]
-        local CurrentRatio = TransmissionGearRatios[CurrentGear,number]
+        CurrentRatio = TransmissionGearRatios[CurrentGear,number]
         local OutRPM = (RPM * CurrentRatio)
         local UpRPM = OutRPM / UpRatio
         local DownRPM = OutRPM / DownRatio
@@ -331,7 +331,7 @@ if(first())
     ]#
     function void array:acfActive(Active:number)
     {
-        foreach(_, E:entity = This) {E:acfActive(Active)}
+        foreach(_:number, E:entity = This) {E:acfActive(Active)}
     }
 
     #[Updates the global powerband for the Engine
@@ -527,7 +527,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed Engines:acfActive(Started) Base:propFreeze(!Started) foreach(_, E:entity = Self) {if(E:isValidPhysics()) {if(E:redCheckSphericalWheel()) {E:propFreeze(!Started)}}}}
+                if(Safety) {Started = Pressed Engines:acfActive(Started) Base:propFreeze(!Started) foreach(_:number, E:entity = Self) {if(E:isValidPhysics()) {if(E:redCheckSphericalWheel()) {E:propFreeze(!Started)}}}}
                 if(Started)
                 {
                     timer("gearing", FREQUENCY_GEARING)

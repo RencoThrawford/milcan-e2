@@ -114,8 +114,8 @@ Inputs:
 function void entity:milOLVis(Indexes:array, Invert:number)
 {
     local OtherPlayers = array()
-    foreach(_, P:entity = players()) {if(P != This) {OtherPlayers:pushEntity(P)}}
-    foreach(_, I:number = Indexes) {holoVisible(I, OtherPlayers, Invert) holoVisible(I, This, !Invert)}
+    foreach(_:number, P:entity = players()) {if(P != This) {OtherPlayers:pushEntity(P)}}
+    foreach(_:number, I:number = Indexes) {holoVisible(I, OtherPlayers, Invert) holoVisible(I, This, !Invert)}
 }
 
 #// PUBLIC \\#
@@ -265,7 +265,7 @@ function number milOLCreateDayAimer(Player:entity)
 
 function number renOLCreateNightAimer(Player:entity)
 {
-    local HIndex = MilOL_SCOPEPARENTI+1
+    HIndex = MilOL_SCOPEPARENTI+1
     MilOL_AIMERINDEX:clear()
     MilOL_AIMERREADYI = 0
     holoAlpha(MilOL_SCOPEPARENTI, 0)
@@ -371,8 +371,6 @@ Return:
 ]#
 function number entity:milOLCreateScope(HIndex:number)
 {
-    local HIndex = HIndex
-
     # Scope Tube
     holoCreate(HIndex, This:toWorld(vec(0, 0, 0)), vec(1, 1, 1.5), This:toWorld(ang(90, 0, 0)), vec(0), "hq_tube_thin")
     holoParent(HIndex, This)
@@ -411,8 +409,6 @@ Return:
 ]#
 function number entity:milOLCreateSight(HIndex:number)
 {
-    local HIndex = HIndex
-
     switch (This:model())
     {
         #/ STATIONARY \#
@@ -768,7 +764,7 @@ function void milOLCamoSight(Color:string)
     if(MilOL_SIGHTCAMO:count())
     {
         local Color = MilOL_CAMOCOL[Color:lower(),vector]
-        foreach(_, H:number = MilOL_SIGHTCAMO) {holoColor(H, Color) holoMaterial(H, MilOL_CAMOMAT)}
+        foreach(_:number, H:number = MilOL_SIGHTCAMO) {holoColor(H, Color) holoMaterial(H, MilOL_CAMOMAT)}
         entity():setColor(Color)
         entity():setMaterial(MilOL_CAMOMAT)
     }
