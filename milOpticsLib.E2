@@ -366,8 +366,17 @@ function number renOLCreateNightAimer(Player:entity)
     MilOL_AIMERINDEX:pushNumber(HIndex)
     HIndex++
 
+    #Radar Indicator Thing
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0,0,2)),vec(0.004),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_WHITE,"hq_stube")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    MilOL_AIMERINDEX:pushNumber(HIndex)
+    MilOL_AIMERRADARI = HIndex
+    HIndex++
+
     Player:milOLVis(MilOL_AIMERINDEX,0)
-    for(D=10,20) {holoDelete(MilOL_SCOPEPARENTI+D)}
+    for(D=11,20) {holoDelete(MilOL_SCOPEPARENTI+D)}
     return HIndex
 }
 
