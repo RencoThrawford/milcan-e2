@@ -1,5 +1,5 @@
 @name milMobility
-@inputs [Base Seat]:entity [MILCAN]:table [Cam]:wirelink # Generic Inputs
+@inputs [MILCAN]:table [Base Seat]:entity [Cam]:wirelink # Generic Inputs
 @inputs [Gearbox]:entity # Generic Gearbox Input
 @inputs [F1 F2 R1 R2]:entity # Steering Slave Inputs
 @outputs [Throttle]:number # Generic Engine Output
