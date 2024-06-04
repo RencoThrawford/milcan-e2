@@ -194,6 +194,7 @@ if(first())
             #MILCAN["NODE_LISTING",array]   = Node_Listing
             #MILCAN["NODE_NAMES",array]     = Node_Names
             #MILCAN["NODE_ERROR_MSGS",array] = Node_Errors
+            MILCAN["RADAR_ENABLED",number] = Radar_Enabled
         }
     }
 
