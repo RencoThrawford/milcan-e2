@@ -725,15 +725,16 @@ Inputs:
 ]#
 function void milOLUpdateAimer(Range:number,GunReady:number, RadarDetected:number, RadarPosition:vector)
 {
-    if(((MilOL_AimerTimer % 16)==1) & MilOL_AIMERRANGEI)
+    if(((MilOL_AimerTimer % 16)==1))
     {
-        MilOL_AIMERRANGEI:milOLUpdateDigits(Range)
+        if(MilOL_AIMERRANGEI) {MilOL_AIMERRANGEI:milOLUpdateDigits(Range)}
+        if(MilOL_AIMERRADARI) {holoAlpha(MilOL_AIMERRADARI, RadarDetected*255)}
     }
-    if(((MilOL_AimerTimer % 8)) & MilOL_AIMERREADYI)
+    if(((MilOL_AimerTimer % 8)==1) & MilOL_AIMERREADYI)
     {
         holoColor(MilOL_AIMERREADYI, GunReady ? MilOL_GREEN : MilOL_RED)
     }
-    if(((MilOL_AimerTimer % 4)) & MilOL_AIMERRADARI)
+    if(((MilOL_AimerTimer % 2)==1) & MilOL_AIMERRADARI & RadarDetected)
     {
         # Yes, this is reds, so fucking what?
         local Diff = (RadarPosition - MilOL_SCOPEPARENT:pos()):normalized()
