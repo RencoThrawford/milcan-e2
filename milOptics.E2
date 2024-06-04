@@ -215,7 +215,7 @@ if(first())
         Cam["Distance", number] = Zoom==6 ? CAMDIST : 0
         Cam["FOV", number] = Zoom==6 ? THRFOV : lerp(MINFOV, MAXFOV, Zoom/5)
 
-        Gunner:milOLUpdateVis(!Cam_Off, Zoom>=5)
+        Gunner:milOLUpdateVis(!Cam_Off, Zoom>5)
     }
 
 
