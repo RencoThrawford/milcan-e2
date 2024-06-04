@@ -425,7 +425,7 @@ elseif(clk("operator_query"))
 {
     timer("operator_query",(Operator) ? (FREQUENCY_OPERATOR_QUERY) : (FREQUENCY_OPERATOR_QUERY >> 1))
     Operator = Seat:driver() ? Seat:driver() : Gunner
-    if(changed(Operator)) {Cam["Activated",number] = CamActive & Seat:driver()}
+    if(changed(Operator)) {Cam["Activated",number] = CamActive & Seat:driver() if(!Operator:inVehicle()) {WS=0 AD=0}}
 }
 
 
