@@ -68,6 +68,9 @@ if(first())
     # Sets the camera position for the Driver camera.
     local DRIVERCAMPOS = vec(0, 0, 100) # Default: vec(0, 100, 0)
 
+    # Shows Camera position with models.
+    local CAM_DEBUG = 0 # Default: 0
+
     # Smooths steering.
     INPUTSMOOTHER = 0.25 # Default: 0.25
 
@@ -378,9 +381,9 @@ if(first())
     GEARRATIOS = redGetGearRatios(Gearbox)
     if(->Seat & ->Cam)
     {
-        holoCreate(1,Base:toWorld(DRIVERCAMPOS),vec(0),Base:toWorld(ang(0)),vec4(0),"plane")
+        holoCreate(1,Base:toWorld(DRIVERCAMPOS), CAM_DEBUG ? vec(1) : vec(0),Base:toWorld(ang(0)), CAM_DEBUG ? vec4(255) : vec4(0), CAM_DEBUG ? "models/editor/camera.mdl" : "plane")
         holoParent(1,Base)
-        holoVisible(1, players(), 0)
+        holoVisible(1, players(), CAM_DEBUG)
         Cam["Parent",entity] = holoEntity(1)
         Cam["FOV",number] = Zoom
         Cam["FilterEntities",array] = Self
