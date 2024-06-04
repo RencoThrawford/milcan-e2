@@ -499,7 +499,7 @@ elseif(clk("steering"))
 
 event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 {
-    if(Keyer == Operator & !Operator:isTyping())
+    if(Keyer == Operator & !Operator:isTyping() & Operator:inVehicle())
     {
         switch(Key)
         {
