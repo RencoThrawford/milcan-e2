@@ -1,6 +1,6 @@
 @name milOptics
 @inputs [Cam]:wirelink [Seat Base]:entity # Generic Inputs
-@outputs [MILCAN]:table [Countermeasures]:number # Generic Outputs
+@outputs [MILCAN]:table [Countermeasures Radar_Enabled]:number # Generic Outputs
 @persist [Main_Gun]:entity [Drone_Target Map_Point Test_Target]:vector # MILCAN Inputs
 @persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR Range]:number [Aimpos Position Velocity]:vector # MILCAN Outputs
 @persist [FREQUENCT_AIMER_UPDATE FREQUENCY_BUS_UPDATE FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
@@ -80,6 +80,9 @@ if(first())
     # Sets the camo of the sight. (If you're using one.)
     # Possible choices are: "red", "blue", "yellow", "teal"
     local CAMO = "red" # Default: "red"
+
+    # Set this to one if you want the radar to be enabled by default.
+    Radar_Enabled = 0 # Default: 0
 
     #/ FREQUENCIES \#
     # You really shouldn't mess with these.
@@ -387,6 +390,10 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     Cam["Activated", number] = !Cam_Off
                     Gunner:milOLUpdateVis(!Cam_Off, max(clamp(Zoom, 90, 300)-90, 0))
                 }
+            break
+
+            case MilKL_KEYS["RADAR-TOGGLE",string],
+                Radar_Enabled = Pressed ? !Radar_Enabled : Radar_Enabled
             break
         }
     }
