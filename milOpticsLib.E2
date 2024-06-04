@@ -2,7 +2,7 @@
 @persist [MilOL_AIMERMAT]:string [MilOL_RED MilOL_GREEN MilOL_WHITE]:vector4
 @persist [MilOL_SCOPEGLASS]:string [MilOL_SCOPECOL]:vector4
 @persist [MilOL_GLASS MilOL_REFLECTOR1 MilOL_REFLECTOR2]:string
-@persist [MilOL_AimerTimer MilOL_AIMERRANGEI MilOL_AIMERREADYI]:number
+@persist [MilOL_AimerTimer MilOL_AIMERRANGEI MilOL_AIMERREADYI MilOL_AIMERRADARI]:number
 @persist [MilOL_SCOPEPARENTI MilOL_SIGHTMODE MilOL_ROTSIGHTAZI MilOL_ROTSIGHTELE]:number [MilOL_AIMERINDEX MilOL_SIGHTCAMO MilOL_SCOPEINDEX MilOL_SIGHTINDEX]:array [MilOL_SCOPEPARENT]:entity [MilOL_CAMOMAT]:string [MilOL_CAMOCOL]:table
 @persist [MilOL_VERSION]:string # Misc
 #[
@@ -257,9 +257,18 @@ function number milOLCreateDayAimer(Player:entity)
     MilOL_AIMERREADYI = HIndex
     HIndex++
 
+    #Radar Indicator Thing
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0,0,2)),vec(0.004),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"hq_stube")
+    holoParent(HIndex,MilOL_SCOPEPARENT)
+    holoMaterial(HIndex,MilOL_AIMERMAT)
+    holoDisableShading(HIndex,1)
+    MilOL_AIMERINDEX:pushNumber(HIndex)
+    MilOL_AIMERRADARI = HIndex
+    HIndex++
+
     Player:milOLVis(MilOL_AIMERINDEX,0)
     MilOL_AIMERINDEX = MilOL_AIMERINDEX
-    for(D=15,20) {holoDelete(MilOL_SCOPEPARENTI+D)}
+    for(D=16,20) {holoDelete(MilOL_SCOPEPARENTI+D)}
     return HIndex
 }
 
@@ -714,15 +723,23 @@ Inputs:
     Range [NUMBER] - The current range to whatever we're aiming at.
     GunReady [NUMBER] - Gun ready to fire?
 ]#
-function void milOLUpdateAimer(Range:number,GunReady:number)
+function void milOLUpdateAimer(Range:number,GunReady:number, RadarDetected:number, RadarPosition:vector)
 {
     if(((MilOL_AimerTimer % 16)==1) & MilOL_AIMERRANGEI)
     {
         MilOL_AIMERRANGEI:milOLUpdateDigits(Range)
     }
-    elseif(((MilOL_AimerTimer % 8)) & MilOL_AIMERREADYI)
+    if(((MilOL_AimerTimer % 8)) & MilOL_AIMERREADYI)
     {
         holoColor(MilOL_AIMERREADYI, GunReady ? MilOL_GREEN : MilOL_RED)
+    }
+    if(((MilOL_AimerTimer % 4)) & MilOL_AIMERRADARI)
+    {
+        # Yes, this is reds, so fucking what?
+        local Diff = (RadarPosition - MilOL_SCOPEPARENT:pos()):normalized()
+        local Local = clamp(MilOL_SCOPEPARENT:toLocal(MilOL_SCOPEPARENT:pos() + (Diff * 10)), vec(-1.25, -2.5, 0), vec(1.25, 2.5, 0)) # ok what fucking ever 10 is a magic number fuck this
+
+        holoPos(MilOL_AIMERRADARI, MilOL_SCOPEPARENT:toWorld(Local))
     }
 
     if(MilOL_AimerTimer) {MilOL_AimerTimer = MilOL_AimerTimer-1} else{MilOL_AimerTimer = 20}

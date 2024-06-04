@@ -82,7 +82,7 @@ if(first())
     local CAMO = "red" # Default: "red"
 
     # Set this to one if you want the radar to be enabled by default.
-    Radar_Enabled = 0 # Default: 0
+    Radar_Enabled = 1 # Default: 0
 
     #/ FREQUENCIES \#
     # You really shouldn't mess with these.
@@ -250,7 +250,7 @@ elseif(clk("aimer"))
 {
     timer("aimer", FREQUENCT_AIMER_UPDATE)
     milOLUpdateSight(Aimpos)
-    if(!Cam_Off) {milOLUpdateAimer(Range, Main_Gun:acfReady())}
+    if(!Cam_Off) {milOLUpdateAimer(Range, Main_Gun:acfReady(), Radar["Detected", number], Radar["Position", array][1, vector])}
 }
 
 
