@@ -153,7 +153,7 @@ elseif(clk("r5")) {GUNS[1,entity]:soundPlay("r6", RELOADTIMES[5,number], RELOADS
 
 event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 {
-    if(Keyer == Gunner & !Gunner:isTyping())
+    if(Keyer == Gunner & !Gunner:isTyping() & Gunner:inVehicle())
     {
         switch(Key)
         {
