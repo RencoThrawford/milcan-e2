@@ -1,8 +1,8 @@
 @name milOptics
-@inputs [Cam]:wirelink [Seat Base]:entity # Generic Inputs
+@inputs [Cam Radar]:wirelink [Seat Base]:entity # Generic Inputs
 @outputs [MILCAN]:table [Countermeasures Radar_Enabled]:number # Generic Outputs
 @persist [Main_Gun]:entity [Drone_Target Map_Point Test_Target]:vector # MILCAN Inputs
-@persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR Range]:number [Aimpos Position Velocity]:vector # MILCAN Outputs
+@persist [Angle]:angle [Self]:array [Gunner]:entity [Cam_Off Curtime FLIR Range]:number [Aimpos Position Velocity Target_Speed]:vector # MILCAN Outputs
 @persist [FREQUENCT_AIMER_UPDATE FREQUENCY_BUS_UPDATE FREQUENCY_GUNNER_QUERY FREQUENCY_SCOPE]:number # Timer Frequencies
 @persist [AIMERS SOURCES]:array [CAMREF CAMREF2]:number [MAXFOV MINFOV THRFOV CAMDIST]:number [VERSION]:string # Misc Global
 @persist [Aimer Source Zoom]:number # Runtime Globals
@@ -181,7 +181,7 @@ if(first())
             MILCAN["VELOCITY",vector]      = Velocity
             MILCAN["POSITION",vector]      = Position
             MILCAN["ANGLE",angle]          = Angle
-            #MILCAN["TARGET_SPEED",vector]  = Target_Speed
+            MILCAN["TARGET_SPEED",vector]  = Target_Speed
             MILCAN["GUNNER",entity]        = Gunner
             #MILCAN["FIRE_COMMAND",number]  = Fire_Command
             #MILCAN["TARGET_TRACK",number]  = Target_Track
@@ -277,7 +277,14 @@ elseif(clk("bus_update"))
 
     switch(Source)
     {
-        case 1, Aimpos = Cam["HitPos",vector] break
+        case 1,
+            if(->Radar & Radar_Enabled)
+            {
+                Aimpos = Radar["Detected", number] ? holoEntity(CAMREF):pos()+(Cam["CamDir", vector] * Radar["Distance", array][1, number]) : Cam["HitPos",vector]
+                Target_Speed = Radar["Velocity", array][1, vector]
+            }
+            else {Aimpos = Cam["HitPos",vector]}
+        break
         case 3, Aimpos = Map_Point break
         case 4, Aimpos = Drone_Target break
         case 5, Aimpos = Test_Target break
