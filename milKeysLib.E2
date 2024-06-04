@@ -87,6 +87,9 @@ MilKL_KEYS["FLAG",string] = "y" # Default: "y"
 # Deploy countermeasures (Smoke/Flares).
 MilKL_KEYS["COUNTERMEASURES",string] = "lalt" # Default: "lalt"
 
+# Turns On/Off the radar(s).
+MilKL_KEYS["RADAR-TOGGLE",string] = "pagedown" # Default: "pagedown"
+
 
 #// TURRET KEYS \\#
 # Toggles on/off turret movement.
