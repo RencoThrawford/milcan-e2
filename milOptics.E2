@@ -281,7 +281,7 @@ elseif(clk("bus_update"))
             if(->Radar & Radar_Enabled)
             {
                 Aimpos = Radar["Detected", number] ? holoEntity(CAMREF):pos()+(Cam["CamDir", vector] * Radar["Distance", array][1, number]) : Cam["HitPos",vector]
-                Target_Speed = Radar["Velocity", array][1, vector]
+                Target_Speed = Radar["Detected", number] ? Radar["Velocity", array][1, vector] : vec(0)
             }
             else {Aimpos = Cam["HitPos",vector] Target_Speed = vec(0)}
         break
