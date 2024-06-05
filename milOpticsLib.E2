@@ -28,7 +28,8 @@ MilOL_GREEN = vec4(100,255,100,180)
 #MilOL_BLACK = vec4(10,10,10,255)
 MilOL_WHITE = vec4(240,240,240,255)
 
-MilOL_SCOPEGLASS = "HUD/scope_sniper_ll"
+MilOL_SCOPEGLASS = "models/weapons/shared/scope/scope_lens_dirt" # HUD/scope_sniper_ll
+MilOL_SCOPEMODEL = "plane" # models/sprops/misc/domes/size_3/dome_36x18.mdl
 MilOL_SCOPECOL = vec4(200,200,200,50)
 
 MilOL_GLASS = "phoenix_storms/pack2/glass"
@@ -406,7 +407,7 @@ function number entity:milOLCreateScope(HIndex:number)
     HIndex++
 
     # Scope Glass
-    MilOL_SCOPEPARENT = holoCreate(HIndex, This:toWorld(vec(8.5, 0, 0)), vec(0.33, 0.33, 0.01), This:toWorld(ang(-90, 0, 0)), MilOL_SCOPECOL, "models/sprops/misc/domes/size_3/dome_36x18.mdl")
+    MilOL_SCOPEPARENT = holoCreate(HIndex, This:toWorld(vec(8.5, 0, 0)), vec(0.85, 0.85, 0.01), This:toWorld(ang(-90, 0, 0)), MilOL_SCOPECOL, MilOL_SCOPEMODEL) #MilOL_SCOPEPARENT = holoCreate(HIndex, This:toWorld(vec(8.5, 0, 0)), vec(0.33, 0.33, 0.01), This:toWorld(ang(-90, 0, 0)), MilOL_SCOPECOL, MilOL_SCOPEMODEL)
     holoParent(HIndex, This)
     holoMaterial(HIndex, MilOL_SCOPEGLASS)
     holoDisableShading(HIndex, 1)
