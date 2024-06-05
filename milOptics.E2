@@ -82,7 +82,7 @@ if(first())
     local CAMO = "red" # Default: "red"
 
     # Set this to one if you want the radar to be enabled by default.
-    Radar_Enabled = 1 # Default: 0
+    Radar_Enabled = 0 # Default: 0
 
     #/ FREQUENCIES \#
     # You really shouldn't mess with these.
