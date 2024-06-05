@@ -283,12 +283,12 @@ elseif(clk("bus_update"))
                 Aimpos = Radar["Detected", number] ? holoEntity(CAMREF):pos()+(Cam["CamDir", vector] * Radar["Distance", array][1, number]) : Cam["HitPos",vector]
                 Target_Speed = Radar["Velocity", array][1, vector]
             }
-            else {Aimpos = Cam["HitPos",vector]}
+            else {Aimpos = Cam["HitPos",vector] Target_Speed = vec(0)}
         break
-        case 3, Aimpos = Map_Point break
-        case 4, Aimpos = Drone_Target break
-        case 5, Aimpos = Test_Target break
-        default, Aimpos = Cam["HitPos",vector] break
+        case 3, Aimpos = Map_Point Target_Speed = vec(0) break
+        case 4, Aimpos = Drone_Target Target_Speed = vec(0) break
+        case 5, Aimpos = Test_Target Target_Speed = vec(0) break
+        default, Aimpos = Cam["HitPos",vector] Target_Speed = vec(0) break
     }
     
     Range = ((holoEntity(CAMREF):pos() - Aimpos):setZ(0):length())/39.37
