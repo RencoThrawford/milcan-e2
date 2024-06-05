@@ -258,7 +258,7 @@ function number milOLCreateDayAimer(Player:entity)
     HIndex++
 
     #Radar Indicator Thing
-    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0,0,2)),vec(0.004),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_RED,"hq_stube")
+    holoCreate(HIndex,MilOL_SCOPEPARENT:toWorld(vec(0,0,2)),vec(0.004),MilOL_SCOPEPARENT:toWorld(ang(0)),MilOL_GREEN,"hq_stube")
     holoParent(HIndex,MilOL_SCOPEPARENT)
     holoMaterial(HIndex,MilOL_AIMERMAT)
     holoDisableShading(HIndex,1)
