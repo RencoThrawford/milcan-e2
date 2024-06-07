@@ -1,0 +1,34 @@
+@name milRWS
+@inputs [MILCAN]:table
+@trigger [MILCAN]
+@model
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Nearly Everything
+    Red - MSGBUS
+
+
+
+///// VERSION LOG \\\\\
+V0 (2024-07-07):
+    Initial Development
+
+
+
+///// USAGE \\\\\
+
+
+
+///// MILCAN \\\\\
+// MILCAN INPUTS \\
+// MILCAN OUTPUTS \\
+]#
+
+
+#///// INIT \\\\\#
+if(duped()|dupefinished()) {reset()}
+if(first())
+{
+
+}
