@@ -18,13 +18,23 @@ E2 By:
 
 
 ///// VERSION LOG \\\\\
-V0 (2024-07-07):
+V0 (2024-06-07):
     Initial Development
+V1 (2024-06-07):
+    - Feature Complete
+    - Generic Model
 
 
 
 ///// USAGE \\\\\
+Simply place it whereever you want it and wire Weapon and Computer (If you're using one).
+If you aren't using a dedicated turret E2, be sure to set STANDALONE to 1, and use the dedicated turret E2's Fire and Reload outputs instead of this one's.
 
+STANDALONE = 0 disables certain features:
+    - Key Control (Controls overlap with dedicated turret E2, it will use what that E2 outputs instead)
+    - Reload Sounds (Handled by the dedicated turret E2)
+    - Fire Control Interlock Thing (Handled by the dedicated turret E2)
+    - Bus Updating (Would break the standard and is already updated by the dedicated turret E2)
 
 
 ///// MILCAN \\\\\
