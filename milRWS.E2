@@ -1,7 +1,9 @@
 @name milRWS
 @inputs [MILCAN]:table [Weapon Computer]:entity
+@outputs [Fire Reload]:number
 @persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector
 @persist [Current_Gun]:entity [Override Weapons_Free]:number
+@persist [Safety]:number
 @persist [AZIMUTHI ELEVATIONI]:number
 @persist [STANDALONE]:number
 @trigger [MILCAN]
@@ -54,6 +56,10 @@ if(first())
 
     # Unhides Azimuth and Elevation holos for development purposes.
     local DEBUG = 1 # Default: 0
+
+
+
+    FREQUENCY_TURRET = 50 # Default: 50 Turns the gun n' does stuff.
 
 
 
@@ -155,6 +161,36 @@ if(first())
             MILCAN["MAIN_GUN_SELECTED",entity] = Current_Gun
             MILCAN["WEAPONS_OVERRIDE",number]  = Override
             MILCAN["WEAPONS_FREE",number]      = Weapons_Free
+        }
+    }
+}
+
+
+
+event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
+{
+    if(Keyer == Gunner & !Gunner:isTyping() & Gunner:inVehicle() & STANDALONE)
+    {
+        switch(Key)
+        {
+            case MilKL_KEYS["SAFETY",string],
+                Safety = Pressed
+            break
+
+            case MilKL_KEYS["TURRET-TOGGLE",string],
+                if(Pressed)
+                {
+                    Weapons_Free = !Weapons_Free
+                    Fire = 0
+
+                    if(Weapons_Free) {timer("turret", FREQUENCY_TURRET) soundPlay("locker", 0.7, "buttons/lever8.wav") soundVolume("locker", 0.5)}
+                    else{stoptimer("turret") soundPlay("locker", 1, "vehicles/atv_ammo_close.wav") soundVolume("locker", 0.5)}
+                }
+            break
+
+            case MilKL_KEYS["WEAPON-CYCLE",string],
+                if(Safety) {Reload = Pressed}
+            break
         }
     }
 }
