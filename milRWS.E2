@@ -82,7 +82,7 @@ if(first())
 
 
 
-    Weapons_Free=Override=Ready=ReloadTriggered = 0
+    Safety=Weapons_Free=Override=Ready=ReloadTriggered = 0
     Current_Gun = Weapon
     Gunner = noentity()
     array(Weapon):milALBuild()
