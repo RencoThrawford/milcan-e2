@@ -60,8 +60,9 @@ if(first())
     # Sets the traverse sound!
     SOUND_TRAVERSE = "acf_base/fx/turret_electric.wav" # Default: "acf_base/fx/turret_electric.wav"
 
-    SOUND_RELOAD = "acf_extra/reload/reload_dt.wav"
-    SOUND_RELOAD_DURATION = 2.7
+    # Reload sound!
+    SOUND_RELOAD = "acf_extra/reload/reload_dt.wav" # Default: "acf_extra/reload/reload_dt.wav"
+    SOUND_RELOAD_DURATION = 2.7 # Default: 2.7
 
     # Set this to one if you are using a dedicated turret chip. (Disables built-in turret controls and uses the bus exclusively)
     STANDALONE = 0 # Default: 0
