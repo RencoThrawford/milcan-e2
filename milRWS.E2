@@ -3,7 +3,8 @@
 @outputs [Fire Reload]:number
 @persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector
 @persist [Current_Gun]:entity [Override Weapons_Free]:number
-@persist [Safety]:number [Floating]:angle
+@persist [Safety Ready]:number [Floating]:angle
+@persist [FREQUENCY_TURRET FREQUENCY_GUNNER_QUERY]:number
 @persist [AZIMUTHI ELEVATIONI]:number [BASEE]:entity
 @persist [STANDALONE]:number [MIN MAX TRA]:angle
 @trigger [MILCAN]
@@ -65,6 +66,7 @@ if(first())
 
 
     FREQUENCY_TURRET = 50 # Default: 50 Turns the gun n' does stuff.
+    FREQUENCY_GUNNER_QUERY = 1000 # Default: 1000
 
 
 
@@ -74,7 +76,7 @@ if(first())
 
 
 
-    Weapons_Free=Override = 0
+    Weapons_Free=Override=Ready = 0
     Current_Gun = Weapon
     Gunner = noentity()
     array(Weapon):milALBuild()
@@ -174,6 +176,10 @@ if(first())
             MILCAN["WEAPONS_FREE",number]      = Weapons_Free
         }
     }
+
+
+
+    timer("gunner_query", FREQUENCY_GUNNER_QUERY)
 }
 
 
@@ -182,7 +188,22 @@ elseif(clk("turret"))
 {
     timer("turret", FREQUENCY_TURRET)
 
-    Floating = Weapon:milTurretAim(MIN, MAX, Floating, TRA, Ballistic_Solution+Aimpos, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
+    if(Ready)
+    {
+        Floating = Weapon:milTurretAim(MIN, MAX, Floating, TRA, Ballistic_Solution+Aimpos, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
+    }
+}
+
+
+elseif(clk("gunner_query"))
+{
+    if(!Ready) {timer("gunner_query", FREQUENCY_GUNNER_QUERY)}
+    if(Gunner)
+    {
+        Weapon:parentTo(holoEntity(ELEVATIONI))
+        Computer:parentTo(holoEntity(ELEVATIONI))
+        Ready = 1
+    }
 }
 
 
@@ -224,6 +245,17 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 if(Pressed) {1:milALSelect(Key:toNumber(), Gunner)}
             break
         }
+    }
+}
+
+
+
+event removed(Resetting:number)
+{
+    if(Ready & Resetting)
+    {
+        Weapon:deparent()
+        Computer:deparent()
     }
 }
 
