@@ -19,7 +19,7 @@ models/sprops/rectangles/size_1_5/rect_6x12x3.mdl - M36E1 based sight
 models/props_phx/misc/potato_launcher_cap.mdl - Generic dual axis
 
 // AZIMUTH \\
-models/xqm/button1.mdl, models/xqm/button2.mdl, models/xqm/button2.mdl - Red's classic box sight
+models/xqm/button1.mdl, models/xqm/button2.mdl, models/xqm/button3.mdl - Red's classic box sight
 models/maxofs2d/hover_plate.mdl - Red's low profile
 
 // ELEVATION \\
