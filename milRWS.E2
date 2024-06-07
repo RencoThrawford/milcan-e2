@@ -2,7 +2,8 @@
 @inputs [MILCAN]:table [Weapon]:entity [Computer]:wirelink # Generic Inputs
 @outputs [Fire Reload]:number # Generic Outputs
 @persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector # MILCAN Inputs
-@persist [Current_Gun]:entity [Override Weapons_Free]:number # MILCAN Outputs
+@persist [Weapons_Free]:number # Not part of MILCAN spec
+@persist [Current_Gun]:entity [Override]:number # MILCAN Outputs
 @persist [FREQUENCY_TURRET FREQUENCY_GUNNER_QUERY]:number # Time Frequencies
 @persist [STANDALONE SOUND_RELOAD_DURATION]:number [MIN MAX TRA]:angle [SOUND_TRAVERSE SOUND_RELOAD]:string # GLOBAL SETTINGS
 @persist [AZIMUTHI ELEVATIONI]:number [BASEE COMPUTERE]:entity [VERSION]:string # Global Globals
@@ -216,7 +217,7 @@ elseif(clk("turret"))
 {
     timer("turret", FREQUENCY_TURRET)
 
-    if(Ready)
+    if(Ready & Weapons_Free)
     {
         local Aim = Ballistic_Solution+Aimpos
         Floating = Weapon:milTurretAim(MIN, MAX, Floating, TRA, Aim, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
@@ -258,6 +259,7 @@ elseif(clk("gunner_query"))
         Weapon:parentTo(holoEntity(ELEVATIONI))
         COMPUTERE:parentTo(holoEntity(ELEVATIONI))
         Ready = 1
+        if(!STANDALONE) {timer("turret", FREQUENCY_TURRET)}
     }
 }
 
