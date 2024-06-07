@@ -184,7 +184,7 @@ if(first())
             Gunner = MILCAN["GUNNER",entity]
             Aimpos = MILCAN["AIMPOS",vector]
             Ballistic_Solution = MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector]
-            if(!STANDALONE) {MILCAN["WEAPONS_FREE",number] = Weapons_Free}
+            if(!STANDALONE) {Weapons_Free = MILCAN["WEAPONS_FREE",number]}
         }
     }
 
