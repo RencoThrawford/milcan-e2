@@ -31,6 +31,16 @@ V0 (2024-07-07):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    # Sets the colors of each part. The E2 will inherit the color of the Azimuth.
+    local CAMOAZIC = vec4(255, 0, 0, 255)   # Default: vec(255, 0, 0)
+    local CAMOELEC = vec4(255, 255, 0, 255) # Default: vec(255, 255, 0)
+    local CAMOMISC = vec4(0, 255, 0, 255)   # Default: vec(0, 255, 0)
+
+    # Sets the materials of each part. The E2 will inherit the material of the Azimuth.
+    local CAMOAZIM = "sprops/textures/sprops_metal6" # Default: "sprops/textures/sprops_metal6"
+    local CAMOELEM = "sprops/textures/sprops_metal6" # Default: "sprops/textures/sprops_metal6"
+
+    # Unhides Azimuth and Elevation holos for development purposes.
     local DEBUG = 1 # Default: 0
 
 
@@ -56,8 +66,8 @@ if(first())
             AZIMUTHP2M:p2mSetParent(AZIMUTHE)
             AZIMUTHP2M:p2mSetUV(1, 70)
             AZIMUTHP2M:p2mSetScale(1, vec(1.000, 1.000, 1.000))
-            AZIMUTHP2M:p2mSetColor(1, vec4(255, 0, 0, 255))
-            AZIMUTHP2M:p2mSetMaterial(1, "sprops/textures/sprops_metal6")
+            AZIMUTHP2M:p2mSetColor(1, CAMOAZIC)
+            AZIMUTHP2M:p2mSetMaterial(1, CAMOAZIM)
             AZIMUTHP2M:p2mPushModel(1, "models/sprops/rectangles_thin/size_1_5/rect_6x12x1_5.mdl", vec(-0.000, -5.250, 9.750), ang(90.000, -90.000, 0.000))
             AZIMUTHP2M:p2mPushModel(1, "models/sprops/rectangles_thin/size_1_5/rect_6x12x1_5.mdl", vec(0.000, 0.000, 3.000), ang(-0.000, -90.000, 0.000))
             AZIMUTHP2M:p2mPushModel(1, "models/sprops/rectangles_thin/size_1_5/rect_6x12x1_5.mdl", vec(0.000, 5.250, 9.750), ang(90.000, -90.000, 0.000))
@@ -68,8 +78,8 @@ if(first())
             ELEVATIONP2M:p2mSetParent(ELEVATIONE)
             ELEVATIONP2M:p2mSetUV(1, 70)
             ELEVATIONP2M:p2mSetScale(1, vec(1.000, 1.000, 1.000))
-            ELEVATIONP2M:p2mSetColor(1, vec4(255, 0, 0, 255))
-            ELEVATIONP2M:p2mSetMaterial(1, "sprops/textures/sprops_metal6")
+            ELEVATIONP2M:p2mSetColor(1, CAMOELEC)
+            ELEVATIONP2M:p2mSetMaterial(1, CAMOELEM)
             ELEVATIONP2M:p2mPushModel(1, "models/sprops/misc/domes/size_0/dome_6x3.mdl", vec(-7.953, -1.443, 4.524), ang(90.000, 180.000, 0.000))
             ELEVATIONP2M:p2mPushModel(1, "models/sprops/cylinders/size_3/cylinder_6x12.mdl", vec(-1.953, -1.443, 4.524), ang(90.000, -0.000, 0.000))
             ELEVATIONP2M:p2mPushModel(1, "models/sprops/cylinders/size_3/cylinder_6x12.mdl", vec(-0.000, -0.000, 0.000), ang(-0.000, 0.000, 90.000), vec(0.781, 0.781, 1.094))
@@ -77,12 +87,12 @@ if(first())
             ELEVATIONP2M:p2mPushModel(1, "models/sprops/cuboids/height06/size_1/cube_6x12x6.mdl", vec(-3.343, 0.851, 6.173), ang(0.000, 0.000, 0.000), vec(1.000, 1.000, 1.469))
             ELEVATIONP2M:p2mBuild()
 
-            holoCreate(Index, ELEVATIONE:toWorld(vec(3.797386, -1.443071, 4.524414)), vec(1), ELEVATIONE:toWorld(ang(0)), vec4(255), "models/sprops/trans/lights/light_a2.mdl")
+            holoCreate(Index, ELEVATIONE:toWorld(vec(3.797386, -1.443071, 4.524414)), vec(1), ELEVATIONE:toWorld(ang(0)), CAMOMISC, "models/sprops/trans/lights/light_a2.mdl")
             holoParent(Index, AZIMUTHI)
             holoSkin(Index, 3)
             Index++
 
-            holoCreate(Index, ELEVATIONE:toWorld(vec(2.610247, 0.851267, 8.930664)), vec(1), ELEVATIONE:toWorld(ang(0)), vec4(255), "models/sprops/trans/lights/light_c2.mdl")
+            holoCreate(Index, ELEVATIONE:toWorld(vec(2.610247, 0.851267, 8.930664)), vec(1), ELEVATIONE:toWorld(ang(0)), CAMOMISC, "models/sprops/trans/lights/light_c2.mdl")
             holoParent(Index, AZIMUTHI)
             holoScale(Index, vec(0.87))
             holoSkin(Index, 3)
