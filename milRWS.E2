@@ -1,6 +1,7 @@
 @name milRWS
 @inputs [MILCAN]:table [Weapon Computer]:entity
 @persist [AZIMUTHI ELEVATIONI]:number
+@persist [STANDALONE]:number
 @trigger [MILCAN]
 @model models/engines/flywheelclutchm.mdl
 #[
@@ -45,6 +46,9 @@ if(first())
     # Sets the materials of each part. The E2 will inherit the material of the Azimuth.
     local CAMOAZIM = "sprops/textures/sprops_metal6" # Default: "sprops/textures/sprops_metal6"
     local CAMOELEM = "sprops/textures/sprops_metal6" # Default: "sprops/textures/sprops_metal6"
+
+    # Set this to one if you are using a dedicated turret chip. (Disables built-in turret controls and uses the bus exclusively)
+    STANDALONE = 0 # Default: 0
 
     # Unhides Azimuth and Elevation holos for development purposes.
     local DEBUG = 1 # Default: 0
