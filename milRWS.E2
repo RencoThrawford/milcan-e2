@@ -57,6 +57,12 @@ if(first())
 
 
 
+    #include "milAmmoLib"
+    #include "milKeysLib"
+    #include "milTurretLib"
+
+
+
     Weapons_Free=Override = 0
     Current_Gun = Weapon
     Gunner = noentity()
