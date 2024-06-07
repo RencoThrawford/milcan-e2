@@ -133,13 +133,13 @@ if(first())
             ELEVATIONP2M:p2mBuild()
 
             local H = holoCreate(Index, ELEVATIONE:toWorld(vec(3.797386, -1.443071, 4.524414)), vec(1), ELEVATIONE:toWorld(ang(0)), CAMOMISC, "models/sprops/trans/lights/light_a2.mdl")
-            holoParent(Index, AZIMUTHI)
+            holoParent(Index, ELEVATIONE)
             holoSkin(Index, 3)
             H:setSubMaterial(7, "phoenix_storms/window")
             Index++
 
             holoCreate(Index, ELEVATIONE:toWorld(vec(2.610247, 0.851267, 8.930664)), vec(1), ELEVATIONE:toWorld(ang(0)), CAMOMISC, "models/sprops/trans/lights/light_c2.mdl")
-            holoParent(Index, AZIMUTHI)
+            holoParent(Index, ELEVATIONE)
             holoScale(Index, vec(0.87))
             holoSkin(Index, 3)
             Index++
