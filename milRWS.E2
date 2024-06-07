@@ -31,10 +31,16 @@ V0 (2024-07-07):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
-    # Sets the colors of each part. The E2 will inherit the color of the Azimuth.
-    local CAMOAZIC = vec4(255, 0, 0, 255)   # Default: vec(255, 0, 0)
-    local CAMOELEC = vec4(255, 255, 0, 255) # Default: vec(255, 255, 0)
-    local CAMOMISC = vec4(0, 255, 0, 255)   # Default: vec(0, 255, 0)
+    #[Sets the colors of each part. The E2 will inherit the color of the Azimuth.
+        RED:    vec4(255, 0, 0, 255)
+        BLUE:   vec4(0, 0, 255, 255)
+        GREEN:  vec4(0, 255, 0, 255)
+        YELLOW: vec4(255, 255, 0, 255)
+        TEAL:   vec4(0, 255, 255, 255)
+        PURPLE: vec4(255, 0, 255, 255)]#
+    local CAMOAZIC = vec4(255, 0, 0, 255)   # Default: vec4(255, 0, 0, 255)
+    local CAMOELEC = vec4(255, 255, 0, 255) # Default: vec4(255, 255, 0, 255)
+    local CAMOMISC = vec4(0, 255, 0, 255)   # Default: vec4(0, 255, 0, 255)
 
     # Sets the materials of each part. The E2 will inherit the material of the Azimuth.
     local CAMOAZIM = "sprops/textures/sprops_metal6" # Default: "sprops/textures/sprops_metal6"
