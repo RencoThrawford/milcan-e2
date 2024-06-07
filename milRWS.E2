@@ -3,7 +3,7 @@
 @outputs [Fire Reload]:number
 @persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector
 @persist [Current_Gun]:entity [Override Weapons_Free]:number
-@persist [Safety]:number
+@persist [Safety]:number [Floating]:angle
 @persist [AZIMUTHI ELEVATIONI]:number
 @persist [STANDALONE]:number
 @trigger [MILCAN]
@@ -73,6 +73,7 @@ if(first())
     Current_Gun = Weapon
     Gunner = noentity()
     array(Weapon):milALBuild()
+    Floating = ang(0)
 
 
 
@@ -164,6 +165,15 @@ if(first())
             MILCAN["WEAPONS_FREE",number]      = Weapons_Free
         }
     }
+}
+
+
+
+elseif(clk("turret"))
+{
+    timer("turret", FREQUENCY_TURRET)
+
+    Floating = Weapon:milTurretAim(ang(-180), ang(180), Floating, ang(25), Aimpos+Ballistic_Solution, FREQUENCY_TURRET/1000, entity(), ELEVATIONI, AZIMUTHI, 0)
 }
 
 
