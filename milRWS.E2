@@ -1,12 +1,12 @@
 @name milRWS
-@inputs [MILCAN]:table [Weapon Computer]:entity
+@inputs [MILCAN]:table [Weapon]:entity [Computer]:wirelink
 @outputs [Fire Reload]:number
 @persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector
 @persist [Current_Gun]:entity [Override Weapons_Free]:number
 @persist [Safety Ready ReloadTriggered]:number [Floating]:angle
 @persist [FREQUENCY_TURRET FREQUENCY_GUNNER_QUERY]:number
 @persist [AZIMUTHI ELEVATIONI]:number [BASEE]:entity
-@persist [STANDALONE SOUND_RELOAD_DURATION]:number [MIN MAX TRA]:angle [SOUND_TRAVERSE SOUND_RELOAD]:string
+@persist [STANDALONE SOUND_RELOAD_DURATION]:number [MIN MAX TRA]:angle [SOUND_TRAVERSE SOUND_RELOAD]:string [COMPUTERE]:entity
 @trigger [MILCAN]
 @model models/engines/flywheelclutchm.mdl
 #[
@@ -87,6 +87,7 @@ if(first())
     Gunner = noentity()
     array(Weapon):milALBuild()
     Floating = ang(0)
+    COMPUTERE = Computer:entity()
 
 
 
@@ -153,8 +154,8 @@ if(first())
             Weapon:setPos(ELEVATIONE:pos())
             Weapon:setAng(ELEVATIONE:angles())
 
-            Computer:setPos(ELEVATIONE:toWorld(vec(-0.174975, 12.451598, 0.172852)))
-            Computer:setAng(ELEVATIONE:toWorld(ang(0, 0, -90)))
+            COMPUTERE:setPos(ELEVATIONE:toWorld(vec(-0.174975, 12.451598, 0.172852)))
+            COMPUTERE:setAng(ELEVATIONE:toWorld(ang(0, 0, -90)))
         break
     }
 
@@ -201,10 +202,17 @@ elseif(clk("turret"))
 
         Weapon:milTurretTraverseSound("traverse", Aim)
 
+        if(->Computer)
+        {
+            local Heading = COMPUTERE:heading(Aimpos)
+            Computer["Pitch", number] = Heading[1]
+            Computer["Yaw", number] = Heading[2]
+        }
+
         if(STANDALONE)
         {
             Fire = Gunner:keyAttack1() ? Weapon:milTurretInterlock(Aim, Safety) : 0
-            
+
             if(Weapon:acfIsReloading() & (Weapon:acfMagRounds()==0))
             {
                 if(!ReloadTriggered)
@@ -227,7 +235,7 @@ elseif(clk("gunner_query"))
     if(Gunner)
     {
         Weapon:parentTo(holoEntity(ELEVATIONI))
-        Computer:parentTo(holoEntity(ELEVATIONI))
+        COMPUTERE:parentTo(holoEntity(ELEVATIONI))
         Ready = 1
     }
 }
@@ -284,7 +292,7 @@ event removed(Resetting:number)
     if(Ready & Resetting)
     {
         Weapon:deparent()
-        Computer:deparent()
+        COMPUTERE:deparent()
     }
 }
 
