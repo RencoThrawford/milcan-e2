@@ -199,9 +199,10 @@ elseif(clk("turret"))
         local Aim = Ballistic_Solution+Aimpos
         Floating = Weapon:milTurretAim(MIN, MAX, Floating, TRA, Aim, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
 
+        Weapon:milTurretTraverseSound("traverse", Aim)
+
         if(STANDALONE)
         {
-            Weapon:milTurretTraverseSound("traverse", Aim)
             if(Weapon:acfIsReloading() & (Weapon:acfMagRounds()==0)) {if(!ReloadTriggered) {timer("reload", (max(Weapon:acfReloadTime(), Weapon:acfMagReloadTime())-SOUND_RELOAD_DURATION*1000)) ReloadTriggered = 1}} else{ReloadTriggered = 0 soundStop("reload")}
         }
     }
