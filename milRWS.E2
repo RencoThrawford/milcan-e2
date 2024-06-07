@@ -1,5 +1,5 @@
 @name milRWS
-@inputs [MILCAN]:table
+@inputs [MILCAN]:table [Weapon Computer]:entity
 @persist [AZIMUTHI ELEVATIONI]:number
 @trigger [MILCAN]
 @model models/engines/flywheelclutchm.mdl
@@ -100,6 +100,12 @@ if(first())
             holoScale(Index, vec(0.87))
             holoSkin(Index, 3)
             Index++
+
+            Weapon:setPos(ELEVATIONE:pos())
+            Weapon:setAng(ELEVATIONE:angles())
+
+            Computer:setPos(ELEVATIONE:toWorld(vec(-0.174975, 12.451598, 0.172852)))
+            Computer:setAng(ELEVATIONE:toWorld(ang(0, 0, -90)))
         break
     }
 }
