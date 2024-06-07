@@ -6,7 +6,7 @@
 @persist [Safety Ready]:number [Floating]:angle
 @persist [FREQUENCY_TURRET FREQUENCY_GUNNER_QUERY]:number
 @persist [AZIMUTHI ELEVATIONI]:number [BASEE]:entity
-@persist [STANDALONE]:number [MIN MAX TRA]:angle
+@persist [STANDALONE]:number [MIN MAX TRA]:angle [SOUND_TRAVERSE]:string
 @trigger [MILCAN]
 @model models/engines/flywheelclutchm.mdl
 #[
@@ -56,6 +56,9 @@ if(first())
     MIN = ang(-45, -180, 0) # Default: ang(-15, -180, 0)
     MAX = ang(45, 180, 0)   # Default: ang(45, 180, 0)
     TRA = ang(65, 75, 0)    # Default: ang(25, 50, 0)
+
+    # Sets the traverse sound!
+    SOUND_TRAVERSE = "acf_base/fx/turret_electric.wav" # Default: "acf_base/fx/turret_electric.wav"
 
     # Set this to one if you are using a dedicated turret chip. (Disables built-in turret controls and uses the bus exclusively)
     STANDALONE = 1 # Default: 0
@@ -190,7 +193,13 @@ elseif(clk("turret"))
 
     if(Ready)
     {
-        Floating = Weapon:milTurretAim(MIN, MAX, Floating, TRA, Ballistic_Solution+Aimpos, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
+        local Aim = Ballistic_Solution+Aimpos
+        Floating = Weapon:milTurretAim(MIN, MAX, Floating, TRA, Aim, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
+
+        if(STANDALONE)
+        {
+            Weapon:milTurretTraverseSound("traverse", Aim)
+        }
     }
 }
 
@@ -224,8 +233,8 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     Weapons_Free = !Weapons_Free
                     Fire = 0
 
-                    if(Weapons_Free) {timer("turret", FREQUENCY_TURRET) soundPlay("locker", 0.7, "buttons/lever8.wav") soundVolume("locker", 0.5)}
-                    else{stoptimer("turret") soundPlay("locker", 1, "vehicles/atv_ammo_close.wav") soundVolume("locker", 0.5)}
+                    if(Weapons_Free) {timer("turret", FREQUENCY_TURRET) soundPlay("locker", 0.7, "buttons/lever8.wav") soundVolume("locker", 0.5) Weapon:soundPlay("traverse", 0, SOUND_TRAVERSE)}
+                    else{stoptimer("turret") soundPlay("locker", 1, "vehicles/atv_ammo_close.wav") soundVolume("locker", 0.5) soundStop("traverse")}
                 }
             break
 
