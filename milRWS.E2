@@ -53,9 +53,9 @@ if(first())
     local CAMOELEM = "sprops/textures/sprops_metal6" # Default: "sprops/textures/sprops_metal6"
 
     # Defines the minimum, maiximum, and traverse rate of the RWS. Chaces are you don't have to change this.
-    MIN = ang(-15, -180, 0) # Default: ang(-15, -180, 0)
+    MIN = ang(-45, -180, 0) # Default: ang(-15, -180, 0)
     MAX = ang(45, 180, 0)   # Default: ang(45, 180, 0)
-    TRA = ang(25, 50, 0)    # Default: ang(25, 50, 0)
+    TRA = ang(65, 75, 0)    # Default: ang(25, 50, 0)
 
     # Set this to one if you are using a dedicated turret chip. (Disables built-in turret controls and uses the bus exclusively)
     STANDALONE = 1 # Default: 0
