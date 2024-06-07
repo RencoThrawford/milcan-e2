@@ -182,7 +182,7 @@ elseif(clk("turret"))
 {
     timer("turret", FREQUENCY_TURRET)
 
-    Floating = Weapon:milTurretAim(MIN, MAX, Floating, TRA, Aimpos+Ballistic_Solution, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
+    Floating = Weapon:milTurretAim(MIN, MAX, Floating, TRA, Ballistic_Solution+Aimpos, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
 }
 
 
