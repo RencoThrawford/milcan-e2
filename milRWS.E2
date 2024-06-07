@@ -47,6 +47,8 @@ if(first())
 
     local Index = 1
     local Chip = entity()
+    Chip:setColor(CAMOAZIC)
+    Chip:setMaterial(CAMOAZIM)
 
     switch(Chip:model())
     {
@@ -87,9 +89,10 @@ if(first())
             ELEVATIONP2M:p2mPushModel(1, "models/sprops/cuboids/height06/size_1/cube_6x12x6.mdl", vec(-3.343, 0.851, 6.173), ang(0.000, 0.000, 0.000), vec(1.000, 1.000, 1.469))
             ELEVATIONP2M:p2mBuild()
 
-            holoCreate(Index, ELEVATIONE:toWorld(vec(3.797386, -1.443071, 4.524414)), vec(1), ELEVATIONE:toWorld(ang(0)), CAMOMISC, "models/sprops/trans/lights/light_a2.mdl")
+            local H = holoCreate(Index, ELEVATIONE:toWorld(vec(3.797386, -1.443071, 4.524414)), vec(1), ELEVATIONE:toWorld(ang(0)), CAMOMISC, "models/sprops/trans/lights/light_a2.mdl")
             holoParent(Index, AZIMUTHI)
             holoSkin(Index, 3)
+            H:setSubMaterial(7, "phoenix_storms/window")
             Index++
 
             holoCreate(Index, ELEVATIONE:toWorld(vec(2.610247, 0.851267, 8.930664)), vec(1), ELEVATIONE:toWorld(ang(0)), CAMOMISC, "models/sprops/trans/lights/light_c2.mdl")
