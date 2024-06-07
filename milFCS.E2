@@ -8,6 +8,11 @@
 @trigger [MILCAN]
 @model models/props_lab/reciever01d.mdl
 #[
+///// MODELS \\\\\
+models/props_lab/reciever01d.mdl - Red's FCS clone
+
+
+
 ///// CREDITS \\\\\
 E2 By:
     Renco - Some Things

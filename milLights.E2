@@ -5,6 +5,18 @@
 @trigger [MILCAN]
 @model models/sprops/cuboids/height06/size_1/cube_6x6x6.mdl
 #[
+///// MODELS \\\\\
+// LIGHTS \\
+models/sprops/cuboids/height06/size_1/cube_6x6x6.mdl - Standard
+models/sprops/rectangles/size_1_5/rect_6x6x3.mdl  - Simple full half
+models/sprops/rectangles/size_1_5/rect_6x18x3.mdl - Sci-Fi
+
+// PLATES \\
+models/sprops/cuboids/height06/size_1/cube_6x18x6.mdl - Standard
+models/sprops/trans/plates/license_2.mdl - Thin plate
+
+
+
 ///// CREDITS \\\\\
 E2 by:
     Renco - Everything

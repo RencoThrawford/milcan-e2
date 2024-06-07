@@ -8,6 +8,25 @@
 @persist [Aimer Source Zoom]:number # Runtime Globals
 @model models/sprops/prisms/tri/size_2/tprism_6x12.mdl
 #[
+///// MODELS \\\\\
+#// STATIONARY \\#
+models/sprops/prisms/tri/size_2/tprism_6x12.mdl - Wide triangular stationary sight
+models/sprops/prisms/tri/size_2/tprism_6x6.mdl  - Triangular stationary sight
+models/sprops/cuboids/height06/size_1/cube_6x12x6.mdl - 1A40-1 based sight
+models/sprops/rectangles/size_1_5/rect_6x12x3.mdl - M36E1 based sight
+
+#// DUAL AXIS \\#
+models/props_phx/misc/potato_launcher_cap.mdl - Generic dual axis
+
+#// AZIMUTH \\#
+models/xqm/button1.mdl, models/xqm/button2.mdl, models/xqm/button2.mdl - Red's classic box sight
+models/maxofs2d/hover_plate.mdl - Red's low profile
+
+#// ELEVATION \\#
+models/hunter/plates/plate025x025.mdl - Ugly sight
+
+
+
 ///// CREDITS \\\\\
 E2 By:
     Renco - Nearly Everything
