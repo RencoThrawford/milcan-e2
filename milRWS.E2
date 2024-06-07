@@ -1,5 +1,7 @@
 @name milRWS
 @inputs [MILCAN]:table [Weapon Computer]:entity
+@persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector
+@persist [Current_Gun]:entity [Override Weapons_Free]:number
 @persist [AZIMUTHI ELEVATIONI]:number
 @persist [STANDALONE]:number
 @trigger [MILCAN]
@@ -52,6 +54,12 @@ if(first())
 
     # Unhides Azimuth and Elevation holos for development purposes.
     local DEBUG = 1 # Default: 0
+
+
+
+    Weapons_Free=Override = 0
+    Current_Gun = Weapon
+    Gunner = noentity()
 
 
 
@@ -118,4 +126,33 @@ if(first())
             Computer:setAng(ELEVATIONE:toWorld(ang(0, 0, -90)))
         break
     }
+
+    #[Grabs everything from the bus and stores it in global variables.
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Gunner = MILCAN["GUNNER",entity]
+            Aimpos = MILCAN["AIMPOS",vector]
+            Ballistic_Solution = MILCAN["MAIN_GUN_SELECTED_BALLISTIC_SOLUTION",vector]
+            if(!STANDALONE) {MILCAN["WEAPONS_FREE",number] = Weapons_Free}
+        }
+    }
+
+    #[Outputs everything to the bus.
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN & STANDALONE)
+        {
+            MILCAN["MAIN_GUN_SELECTED",entity] = Current_Gun
+            MILCAN["WEAPONS_OVERRIDE",number]  = Override
+            MILCAN["WEAPONS_FREE",number]      = Weapons_Free
+        }
+    }
 }
+
+
+
+milCANIn()
