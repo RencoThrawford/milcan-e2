@@ -3,10 +3,10 @@
 @outputs [Fire Reload]:number
 @persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector
 @persist [Current_Gun]:entity [Override Weapons_Free]:number
-@persist [Safety Ready]:number [Floating]:angle
+@persist [Safety Ready ReloadTriggered]:number [Floating]:angle
 @persist [FREQUENCY_TURRET FREQUENCY_GUNNER_QUERY]:number
 @persist [AZIMUTHI ELEVATIONI]:number [BASEE]:entity
-@persist [STANDALONE]:number [MIN MAX TRA]:angle [SOUND_TRAVERSE]:string
+@persist [STANDALONE SOUND_RELOAD_DURATION]:number [MIN MAX TRA]:angle [SOUND_TRAVERSE SOUND_RELOAD]:string
 @trigger [MILCAN]
 @model models/engines/flywheelclutchm.mdl
 #[
@@ -60,6 +60,9 @@ if(first())
     # Sets the traverse sound!
     SOUND_TRAVERSE = "acf_base/fx/turret_electric.wav" # Default: "acf_base/fx/turret_electric.wav"
 
+    SOUND_RELOAD = "acf_extra/reload/reload_dt.wav"
+    SOUND_RELOAD_DURATION = 2.7
+
     # Set this to one if you are using a dedicated turret chip. (Disables built-in turret controls and uses the bus exclusively)
     STANDALONE = 1 # Default: 0
 
@@ -79,7 +82,7 @@ if(first())
 
 
 
-    Weapons_Free=Override=Ready = 0
+    Weapons_Free=Override=Ready=ReloadTriggered = 0
     Current_Gun = Weapon
     Gunner = noentity()
     array(Weapon):milALBuild()
@@ -199,6 +202,7 @@ elseif(clk("turret"))
         if(STANDALONE)
         {
             Weapon:milTurretTraverseSound("traverse", Aim)
+            if(Weapon:acfIsReloading() & (Weapon:acfMagRounds()==0)) {if(!ReloadTriggered) {timer("reload", (max(Weapon:acfReloadTime(), Weapon:acfMagReloadTime())-SOUND_RELOAD_DURATION*1000)) ReloadTriggered = 1}} else{ReloadTriggered = 0 soundStop("reload")}
         }
     }
 }
@@ -214,6 +218,9 @@ elseif(clk("gunner_query"))
         Ready = 1
     }
 }
+
+
+elseif(clk("reload")) {Weapon:soundPlay("reload", SOUND_RELOAD_DURATION, SOUND_RELOAD)}
 
 
 
