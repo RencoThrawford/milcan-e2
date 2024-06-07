@@ -5,7 +5,7 @@
 @persist [Current_Gun]:entity [Override Weapons_Free]:number
 @persist [Safety Ready ReloadTriggered]:number [Floating]:angle
 @persist [FREQUENCY_TURRET FREQUENCY_GUNNER_QUERY]:number
-@persist [AZIMUTHI ELEVATIONI]:number [BASEE]:entity
+@persist [AZIMUTHI ELEVATIONI]:number [BASEE]:entity [VERSION]:string
 @persist [STANDALONE SOUND_RELOAD_DURATION]:number [MIN MAX TRA]:angle [SOUND_TRAVERSE SOUND_RELOAD]:string [COMPUTERE]:entity
 @trigger [MILCAN]
 @model models/engines/flywheelclutchm.mdl
@@ -198,6 +198,11 @@ if(first())
 
 
     timer("gunner_query", FREQUENCY_GUNNER_QUERY)
+
+
+
+    VERSION = "v1r"
+    setName("milRWS "+VERSION)
 }
 
 
