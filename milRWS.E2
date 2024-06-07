@@ -10,6 +10,11 @@
 @trigger [MILCAN]
 @model models/engines/flywheelclutchm.mdl
 #[
+///// MODELS \\\\\
+models/engines/flywheelclutchm.mdl - Generic Ass RWS
+
+
+
 ///// CREDITS \\\\\
 E2 By:
     Renco - Nearly Everything
