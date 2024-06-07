@@ -5,7 +5,7 @@
 @persist [Current_Gun]:entity [Override Weapons_Free]:number
 @persist [Safety]:number [Floating]:angle
 @persist [AZIMUTHI ELEVATIONI]:number [BASEE]:entity
-@persist [STANDALONE]:number
+@persist [STANDALONE]:number [MIN MAX TRA]:angle
 @trigger [MILCAN]
 @model models/engines/flywheelclutchm.mdl
 #[
@@ -50,6 +50,11 @@ if(first())
     # Sets the materials of each part. The E2 will inherit the material of the Azimuth.
     local CAMOAZIM = "sprops/textures/sprops_metal6" # Default: "sprops/textures/sprops_metal6"
     local CAMOELEM = "sprops/textures/sprops_metal6" # Default: "sprops/textures/sprops_metal6"
+
+    # Defines the minimum, maiximum, and traverse rate of the RWS. Chaces are you don't have to change this.
+    MIN = ang(-15, -180, 0) # Default: ang(-15, -180, 0)
+    MAX = ang(45, 180, 0)   # Default: ang(45, 180, 0)
+    TRA = ang(25, 50, 0)    # Default: ang(25, 50, 0)
 
     # Set this to one if you are using a dedicated turret chip. (Disables built-in turret controls and uses the bus exclusively)
     STANDALONE = 1 # Default: 0
@@ -177,7 +182,7 @@ elseif(clk("turret"))
 {
     timer("turret", FREQUENCY_TURRET)
 
-    Floating = Weapon:milTurretAim(ang(-180), ang(180), Floating, ang(25), Aimpos+Ballistic_Solution, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
+    Floating = Weapon:milTurretAim(MIN, MAX, Floating, TRA, Aimpos+Ballistic_Solution, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
 }
 
 
