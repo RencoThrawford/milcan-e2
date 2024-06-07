@@ -191,6 +191,18 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case MilKL_KEYS["WEAPON-CYCLE",string],
                 if(Safety) {Reload = Pressed}
             break
+
+            case "1",
+            case "2",
+            case "3",
+            case "4",
+            case "5",
+            case "6",
+            case "7",
+            case "8",
+            case "9",
+                if(Pressed) {Weapon:milALSelect(Key:toNumber(), Gunner)}
+            break
         }
     }
 }
