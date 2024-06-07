@@ -204,7 +204,17 @@ elseif(clk("turret"))
         if(STANDALONE)
         {
             Fire = Gunner:keyAttack1() ? Weapon:milTurretInterlock(Aim, Safety) : 0
-            if(Weapon:acfIsReloading() & (Weapon:acfMagRounds()==0)) {if(!ReloadTriggered) {timer("reload", (max(Weapon:acfReloadTime(), Weapon:acfMagReloadTime())-SOUND_RELOAD_DURATION*1000)) ReloadTriggered = 1}} else{ReloadTriggered = 0 soundStop("reload")}
+            
+            if(Weapon:acfIsReloading() & (Weapon:acfMagRounds()==0))
+            {
+                if(!ReloadTriggered)
+                {
+                    timer("reload", (max(Weapon:acfReloadTime(), Weapon:acfMagReloadTime())-SOUND_RELOAD_DURATION*1000))
+                    ReloadTriggered = 1
+                }
+            } 
+            else{ReloadTriggered = 0 soundStop("reload")}
+
             milCANOut()
         }
     }
