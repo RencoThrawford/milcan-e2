@@ -4,7 +4,7 @@
 @persist [Gunner]:entity [Aimpos Ballistic_Solution]:vector
 @persist [Current_Gun]:entity [Override Weapons_Free]:number
 @persist [Safety]:number [Floating]:angle
-@persist [AZIMUTHI ELEVATIONI]:number
+@persist [AZIMUTHI ELEVATIONI]:number [BASEE]:entity
 @persist [STANDALONE]:number
 @trigger [MILCAN]
 @model models/engines/flywheelclutchm.mdl
@@ -86,6 +86,10 @@ if(first())
     {
         # Generic
         case "models/engines/flywheelclutchm.mdl",
+            BASEE = holoCreate(Index, Chip:toWorld(vec(0, 0, 0)), DEBUG ? vec(0.5) : vec(0), Chip:toWorld(ang(90, 90, 0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
+            holoParent(Index, Chip)
+            Index++
+
             local AZIMUTHE = holoCreate(Index, Chip:toWorld(vec(0, 6, 0)), DEBUG ? vec(0.5) : vec(0), Chip:toWorld(ang(90, 90, 0)), DEBUG ? vec4(255) : vec4(0), DEBUG ? "models/sprops/misc/axis_plane.mdl" : "plane")
             holoParent(Index, Chip)
             AZIMUTHI = Index
@@ -173,7 +177,7 @@ elseif(clk("turret"))
 {
     timer("turret", FREQUENCY_TURRET)
 
-    Floating = Weapon:milTurretAim(ang(-180), ang(180), Floating, ang(25), Aimpos+Ballistic_Solution, FREQUENCY_TURRET/1000, entity(), ELEVATIONI, AZIMUTHI, 0)
+    Floating = Weapon:milTurretAim(ang(-180), ang(180), Floating, ang(25), Aimpos+Ballistic_Solution, FREQUENCY_TURRET/1000, BASEE, ELEVATIONI, AZIMUTHI, 0)
 }
 
 
