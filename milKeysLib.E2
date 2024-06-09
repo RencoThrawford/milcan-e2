@@ -114,7 +114,7 @@ MilKL_KEYS["AIRCRAFT-YAW-RIGHT",string] = "right" # Default: "right"
 
 # Thrusts up and Down.
 MilKL_KEYS["AIRCRAFT-THRUST-UP",string] = "space"   # Default: "space"
-MilKL_KEYS["AIRCRAFT-THRUST-DOWN",string] = "shift" # Default: "shift"
+MilKL_KEYS["AIRCRAFT-THRUST-DOWN",string] = "lshift" # Default: "shift"
 
 
 
