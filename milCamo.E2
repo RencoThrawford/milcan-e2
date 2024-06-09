@@ -63,7 +63,7 @@ if(first())
     CAMOLIST["old",string] = "oldurban, oldsummer, olddesert, oldsnow, oldprep, oldgerman"
     CAMOLIST["zt",string] = "ztgrass"
     CAMOLIST["renco",string] = "gold, silver, rust, phx, sprops, glass, tronteal, japan, vandal, shield, dab, renco, screenspace, grassland, swedart, gerdes, gercar, zimsand, zimsnow, christmas, cheblue"
-    CAMOLIST["ghosteh",string] = "m63f, m63lf, m63u, m63d, m63ld, m63d, m63c, m63n, m63tr, m63a, m51lf, m51lf, m51u, m51d, m51ld, m51c, m51n, m51a, m51tr"
+    CAMOLIST["ghosteh",string] = "m63f, m63lf, m63u, m63d, m63ld, m63d, m63c, m63n, m63tr, m63a, m51lf, m51lf, m51u, m51d, m51ld, m51c, m51n, m51a, m51tr, m72f, m72fa, m72fm, m62w, m72lf, m72d, m72u"
     DEFAULTTEXTURE = "sprops/textures/sprops_metal6"
     #GREEN = 3
     GREENC = vec(0, 255, 0)
@@ -805,6 +805,62 @@ event chat(Chatter:entity, Message:string, _:number)
                     Red = ((vec(255,239,204)*2)+vec(104,117,84))/3
                     Green = vec(54,54,54) #Green = (vec(72,78,58)+vec(224,224,224))/2
                     Name = "M/51 Tropic"
+                break
+
+                case "m72f",
+                    for (I=1,4) { Materials[select(I,RED,BLUE,YELLOW,TEAL),string] = "models/props_debris/building_template010a"}
+                    Red = vec(100,85,70)  
+                    Blue = vec(75,85,65) 
+                    Green = vec(64,64,64)
+                    Name = "m/72 Field"
+                break
+                
+                case "m72fa",
+                    for (I=1,4) { Materials[select(I,RED,BLUE,YELLOW,TEAL),string] = "models/props_debris/building_template010a"}
+                    Red = vec(80,85,60)  
+                    Blue = vec(70,70,60) 
+                    Green = vec(64,64,64)
+                    Name = "m/72 Field Alt"
+                break
+
+                case "m72fm",
+                    for (I=1,4) { Materials[select(I,RED,BLUE,YELLOW,TEAL),string] = "models/props_debris/building_template010a"}
+                    Red = vec(100,110,80)  
+                    Blue = vec(95,95,70) 
+                    Green = vec(64,64,64)
+                    Name = "m/72 Field Alt Mod."
+                break
+
+                case "m72w",
+                    for (I=1,4) { Materials[select(I,RED,BLUE,YELLOW,TEAL),string] = "models/props_debris/building_template010a"}
+                    Red = vec(220,220,210)  
+                    Blue = vec(80,80,70) 
+                    Green = vec(64,64,64)
+                    Name = "m/72 Winter"
+                break
+                
+                case "m72lf",
+                    for (I=1,4) { Materials[select(I,RED,BLUE,YELLOW,TEAL),string] = "models/props_debris/building_template010a"}
+                    Red = vec(130,135,95) 
+                    Blue = vec(110,115,90)
+                    Green = vec(64,64,64)
+                    Name = "m/72 Light Field"
+                break
+                
+                case "m72d",
+                    for (I=1,4) { Materials[select(I,RED,BLUE,YELLOW,TEAL),string] = "models/props_debris/building_template010a"}
+                    Red = vec(115,130,110) 
+                    Blue = vec(70,75,75)
+                    Green = vec(64,64,64)
+                    Name = "m/72 Drab"
+                break
+                
+                case "m72u",
+                    for (I=1,4) { Materials[select(I,RED,BLUE,YELLOW,TEAL),string] = "models/props_debris/building_template010a"}
+                    Red = vec(105,105,100) 
+                    Blue = vec(90,85,80)
+                    Green = vec(64,64,64)
+                    Name = "m/72 Urban"
                 break
 
                 default,
