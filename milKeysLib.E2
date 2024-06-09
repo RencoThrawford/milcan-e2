@@ -101,20 +101,20 @@ MilKL_KEYS["WEAPON-CYCLE",string] = "mouse_right" # Default: "mouse_right"
 
 #// AIRCRAFT KEYS \\#
 # Pitches the Aircraft.
-MilKL_KEYS["AIRCRAFT-PITCH-UP"] = "w"   # Default: "w"
-MilKL_KEYS["AIRCRAFT-PITCH-DOWN"] = "s" # Default: "s"
+MilKL_KEYS["AIRCRAFT-PITCH-UP",string] = "w"   # Default: "w"
+MilKL_KEYS["AIRCRAFT-PITCH-DOWN",string] = "s" # Default: "s"
 
 # Rolls the Aircraft.
-MilKL_KEYS["AIRCRAFT-ROLL-LEFT"] = "a"  # Default: "a"
-MilKL_KEYS["AIRCRAFT-ROLL-RIGHT"] = "d" # Default: "d"
+MilKL_KEYS["AIRCRAFT-ROLL-LEFT",string] = "a"  # Default: "a"
+MilKL_KEYS["AIRCRAFT-ROLL-RIGHT",string] = "d" # Default: "d"
 
 # Yaws the Aircraft.
-MilKL_KEYS["AIRCRAFT-YAW-LEFT"] = "left"   # Default: "left"
-MilKL_KEYS["AIRCRAFT-YAW-RIGHT"] = "right" # Default: "right"
+MilKL_KEYS["AIRCRAFT-YAW-LEFT",string] = "left"   # Default: "left"
+MilKL_KEYS["AIRCRAFT-YAW-RIGHT",string] = "right" # Default: "right"
 
 # Thrusts up and Down.
-MilKL_KEYS["AIRCRAFT-THRUST-UP"] = "space"   # Default: "space"
-MilKL_KEYS["AIRCRAFT-THRUST-DOWN"] = "shift" # Default: "shift"
+MilKL_KEYS["AIRCRAFT-THRUST-UP",string] = "space"   # Default: "space"
+MilKL_KEYS["AIRCRAFT-THRUST-DOWN",string] = "shift" # Default: "shift"
 
 
 
