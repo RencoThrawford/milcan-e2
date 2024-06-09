@@ -116,6 +116,9 @@ MilKL_KEYS["AIRCRAFT-YAW-RIGHT",string] = "right" # Default: "right"
 MilKL_KEYS["AIRCRAFT-THRUST-UP",string] = "space"   # Default: "space"
 MilKL_KEYS["AIRCRAFT-THRUST-DOWN",string] = "lshift" # Default: "shift"
 
+# Toggles the landing gear.
+MilKL_KEYS["LANDING_GEAR",string] = "l" # Default: "l"
+
 
 
 #///// MISC \\\\\#
