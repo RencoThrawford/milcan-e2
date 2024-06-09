@@ -100,15 +100,15 @@ MilKL_KEYS["WEAPON-CYCLE",string] = "mouse_right" # Default: "mouse_right"
 
 
 #// AIRCRAFT KEYS \\#
-# Pitches the Aircraft
+# Pitches the Aircraft.
 MilKL_KEYS["AIRCRAFT-PITCH-UP"] = "w"   # Default: "w"
 MilKL_KEYS["AIRCRAFT-PITCH-DOWN"] = "s" # Default: "s"
 
-# Rolls the Aircraft
+# Rolls the Aircraft.
 MilKL_KEYS["AIRCRAFT-ROLL-LEFT"] = "a"  # Default: "a"
 MilKL_KEYS["AIRCRAFT-ROLL-RIGHT"] = "d" # Default: "d"
 
-# Yaws the Aircraft
+# Yaws the Aircraft.
 MilKL_KEYS["AIRCRAFT-YAW-LEFT"] = "left"   # Default: "left"
 MilKL_KEYS["AIRCRAFT-YAW-RIGHT"] = "right" # Default: "right"
 
