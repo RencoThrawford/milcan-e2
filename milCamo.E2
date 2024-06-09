@@ -191,7 +191,7 @@ elseif(clk("check"))
 
 event chat(Chatter:entity, Message:string, _:number)
 {
-    if((Chatter == owner()) | (Chatter == Gunner))
+    if(Chatter = Gunner:isPlayer() ? Gunner : owner()))
     {
         local Split = Message:lower():explode(" ")
         if(Split[1,string] == "camo")
