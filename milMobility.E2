@@ -385,6 +385,10 @@ if(first())
     ]#
     function void soundSwitch() {soundPlay("switch", 0.6, "buttons/lightswitch2.wav")}
 
+    #[Explody sound when components are destroyed.
+    ]#
+    function void soundExplode() {soundPlay("explode",2,"ambient/materials/cartrap_explode_impact"+randint(1,2)+".wav")}
+
 
 
     #// MISC \\#
@@ -440,10 +444,11 @@ elseif(clk("check"))
     EngineCount = Engines:count()
     if(OldEngineCount > EngineCount)
     {
-        soundPlay("explode",2,"ambient/materials/cartrap_explode_impact"+randint(1,2)+".wav")
+        soundExplode()
         hintOperator("Engine destroyed!")
         if(Engines[1,entity]:isValid()) {Engines[1,entity]:updateInfo()} else{hintOperator("Mobility disabled, no more Engines!")}
     }
+    if(!Gearbox:isValid()) {soundExplode() hintOperator("Mobility disabled, Gearbox destroyed!")}
 }
 
 
