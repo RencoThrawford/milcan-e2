@@ -420,7 +420,11 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["RADAR-TOGGLE",string],
-                Radar_Enabled = Pressed ? !Radar_Enabled : Radar_Enabled
+                if(Pressed)
+                {
+                    hintGunner("Radar "+(Radar_Enabled ? "Enabled." : "Disabled."))
+                    Radar_Enabled = !Radar_Enabled
+                }
             break
         }
     }
