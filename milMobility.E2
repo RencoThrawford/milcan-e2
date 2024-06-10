@@ -342,7 +342,12 @@ if(first())
         }
     }
 
-    #[Shamelessly ripped from Red's FCS 2017. Kinda like the Idle sound, but gets louder and higher pitched instead.
+    #[Shamelessly ripped and modified from Red's FCS 2017. Kinda like the Idle sound, but gets louder and higher pitched instead.
+    Inputs:
+        Index   [STRING] - The index of the whiny sound.
+        RPM     [NUMBER] - The Engine's RPM.
+        Redline [NUMBER] - The Engine's maximum RPM.
+        Clutch  [NUMBER] - Clutch engaged?
     ]#
     function void gearboxWhineUpdate(Index:string, RPM:number, Redline:number, Clutch:number)
     {
@@ -423,7 +428,11 @@ if(first())
     ]#
     function void soundExplode() {soundPlay("explode",2,"ambient/materials/cartrap_explode_impact"+randint(1,2)+".wav")}
 
-    #[Sets the volume of the engine idle sound. It gets quieter the farther away from the engine's idle the RPM gets.
+    #[Sets the volume of the Engine idle sound. It gets quieter the farther away from the Engine's idle the RPM gets.
+    Inputs:
+        This [STRING] - The index of the Engine Idle sound.
+        Idle [NUMBER] - The Engine's idle RPM.
+        RPM  [NUMBER] - The Engine's current RPM.
     ]#
     function void string:soundEngineIdleUpdate(Idle:number, RPM:number) {soundVolume(This, clamp(Idle/RPM, 0, 1), 0.25)}
 
