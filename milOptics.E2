@@ -237,6 +237,10 @@ if(first())
         Gunner:milOLUpdateVis(!Cam_Off, Zoom>5)
     }
 
+    #[Switching sound when toggling things.
+    ]#
+    function void soundSwitch() {soundPlay("switch", 0.6, "buttons/lightswitch2.wav")}
+
 
     #// TIMERS \\#
     timer("bus_update", FREQUENCY_BUS_UPDATE)
@@ -416,6 +420,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     Cam_Off = !Cam_Off
                     Cam["Activated", number] = !Cam_Off
                     Gunner:milOLUpdateVis(!Cam_Off, max(clamp(Zoom, 90, 300)-90, 0))
+                    soundSwitch()
                 }
             break
 
@@ -424,6 +429,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 {
                     hintGunner("Radar "+(Radar_Enabled ? "Enabled." : "Disabled."))
                     Radar_Enabled = !Radar_Enabled
+                    soundSwitch()
                 }
             break
         }
