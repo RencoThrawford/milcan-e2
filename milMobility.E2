@@ -342,20 +342,6 @@ if(first())
         }
     }
 
-    #[Shamelessly ripped and modified from Red's FCS 2017. Kinda like the Idle sound, but gets louder and higher pitched instead.
-    Inputs:
-        Index   [STRING] - The index of the whiny sound.
-        RPM     [NUMBER] - The Engine's RPM.
-        Redline [NUMBER] - The Engine's maximum RPM.
-        Clutch  [NUMBER] - Clutch engaged?
-    ]#
-    function void gearboxWhineUpdate(Index:string, RPM:number, Redline:number, Clutch:number)
-    {
-        local Ratio = (RPM/Redline)
-        soundPitch(Index, Ratio * 120, 0.15)
-        soundVolume(Index, Ratio * 0.15 * (1-Clutch), 0.15)
-    }
-
     #[Notifies the current Operator via a hint.
     Inputs:
         Message [STRING] - Message that will be hinted to the Operator.
@@ -435,6 +421,19 @@ if(first())
         RPM  [NUMBER] - The Engine's current RPM.
     ]#
     function void string:soundEngineIdleUpdate(Idle:number, RPM:number) {soundVolume(This, clamp(Idle/RPM, 0, 1), 0.25)}
+
+    #[Shamelessly ripped and modified from Red's FCS 2017. Kinda like the Idle sound, but gets louder and higher pitched instead.
+    Inputs:
+        This    [STRING] - The index of the whiny sound.
+        RPM     [NUMBER] - The Engine's RPM.
+        Redline [NUMBER] - The Engine's maximum RPM.
+        Clutch  [NUMBER] - Clutch engaged?
+    ]#
+    function void string:soundGearboxWhineUpdate(Redline:number, RPM:number, Clutch:number) {
+        local Ratio = (RPM/Redline)
+        soundPitch(This, Ratio * 120, 0.15)
+        soundVolume(This, Ratio * 0.15 * (1-Clutch), 0.15)
+    }
 
 
 
