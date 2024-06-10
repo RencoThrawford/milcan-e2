@@ -374,6 +374,10 @@ if(first())
         }
     }
 
+    #[Switching sound when toggling things.
+    ]#
+    function void soundSwitch() {soundPlay("switch",0.6,"buttons/lightswitch2.wav")}
+
 
 
     #// MISC \\#
@@ -516,7 +520,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["BREAKS",string],
-                if(Safety & Pressed) {ParkingBrake = !ParkingBrake hintOperator("Parking Brake: "+ACTIVATIONS[ParkingBrake, string]+".")}
+                if(Safety & Pressed) {ParkingBrake = !ParkingBrake hintOperator("Parking Brake: "+ACTIVATIONS[ParkingBrake, string]+".") soundSwitch()}
                 Brakes_Applied = Pressed|ParkingBrake
             break
 
@@ -552,7 +556,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["MOUSE-TOGGLE",string],
-                if(Pressed) {Mouse_Steer = !Mouse_Steer hintOperator("Mouse Steer: "+ACTIVATIONS[Mouse_Steer, string]+".") AD = 0}
+                if(Pressed) {Mouse_Steer = !Mouse_Steer hintOperator("Mouse Steer: "+ACTIVATIONS[Mouse_Steer, string]+".") soundSwitch() AD = 0}
             break
 
             case MilKL_KEYS["SAFETY",string],
@@ -560,11 +564,11 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["THROTTLE-LOCK-TOGGLE",string],
-                if(Pressed) {Throttle_Lock = !Throttle_Lock hintOperator("Throttle Lock: "+ACTIVATIONS[Throttle_Lock, string]+".")}
+                if(Pressed) {Throttle_Lock = !Throttle_Lock hintOperator("Throttle Lock: "+ACTIVATIONS[Throttle_Lock, string]+".") soundSwitch()}
             break
 
             case MilKL_KEYS["VIEW-CYCLE",string],
-                if(Pressed & Seat:driver()) {CamActive = !CamActive Cam["Activated",number] = CamActive}
+                if(Pressed & Seat:driver()) {CamActive = !CamActive Cam["Activated",number] = CamActive soundSwitch()}
             break
         }
     }
