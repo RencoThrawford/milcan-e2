@@ -435,7 +435,7 @@ elseif(clk("steering"))
     if(Mouse_Steer) {AD = clamp((-Base:bearing(Seat:driver() ? Cam["HitPos",vector] : Aimpos))/MAXSTEERANGLE*Last_WS, -1, 1)}
     Steering_Input += clamp(AD-Steering_Input,-INPUTSMOOTHER,INPUTSMOOTHER)
 
-    Clutch = Brakes_Applied|(RPM < Powerband[2])
+    Clutch = Brakes_Applied ? Brakes_Applied : clamp((1-((RPM-Powerband[1])/(Powerband[2]-Powerband[1]))), 0, 1)
     Brake = Brakes_Applied*BRAKEFORCE
 
     if(SLAVEUSE)
