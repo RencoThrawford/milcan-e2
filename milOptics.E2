@@ -234,7 +234,7 @@ if(first())
         Cam["Distance", number] = Zoom==6 ? CAMDIST : 0
         Cam["FOV", number] = Zoom==6 ? THRFOV : lerp(MINFOV, MAXFOV, Zoom/5)
 
-        Gunner:milOLUpdateVis(!Cam_Off, Zoom>5)
+        Gunner:milOLUpdateVis(!Cam_Off, Zoom>5, Zoom>4)
     }
 
     #[Switching sound when toggling things.
@@ -324,7 +324,7 @@ event playerEnteredVehicle(Player:entity, Vehicle:entity)
     if(Vehicle == Seat)
     {
         Gunner = Player
-        Gunner:milOLUpdateVis(!Cam_Off, Zoom>=5)
+        setCameraSettings()
         Cam["Activated", number] = !Cam_Off
         timer("scope", FREQUENCY_SCOPE)
         timer("aimer", FREQUENCT_AIMER_UPDATE)
@@ -336,7 +336,7 @@ event playerLeftVehicle(Player:entity, Vehicle:entity)
     if(Vehicle == Seat)
     {
         Gunner = noentity()
-        Gunner:milOLUpdateVis(!Cam_Off, Zoom>=5)
+        setCameraSettings()
         Cam["Activated", number] = 0
         stoptimer("scope")
         stoptimer("aimer")
@@ -419,7 +419,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 {
                     Cam_Off = !Cam_Off
                     Cam["Activated", number] = !Cam_Off
-                    Gunner:milOLUpdateVis(!Cam_Off, max(clamp(Zoom, 90, 300)-90, 0))
+                    setCameraSettings()
                     soundSwitch()
                 }
             break

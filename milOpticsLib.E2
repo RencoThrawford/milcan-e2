@@ -718,14 +718,15 @@ Inputs:
     CamOn       [NUMBER] - Cam Controller Active
     ThirdPerson [NUMBER] - Player in third person?
 ]#
-function void entity:milOLUpdateVis(CamOn:number, ThirdPerson:number)
+function void entity:milOLUpdateVis(CamOn:number, ThirdPerson:number, NoScope:number)
 {
     local Player = noentity()
-    if(CamOn & (!ThirdPerson)) {Player = This}
+    local PlayerS = noentity()
+    if(CamOn & (!ThirdPerson)) {Player = This if(!NoScope){PlayerS = This}}
 
     Player:milOLVis(MilOL_SIGHTINDEX, 1)
-    Player:milOLVis(MilOL_SCOPEINDEX, 0)
-    Player:milOLVis(MilOL_AIMERINDEX, 0)
+    PlayerS:milOLVis(MilOL_SCOPEINDEX, 0)
+    PlayerS:milOLVis(MilOL_AIMERINDEX, 0)
 }
 
 #[Updates all of the indicators and stuff.
