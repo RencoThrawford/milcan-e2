@@ -12,7 +12,7 @@
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING FREQUENCY_CHECK]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
 @persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number [EngineCount]:number # Runtime Globals
-@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP SOUND_HORN]:string # Global Globals
+@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP SOUND_HORN SOUND_WHINE]:string # Global Globals
 @trigger [MILCAN]
 #[
 ///// CREDITS \\\\\
@@ -102,6 +102,8 @@ if(first())
 
     # The sound that plays when you press 'SAFTEY' + 'HORN'.
     SOUND_HORN = "acf_mikespack_two/other/horns/clown_horn.wav" # Default: "acf_mikespack_two/other/horns/clown_horn.wav"
+
+    SOUND_WHINE = "acf_extra/vehiclefx/trans/gearwhine2.wav" # Default: "acf_extra/vehiclefx/trans/gearwhine.wav"
     
 
     #/ MISC \#
@@ -159,6 +161,7 @@ if(first())
     if(->Gearbox) {foreach(_:number, E:entity = Gearbox:acfLinks()) {if(E:acfIsEngine()) {Engines:pushEntity(E)}}}
     EngineCount = Engines:count()
     TrackSteeringL = 0
+    Clutch = 0
 
 
 
@@ -325,6 +328,13 @@ if(first())
         }
     }
 
+    function void gearboxWhineUpdate(Index:string, RPM:number, Redline:number, Clutch:number)
+    {
+        local Ratio = (RPM/Redline)
+        soundPitch(Index, Ratio * 120, 0.15)
+        soundVolume(Index, Ratio * 0.15 * (1-Clutch), 0.15)
+    }
+
     #[Notifies the current Operator via a hint.
     Inputs:
         Message [STRING] - Message that will be hinted to the Operator.
@@ -432,6 +442,7 @@ elseif(clk("misc"))
 {
     timer("misc", FREQUENCY_MISC)
     Throttle = TYPE ? (WS|AD|Throttle_Lock)*100 : (WS|Throttle_Lock)*100
+    gearboxWhineUpdate("whine", RPM, Powerband[4], Clutch)
     milCANOut()
 }
 
@@ -569,6 +580,8 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     timer("misc", FREQUENCY_MISC)
                     timer("steering", FREQUENCY_STEERING)
                     timer("check", FREQUENCY_CHECK)
+                    Gearbox:soundPlay("whine", 0, SOUND_WHINE)
+                    soundVolume("whine", 0)
                 }
                 else
                 {
@@ -576,6 +589,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     stoptimer("misc")
                     stoptimer("steering")
                     stoptimer("check")
+                    soundStop("whine")
                 }
             break
 
