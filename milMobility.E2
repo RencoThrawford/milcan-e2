@@ -12,7 +12,7 @@
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING FREQUENCY_CHECK]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
 @persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number [EngineCount]:number # Runtime Globals
-@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP SOUND_HORN SOUND_WHINE]:string # Global Globals
+@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP SOUND_HORN SOUND_WHINE]:string [MINFOV MAXFOV THRFOV CAMDIST]:number # Global Globals
 @trigger [MILCAN]
 #[
 ///// CREDITS \\\\\
@@ -70,6 +70,14 @@ if(first())
 
     # Shows Camera position with models.
     local CAM_DEBUG = 0 # Default: 0
+
+    # Define minimum (Zoomed in), maximum (Zoomed out), and third person FOV.
+    MAXFOV = 100 # Default: 100
+    MINFOV = 10  # Default: 10
+    THRFOV = 100 # Default: 100
+
+    # Define the distance of the Camera for 3rd person.
+    CAMDIST = 300 # Default: 300
 
     # Smooths steering.
     INPUTSMOOTHER = 0.25 # Default: 0.25
@@ -154,7 +162,7 @@ if(first())
     Transmission_Mode = "NEUTRAL"
     TrackedPidState = array()
     WS = 0
-    Zoom = 100
+    Zoom = 5
     ACTIVATIONS = array()
     ACTIVATIONS[0,string] = "off"
     ACTIVATIONS[1,string] = "on"
@@ -391,6 +399,14 @@ if(first())
         }
     }
 
+    #[Sets Camera settings.
+    ]#
+    function void setCameraSettings()
+    {
+        Cam["Distance", number] = Zoom==5 ? CAMDIST : 0
+        Cam["FOV", number] = Zoom==5 ? THRFOV : lerp(MINFOV, MAXFOV, Zoom/5)
+    }
+
     #[Switching sound when toggling things.
     ]#
     function void soundSwitch() {soundPlay("switch", 0.6, "buttons/lightswitch2.wav")}
@@ -410,8 +426,8 @@ if(first())
         holoParent(1,Base)
         holoVisible(1, players(), CAM_DEBUG)
         Cam["Parent",entity] = holoEntity(1)
-        Cam["FOV",number] = Zoom
         Cam["FilterEntities",array] = Self
+        setCameraSettings()
     }
     milCANIn()
     milCANOut()
@@ -549,11 +565,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case "mouse_wheel_up",
                 if(CamActive & Seat:driver())
                 {
-                    local ZoomInc = ((Key=="mouse_wheel_down")-(Key=="mouse_wheel_up"))*10
-                    Zoom = clamp(Zoom+ZoomInc, 10, 300)
-
-                    Cam["Distance", number] = max(clamp(Zoom, 90, 300)-90, 0)
-                    Cam["FOV", number] = clamp(Zoom,10,90)
+                    if(Pressed) {Zoom = clamp(Zoom+((Key=="mouse_wheel_down")-(Key=="mouse_wheel_up")), 1, 5) setCameraSettings()}
                 }
             break
 
