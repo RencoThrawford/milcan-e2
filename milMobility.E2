@@ -12,7 +12,7 @@
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
 @persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number # Runtime Globals
-@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [HORN]:string # Global Globals
+@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP HORN]:string # Global Globals
 @trigger [MILCAN]
 #[
 ///// CREDITS \\\\\
@@ -94,6 +94,11 @@ if(first())
 
     # The maximum desired yaw velocity.
     MAXYAWVEL = 60 # Default: 60
+
+
+    #/ SOUNDS \#
+    SOUND_START = "acf_extra/vehiclefx/engines/gnomefather/hl42up.wav" # Default: "acf_extra/vehiclefx/engines/gnomefather/hl42up.wav"
+    SOUND_STOP  = "acf_extra/vehiclefx/engines/gnomefather/hl42down.wav" # Default: "acf_extra/vehiclefx/engines/gnomefather/hl42down.wav"
 
 
     #/ MISC \#
@@ -535,7 +540,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety) {Started = Pressed ? !Started : Started Engines:acfActive(Started) Base:propFreeze(!Started) foreach(_:number, E:entity = Self) {if(E:isValidPhysics()) {if(E:redCheckSphericalWheel()) {E:propFreeze(!Started)}}}}
+                if(Safety) {Started = Pressed ? !Started : Started Engines:acfActive(Started) Base:soundPlay("ignition", 0, Started ? SOUND_START : SOUND_STOP) Base:propFreeze(!Started) foreach(_:number, E:entity = Self) {if(E:isValidPhysics()) {if(E:redCheckSphericalWheel()) {E:propFreeze(!Started)}}}}
                 if(Started)
                 {
                     timer("gearing", FREQUENCY_GEARING)
