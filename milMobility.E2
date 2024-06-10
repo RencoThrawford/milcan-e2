@@ -9,9 +9,9 @@
 @outputs [LeftLatch CrossLatch RightLatch]:number # Tank Steering Latch Outputs
 @persist [Self]:array [Gunner]:entity [Aimpos]:vector # MILCAN Inputs
 @persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Transmission_Mode]:string [Powerband]:vector4 # MILCAN Outputs
-@persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING]:number # Timer Frequencies
+@persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING FREQUENCY_CHECK]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
-@persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number # Runtime Globals
+@persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number [EngineCount]:number # Runtime Globals
 @persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP SOUND_HORN]:string # Global Globals
 @trigger [MILCAN]
 #[
@@ -115,6 +115,7 @@ if(first())
     FREQUENCY_OPERATOR_QUERY = 1000 # Default: 1000 Queries the Driver Seat and MILCAN for an operator.
     FREQUENCY_MISC = 200 # Default: 200 Frequency for sounds, throttle, and other things.
     FREQUENCY_STEERING = 75 # Default: 75 Frequency for general steering.
+    FREQUENCY_CHECK = 750 # Default: 750 Checks the status of mobility components.
 
 
 
@@ -156,6 +157,7 @@ if(first())
     ACTIVATIONS[0,string] = "off"
     ACTIVATIONS[1,string] = "on"
     if(->Gearbox) {foreach(_:number, E:entity = Gearbox:acfLinks()) {if(E:acfIsEngine()) {Engines:pushEntity(E)}}}
+    EngineCount = Engines:count()
     TrackSteeringL = 0
 
 
@@ -430,6 +432,21 @@ elseif(clk("misc"))
 }
 
 
+elseif(clk("check"))
+{
+    timer("check", FREQUENCY_CHECK)
+    local OldEngineCount = EngineCount
+    foreach(I:number, E:entity = Engines) {if(!E:isValid()) {Engines:removeEntity(I)}}
+    EngineCount = Engines:count()
+    if(OldEngineCount > EngineCount)
+    {
+        soundPlay("explode",2,"ambient/materials/cartrap_explode_impact"+randint(1,2)+".wav")
+        hintOperator("Engine destroyed!")
+        if(Engines[1,entity]:isValid()) {Engines[1,entity]:updateInfo()} else{hintOperator("Mobility disabled, no more Engines!")}
+    }
+}
+
+
 elseif(clk("operator_query"))
 {
     timer("operator_query",(Operator) ? (FREQUENCY_OPERATOR_QUERY) : (FREQUENCY_OPERATOR_QUERY >> 1))
@@ -546,12 +563,14 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     timer("gearing", FREQUENCY_GEARING)
                     timer("misc", FREQUENCY_MISC)
                     timer("steering", FREQUENCY_STEERING)
+                    timer("check", FREQUENCY_CHECK)
                 }
                 else
                 {
                     stoptimer("gearing")
                     stoptimer("misc")
                     stoptimer("steering")
+                    stoptimer("check")
                 }
             break
 
