@@ -63,6 +63,7 @@ if(first())
     ]#
     TYPE = 1 # Default: 1
 
+    # The maximum value the breaks will be set to.
     BRAKEFORCE = 100 # Default: 100
 
     # Sets the camera position for the Driver camera.
@@ -105,14 +106,17 @@ if(first())
 
 
     #/ SOUNDS \#
+    # Sounds that play when you start/stop the Engine.
     SOUND_START = "acf_extra/vehiclefx/engines/gnomefather/hl42up.wav" # Default: "acf_extra/vehiclefx/engines/gnomefather/hl42up.wav"
     SOUND_STOP  = "acf_extra/vehiclefx/engines/gnomefather/hl42down.wav" # Default: "acf_extra/vehiclefx/engines/gnomefather/hl42down.wav"
 
     # The sound that plays when you press 'SAFTEY' + 'HORN'.
     SOUND_HORN = "acf_mikespack_two/other/horns/clown_horn.wav" # Default: "acf_mikespack_two/other/horns/clown_horn.wav"
 
+    # The whining sound when you rev the Engine without the clutch.
     SOUND_WHINE = "acf_extra/vehiclefx/trans/gearwhine2.wav" # Default: "acf_extra/vehiclefx/trans/gearwhine.wav"
 
+    # Grumbly sound when your Engine's RPM is near idle.
     SOUND_IDLE = "acf_extra/vehiclefx/engines/Nanjing_loop.wav" # Default: "acf_extra/vehiclefx/engines/Nanjing_loop.wav"
     
 
@@ -338,6 +342,8 @@ if(first())
         }
     }
 
+    #[Shamelessly ripped from Red's FCS 2017. Kinda like the Idle sound, but gets louder and higher pitched instead.
+    ]#
     function void gearboxWhineUpdate(Index:string, RPM:number, Redline:number, Clutch:number)
     {
         local Ratio = (RPM/Redline)
@@ -417,10 +423,9 @@ if(first())
     ]#
     function void soundExplode() {soundPlay("explode",2,"ambient/materials/cartrap_explode_impact"+randint(1,2)+".wav")}
 
-    function void string:soundEngineIdleUpdate(Idle:number, RPM:number)
-    {
-        soundVolume(This, clamp(Idle/RPM, 0, 1), 0.25)
-    }
+    #[Sets the volume of the engine idle sound. It gets quieter the farther away from the engine's idle the RPM gets.
+    ]#
+    function void string:soundEngineIdleUpdate(Idle:number, RPM:number) {soundVolume(This, clamp(Idle/RPM, 0, 1), 0.25)}
 
 
 
