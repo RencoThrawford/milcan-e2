@@ -457,9 +457,9 @@ elseif(clk("check"))
     {
         soundExplode()
         hintOperator("Engine destroyed!")
-        if(Engines[1,entity]:isValid()) {Engines[1,entity]:updateInfo()} else{hintOperator("Mobility disabled, no more Engines!") stopAllTimers()}
+        if(Engines[1,entity]:isValid()) {Engines[1,entity]:updateInfo()} else{hintOperator("Mobility disabled, no more Engines!") stopAllTimers() Operator = noentity()}
     }
-    if(!Gearbox:isValid()) {soundExplode() hintOperator("Mobility disabled, Gearbox destroyed!") stopAllTimers()}
+    if(!Gearbox:isValid()) {soundExplode() hintOperator("Mobility disabled, Gearbox destroyed!") stopAllTimers() Operator = noentity()}
 }
 
 
