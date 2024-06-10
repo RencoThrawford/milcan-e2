@@ -561,6 +561,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
             case MilKL_KEYS["SAFETY",string],
                 Safety = Pressed
+                soundPlay("safety", 0.8, "acf_mikespack_two/combat/optic/us_optic_switch.wav")
             break
 
             case MilKL_KEYS["THROTTLE-LOCK-TOGGLE",string],
