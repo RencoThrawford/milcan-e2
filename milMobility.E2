@@ -12,7 +12,7 @@
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING FREQUENCY_CHECK]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
 @persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number [EngineCount]:number # Runtime Globals
-@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP SOUND_HORN SOUND_WHINE]:string [MINFOV MAXFOV THRFOV CAMDIST]:number # Global Globals
+@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP SOUND_HORN SOUND_WHINE SOUND_IDLE]:string [MINFOV MAXFOV THRFOV CAMDIST]:number # Global Globals
 @trigger [MILCAN]
 #[
 ///// CREDITS \\\\\
@@ -112,6 +112,8 @@ if(first())
     SOUND_HORN = "acf_mikespack_two/other/horns/clown_horn.wav" # Default: "acf_mikespack_two/other/horns/clown_horn.wav"
 
     SOUND_WHINE = "acf_extra/vehiclefx/trans/gearwhine2.wav" # Default: "acf_extra/vehiclefx/trans/gearwhine.wav"
+
+    SOUND_IDLE = "acf_extra/vehiclefx/engines/Nanjing_loop.wav" # Default: "acf_extra/vehiclefx/engines/Nanjing_loop.wav"
     
 
     #/ MISC \#
@@ -415,6 +417,11 @@ if(first())
     ]#
     function void soundExplode() {soundPlay("explode",2,"ambient/materials/cartrap_explode_impact"+randint(1,2)+".wav")}
 
+    function void string:soundEngineIdleUpdate(Idle:number, RPM:number)
+    {
+        soundVolume(This, clamp(Idle/RPM, 0, 1), 0.25)
+    }
+
 
 
     #// MISC \\#
@@ -459,6 +466,7 @@ elseif(clk("misc"))
     timer("misc", FREQUENCY_MISC)
     Throttle = TYPE ? (WS|AD|Throttle_Lock)*100 : (WS|Throttle_Lock)*100
     gearboxWhineUpdate("whine", RPM, Powerband[4], Clutch)
+    "idle":soundEngineIdleUpdate(Powerband[1], RPM)
     milCANOut()
 }
 
@@ -594,6 +602,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     timer("check", FREQUENCY_CHECK)
                     Gearbox:soundPlay("whine", 0, SOUND_WHINE)
                     soundVolume("whine", 0)
+                    Engines[1,entity]:soundPlay("idle", 0, SOUND_IDLE)
                 }
                 else
                 {
@@ -602,6 +611,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     stoptimer("steering")
                     stoptimer("check")
                     soundStop("whine")
+                    soundStop("idle")
                 }
             break
 
