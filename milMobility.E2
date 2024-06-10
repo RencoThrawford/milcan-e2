@@ -376,7 +376,7 @@ if(first())
 
     #[Switching sound when toggling things.
     ]#
-    function void soundSwitch() {soundPlay("switch",0.6,"buttons/lightswitch2.wav")}
+    function void soundSwitch() {soundPlay("switch", 0.6, "buttons/lightswitch2.wav")}
 
 
 
