@@ -478,7 +478,7 @@ elseif(clk("misc"))
 {
     timer("misc", FREQUENCY_MISC)
     Throttle = TYPE ? (WS|AD|Throttle_Lock)*100 : (WS|Throttle_Lock)*100
-    "whine":gearboxWhineUpdate(Powerband[4], RPM, Clutch)
+    "whine":soundGearboxWhineUpdate(Powerband[4], RPM, Clutch)
     "idle":soundEngineIdleUpdate(Powerband[1], RPM)
     milCANOut()
 }
