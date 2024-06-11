@@ -11,7 +11,7 @@
 @persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Transmission_Mode]:string [Powerband]:vector4 # MILCAN Outputs
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING FREQUENCY_CHECK]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
-@persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number [EngineCount]:number # Runtime Globals
+@persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number [EngineCount]:number [WhineRatio]:number # Runtime Globals
 @persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP SOUND_HORN SOUND_WHINE SOUND_IDLE]:string [MINFOV MAXFOV THRFOV CAMDIST]:number # Global Globals
 @trigger [MILCAN]
 #[
@@ -177,6 +177,7 @@ if(first())
     EngineCount = Engines:count()
     TrackSteeringL = 0
     Clutch = 0
+    WhineRatio = 0
 
 
 
@@ -431,10 +432,12 @@ if(first())
         Redline [NUMBER] - The Engine's maximum RPM.
         Clutch  [NUMBER] - Clutch engaged?
     ]#
-    function void string:soundGearboxWhineUpdate(Redline:number, RPM:number, Clutch:number) {
-        local Ratio = (RPM/Redline)
+    function number string:soundGearboxWhineUpdate(Redline:number, RPM:number, Clutch:number, Last:number) {
+        local NewRatio = (RPM/Redline)
+        local Ratio = (Last * 0.8) + (NewRatio * 0.2)
         soundPitch(This, Ratio * 120, 0.15)
-        soundVolume(This, Ratio * 0.15 * (1-Clutch), 0.15)
+        soundVolume(This, Ratio * 0.4 * (1-Clutch), 0.15)
+        return Ratio
     }
 
 
@@ -482,7 +485,7 @@ elseif(clk("misc"))
 {
     timer("misc", FREQUENCY_MISC)
     Throttle = TYPE ? (WS|AD|Throttle_Lock)*100 : (WS|Throttle_Lock)*100
-    "whine":soundGearboxWhineUpdate(Powerband[4], RPM, Clutch)
+    WhineRatio = "whine":soundGearboxWhineUpdate(Powerband[4], RPM, Clutch, WhineRatio)
     "idle":soundEngineIdleUpdate(Powerband[1], RPM)
     tbss_update((TYPE==0)|F1:isValid(),curtime(),abs(Velocity:length()))
     milCANOut()
