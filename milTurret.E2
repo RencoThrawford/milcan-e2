@@ -109,6 +109,14 @@ if(first())
         }
     }
 
+    #[Switching sound when switching things.
+    ]#
+    function void soundSwitch() {soundPlay("switch", 0.6, "buttons/lightswitch2.wav")}
+
+    #[An alternate switching sound when switching things.
+    ]#
+    function void soundSwitch2() {soundPlay("switch2", 0.4, "buttons/button9.wav")}
+
 
 
     #// VERSION \\#
@@ -180,6 +188,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     Current_Gun = GUNS[CurrentGun,entity]
                     hintGunner("Current Gun: "+Current_Gun:acfCaliber()+"mm "+Current_Gun:acfType()+".")
                     CurrentGun:milALNotify(Gunner)
+                    soundSwitch2()
                 }
             break
 
@@ -192,7 +201,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             case "7",
             case "8",
             case "9",
-                if(Pressed) {CurrentGun:milALSelect(Key:toNumber(), Gunner)}
+                if(Pressed) {CurrentGun:milALSelect(Key:toNumber(), Gunner) soundSwitch()}
             break
         }
     }
