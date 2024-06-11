@@ -520,12 +520,11 @@ elseif(clk("steering"))
     if(SLAVEUSE)
     {
         local SlaveAng = ang(0, clamp(MAXSTEERANGLE*Steering_Input, -MAXSTEERANGLE, MAXSTEERANGLE), 0)
-        local BaseAng = Base:angles()
 
-        if(F1) {F1:setAng(BaseAng+SlaveAng) F1:propFreeze(1)}
-        if(F2) {F2:setAng(BaseAng+(SlaveAng/MIDDLESTEERDIVISOR)) F2:propFreeze(1)}
-        if(R1) {R1:setAng(BaseAng-(SlaveAng/MIDDLESTEERDIVISOR)) R1:propFreeze(1)}
-        if(R2) {R2:setAng(BaseAng-SlaveAng) R2:propFreeze(1)}
+        if(F1) {F1:setAng(Base:toWorld(SlaveAng)) F1:propFreeze(1)}
+        if(F2) {F2:setAng(Base:toWorld(SlaveAng/MIDDLESTEERDIVISOR)) F2:propFreeze(1)}
+        if(R1) {R1:setAng(Base:toWorld(-(SlaveAng/MIDDLESTEERDIVISOR))) R1:propFreeze(1)}
+        if(R2) {R2:setAng(Base:toWorld(-SlaveAng)) R2:propFreeze(1)}
     }
 
     if(TYPE)
