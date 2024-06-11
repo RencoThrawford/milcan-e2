@@ -7,7 +7,7 @@
 @outputs [LeftGear RightGear]:number # Dual Tranny Steering Outputs
 @outputs [LeftClutch RightClutch LeftBrake RightBrake]:number # Tank Steering Break/Clutch Outputs
 @outputs [LeftLatch CrossLatch RightLatch]:number # Tank Steering Latch Outputs
-@persist [Self]:array [Gunner]:entity [Aimpos]:vector # MILCAN Inputs
+@persist [Self]:array [Gunner]:entity [Aimpos Velocity]:vector # MILCAN Inputs
 @persist [Engines]:array [Operator]:entity [Brakes_Applied Mouse_Steer RPM Steering_Input]:number [Transmission_Mode]:string [Powerband]:vector4 # MILCAN Outputs
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING FREQUENCY_CHECK]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
@@ -137,6 +137,7 @@ if(first())
 
     #// LIBRARIES \\#
     #include "milKeysLib"
+    #include "TBSS"
 
 
 
@@ -376,6 +377,7 @@ if(first())
         if(->MILCAN)
         {
             Aimpos = MILCAN["AIMPOS", vector]
+            Velocity = MILCAN["VELOCITY",vector]
             Gunner = MILCAN["GUNNER", entity]
             Self   = MILCAN["SELF", array]
         }
@@ -480,6 +482,7 @@ elseif(clk("misc"))
     Throttle = TYPE ? (WS|AD|Throttle_Lock)*100 : (WS|Throttle_Lock)*100
     "whine":soundGearboxWhineUpdate(Powerband[4], RPM, Clutch)
     "idle":soundEngineIdleUpdate(Powerband[1], RPM)
+    tbss_update((TYPE==0)|F1:isValid(),curtime(),abs(Velocity:length()))
     milCANOut()
 }
 
@@ -629,6 +632,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                         stoptimer("check")
                         soundStop("whine")
                         soundStop("idle")
+                        soundVolume("tbss",0)
                     }
                 }
             break
