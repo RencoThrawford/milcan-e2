@@ -562,6 +562,47 @@ function number entity:milOLCreateSight(HIndex:number)
             HIndex++
         break
 
+        #perspektiv project sight
+        case "models/sprops/rectangles_thin/size_2/rect_12x18x1_5.mdl",
+            #Housing
+            holoCreate(HIndex,This:toWorld(vec(0, -2, -3)),vec(0.9, 1, 1.5),This:toWorld(ang(0,90,0)),vec(255),"models/props_c17/light_decklight01_off.mdl")
+            holoClip(HIndex,1,vec(0, 0, 0), vec(0, 0, 1),This)
+            holoClipEnabled(HIndex,1,1)
+            holoParent(HIndex,This)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Glass housing
+            holoCreate(HIndex,This:toWorld(vec(0, 2.8, 6)),vec(0.7, 1.3, 0.85),This:toWorld(ang(0, -90, -90)),vec(255),"models/props_junk/CinderBlock01a.mdl")
+            holoParent(HIndex,This)
+            MilOL_SIGHTCAMO:pushNumber(HIndex)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Glass
+            holoCreate(HIndex,This:toWorld(vec(0, 6, 6)),vec(1.3, 1.6, 0.1),This:toWorld(ang(0, 0, 90)),vec(255),"models/sprops/rectangles_thin/size_1_5/rect_6x12x1_5.mdl")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_GLASS)
+            holoRenderFX(HIndex,4)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Left Sight
+            holoCreate(HIndex,This:toWorld(vec(-4, 4, 6)),vec(0.7, 1.8, 1),This:toWorld(ang(0, 0, 76)),vec(255),"models/sprops/rectangles_thin/size_1_5/rect_6x12x1_5.mdl")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR2)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+
+            #Right Sight
+            holoCreate(HIndex,This:toWorld(vec(4, 4, 6)),vec(0.7, 1.8, 1),This:toWorld(ang(0, 0, 96)),vec(255),"models/sprops/rectangles_thin/size_1_5/rect_6x12x1_5.mdl")
+            holoParent(HIndex,This)
+            holoMaterial(HIndex,MilOL_REFLECTOR1)
+            MilOL_SIGHTINDEX:pushNumber(HIndex)
+            HIndex++
+        break
+        
 
         #!!DUAL AXIS SIGHTS!!#
         #Generic dual axis

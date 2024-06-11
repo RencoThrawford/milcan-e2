@@ -14,6 +14,7 @@ models/sprops/prisms/tri/size_2/tprism_6x12.mdl - Wide triangular stationary sig
 models/sprops/prisms/tri/size_2/tprism_6x6.mdl  - Triangular stationary sight
 models/sprops/cuboids/height06/size_1/cube_6x12x6.mdl - 1A40-1 based sight
 models/sprops/rectangles/size_1_5/rect_6x12x3.mdl - M36E1 based sight
+models/sprops/rectangles_thin/size_2/rect_12x18x1_5.mdl - perspektiv project sight
 
 // DUAL AXIS \\
 models/props_phx/misc/potato_launcher_cap.mdl - Generic dual axis
