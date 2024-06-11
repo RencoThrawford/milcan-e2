@@ -606,32 +606,30 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["IGNITION",string],
-                if(Safety)
-                {
-                    Started = Pressed ? !Started : Started
+                if(Safety & Pressed)
+                {   
+                    Started = !Started
+                    Base:soundPlay("ignition", 0, Started ? SOUND_START : SOUND_STOP)
                     Engines:acfActive(Started)
-                    if(Pressed)
+
+                    if(Started)
                     {
-                        Base:soundPlay("ignition", 0, Started ? SOUND_START : SOUND_STOP)
-                        if(Started)
-                        {
-                            timer("gearing", FREQUENCY_GEARING)
-                            timer("misc", FREQUENCY_MISC)
-                            timer("steering", FREQUENCY_STEERING)
-                            timer("check", FREQUENCY_CHECK)
-                            Gearbox:soundPlay("whine", 0, SOUND_WHINE)
-                            soundVolume("whine", 0)
-                            Engines[1,entity]:soundPlay("idle", 0, SOUND_IDLE)
-                        }
-                        else
-                        {
-                            stoptimer("gearing")
-                            stoptimer("misc")
-                            stoptimer("steering")
-                            stoptimer("check")
-                            soundStop("whine")
-                            soundStop("idle")
-                        }
+                        timer("gearing", FREQUENCY_GEARING)
+                        timer("misc", FREQUENCY_MISC)
+                        timer("steering", FREQUENCY_STEERING)
+                        timer("check", FREQUENCY_CHECK)
+                        Gearbox:soundPlay("whine", 0, SOUND_WHINE)
+                        soundVolume("whine", 0)
+                        Engines[1,entity]:soundPlay("idle", 0, SOUND_IDLE)
+                    }
+                    else
+                    {
+                        stoptimer("gearing")
+                        stoptimer("misc")
+                        stoptimer("steering")
+                        stoptimer("check")
+                        soundStop("whine")
+                        soundStop("idle")
                     }
                 }
             break
