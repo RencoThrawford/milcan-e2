@@ -458,6 +458,8 @@ if(first())
 
     #// TIMERS \\#
     timer("operator_query", FREQUENCY_OPERATOR_QUERY)
+    rangerPersist(1)
+    rangerFilter(Self)
 
 
 
