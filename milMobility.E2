@@ -607,7 +607,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 
             case MilKL_KEYS["IGNITION",string],
                 if(Safety) {Started = Pressed ? !Started : Started Engines:acfActive(Started) Base:soundPlay("ignition", 0, Started ? SOUND_START : SOUND_STOP)}
-                if(Started)
+                if(Started & Pressed)
                 {
                     timer("gearing", FREQUENCY_GEARING)
                     timer("misc", FREQUENCY_MISC)
@@ -617,7 +617,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     soundVolume("whine", 0)
                     Engines[1,entity]:soundPlay("idle", 0, SOUND_IDLE)
                 }
-                else
+                elseif(!Started & Pressed)
                 {
                     stoptimer("gearing")
                     stoptimer("misc")
