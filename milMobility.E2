@@ -222,6 +222,7 @@ if(first())
 
         #change of direction
         local CurrentRatioAsDirection = (ReversingGearbox) ? 1 : ((CurrentRatio < 0) ? -1 : 1)
+        if(ReversingGearbox) {Direction = abs(Direction)}
         if(Direction != CurrentRatioAsDirection) {
             local DesiredGear = 1
             for(N=1,GearCount) {
