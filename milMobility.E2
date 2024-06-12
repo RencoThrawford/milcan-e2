@@ -490,7 +490,7 @@ elseif(clk("misc"))
     Throttle = TYPE ? (WS|AD|Throttle_Lock)*100 : (WS|Throttle_Lock)*100
     WhineRatio = "whine":soundGearboxWhineUpdate(Powerband[4], RPM, Clutch, WhineRatio)
     "idle":soundEngineIdleUpdate(Powerband[1], RPM)
-    tbss_update((TYPE==0)|F1:isValid(),curtime(),abs(MILCAN -> Velocity:length() : Base:velocity():length()))
+    tbss_update(TYPE==0,curtime(),abs(MILCAN -> Velocity:length() : Base:velocity():length()))
     milCANOut()
 }
 
