@@ -3,7 +3,7 @@
 @inputs [Gearbox]:entity # Generic Gearbox Input
 @inputs [F1 F2 R1 R2]:entity # Steering Slave Inputs
 @outputs [Throttle]:number # Generic Engine Output
-@outputs [Gear Clutch Brake]:number # Generic Tranny Outputs
+@outputs [Gear Clutch Brake]:number [ReverseGearbox]:number # Generic Tranny Outputs
 @outputs [LeftGear RightGear]:number # Dual Tranny Steering Outputs
 @outputs [LeftClutch RightClutch LeftBrake RightBrake]:number # Tank Steering Break/Clutch Outputs
 @outputs [LeftLatch CrossLatch RightLatch]:number # Tank Steering Latch Outputs
@@ -12,7 +12,7 @@
 @persist [FREQUENCY_GEARING FREQUENCY_OPERATOR_QUERY FREQUENCY_MISC FREQUENCY_STEERING FREQUENCY_CHECK]:number # Timer Frequencies
 @persist [ACTIVATIONS]:array [VERSION]:string # Misc Global
 @persist [BaseAngVel]:angle [TrackedPidState]:array [AD CamActive Last_WS ParkingBrake Safety Started Throttle_Lock TrackSteering TrackSteeringL WS Zoom]:number [EngineCount]:number [WhineRatio]:number # Runtime Globals
-@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE]:number [SOUND_START SOUND_STOP SOUND_HORN SOUND_WHINE SOUND_IDLE]:string [MINFOV MAXFOV THRFOV CAMDIST]:number # Global Globals
+@persist [GEARRATIOS TRACKPIDSETTING TRANSMISSION_MODES]:array [BRAKEFORCE ISCVT INPUTSMOOTHER MAXSTEERANGLE MAXYAWVEL MIDDLESTEERDIVISOR SLAVEUSE TRACKDEADZONE TYPE REVERSE_GEARBOX]:number [SOUND_START SOUND_STOP SOUND_HORN SOUND_WHINE SOUND_IDLE]:string [MINFOV MAXFOV THRFOV CAMDIST]:number # Global Globals
 @trigger [MILCAN]
 #[
 ///// CREDITS \\\\\
@@ -123,6 +123,9 @@ if(first())
     #/ MISC \#
     # Are you using a CVT for your gearbox?
     ISCVT = 0 # Default: 0
+
+    # Do you have a dedicated transfer case for reversing? If you are using Type 2, it will use those for reversing.
+    REVERSE_GEARBOX = 0 # Default: 0
 
 
     #/ FREQUENCIES \#
@@ -480,7 +483,8 @@ elseif(clk("gearing"))
 {
     timer("gearing", FREQUENCY_GEARING)
     RPM = Engines[1,entity]:acfRPM()
-    Gear += Brakes_Applied ? 0 : redEvalShift(Gear, RPM, Powerband[2], Powerband[3], Powerband[4], Throttle_Lock ? Last_WS : WS, GEARRATIOS, ISCVT, Throttle, 0, Base:angles():pitch())
+    Gear += Brakes_Applied ? 0 : redEvalShift(Gear, RPM, Powerband[2], Powerband[3], Powerband[4], Throttle_Lock ? Last_WS : WS, GEARRATIOS, ISCVT, Throttle, REVERSE_GEARBOX, Base:angles():pitch())
+    if(REVERSE_GEARBOX) {ReverseGearbox = 1+(Last_WS==-1)}
 }
 
 
