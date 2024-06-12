@@ -431,6 +431,9 @@ if(first())
         RPM     [NUMBER] - The Engine's RPM.
         Redline [NUMBER] - The Engine's maximum RPM.
         Clutch  [NUMBER] - Clutch engaged?
+        Last    [NUMBER] - The value this function returns.
+    Return:
+        [NUMBER] - Current Ratio, feed back into function.
     ]#
     function number string:soundGearboxWhineUpdate(Redline:number, RPM:number, Clutch:number, Last:number) {
         local NewRatio = (RPM/Redline)
