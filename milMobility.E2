@@ -577,8 +577,6 @@ elseif(clk("steering"))
 
                 LeftLatch = inrange(TrackSteering,0.9,1)
                 RightLatch = inrange(TrackSteering,-1,-0.9)
-
-                if(TYPE == 2 & REVERSE_GEARBOX) {LeftGear=RightGear = ReverseGearbox}
             }
         }
         else
@@ -586,6 +584,8 @@ elseif(clk("steering"))
             LeftClutch=RightClutch = Clutch
             LeftBrake=RightBrake = Brake
             LeftLatch=RightLatch = Brakes_Applied
+
+            if(TYPE == 2 & REVERSE_GEARBOX) {LeftGear=RightGear = ReverseGearbox}
         }
     }
 }
