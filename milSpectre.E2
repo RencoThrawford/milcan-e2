@@ -119,9 +119,27 @@ if(first())
     ]#
     function soundToggle() {entity():soundPlay("toggle", 0.6, "buttons/lightswitch2.wav")}
 
+    #[Starts and stops the radar and search timers as well as any sounds.
+    ]#
+    function void startStop()
+    {
+        if(Active)
+        {
+            timer("radar", RADAR_FREQUENCY)
+            timer("search", ALERT_FREQUENCY)
+            entity():soundPlay("warning", 0, "acf_extra/airfx/heatseeker_warning.wav") soundVolume("warning", 0)
+        }
+        elseif
+        {
+            stopAllTimers()
+            soundStop("warning")
+        }
+    }
+
+
 
     #// FINALIZE \\#
-    if(Active) {timer("radar", RADAR_FREQUENCY) timer("search", ALERT_FREQUENCY) entity():soundPlay("warning", 0, "acf_extra/airfx/heatseeker_warning.wav") soundVolume("warning", 0)}
+    startStop()
     VERSION = "v0"
     setName("milSpectre "+VERSION)
 }
@@ -174,14 +192,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
             break
 
             case MilKL_KEYS["RADAR-TOGGLE",string],
-                if(Pressed)
-                {
-                    Active = !Active
-                    soundToggle()
-
-                    if(Active) {timer("radar", RADAR_FREQUENCY) timer("search", ALERT_FREQUENCY) entity():soundPlay("warning", 0, "acf_extra/airfx/heatseeker_warning.wav") soundVolume("warning", 0)}
-                    else {stopAllTimers() soundStop("warning")}
-                }
+                if(Pressed) {Active = !Active soundToggle() startStop()}
             break
         }
     }
