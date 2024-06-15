@@ -1,6 +1,7 @@
 @name milSpectre
 @inputs [MILCAN]:table
 @inputs [Position1]:vector [Velocity1]:vector [Distance1]:number
+@persist [Alert_Level]:number [Threat_Data Radar_Data]:table [Counter_Target Counter_Speed]:vector
 @persist [VERSION]:string
 @trigger [MILCAN]
 @model models/props_lab/reciever01a.mdl
@@ -32,7 +33,42 @@ V0 (2024-06-15):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// INIT \\#
+    Alert_Level = 0
+    Threat_Data = table()
+    Counter_Target=Counter_Speed = vec(0)
+    Radar_Data = table()
+
+
+
     #// FUNCTIONS \\#
+    #[Grab things from the bus
+    ]#
+    function void milCANIn()
+    {
+        if(->MILCAN)
+        {
+            Aimpos = MILCAN["AIMPOS",vector]
+            Gunner = MILCAN["GUNNER",entity]
+            Position = MILCAN["POSITION",vector]
+            Target_Speed = MILCAN["TARGET_SPEED",vector]
+        }
+    }
+
+    #[Push things out to the bus
+    ]#
+    function void milCANOut()
+    {
+        if(->MILCAN)
+        {
+            MILCAN["ALERT_LEVEL",number] = Alert_Level
+            MILCAN["THREAT_DATA",table]  = Threat_Data
+            MILCAN["COUNTER_TARGET",vector] = Counter_Target
+            MILCAN["COUNTER_SPEED",vector] = Counter_Speed
+            MILCAN["RADAR_DATA",table] = Radar_Data
+        }
+    }
+
     #[Outputs a heading to a second position (This) given a positition and velocity.
     Inputs:
         This [VECTOR] - Position to caculate heading to.
@@ -49,3 +85,7 @@ if(first())
     VERSION = "v0"
     setName("milSpectre "+VERSION)
 }
+
+
+
+milCANIn()
