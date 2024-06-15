@@ -1,0 +1,33 @@
+@name milSpectre
+@inputs [MILCAN]:table
+@trigger [MILCAN]
+@model models/props_lab/reciever01a.mdl
+#[
+///// CREDITS \\\\\
+E2 By:
+    Renco - Nearly Everything
+    Red - MSGBUS (MILCAN), Original Ide (RAPS)
+
+
+
+///// VERSION LOG \\\\\
+V0 (2024-06-15):
+    Initial Development
+
+
+
+///// USAGE \\\\\
+
+
+
+///// MILCAN \\\\\
+// MILCAN INPUTS \\
+// MILCAN OUTPUTS \\
+]#
+
+
+#///// INIT \\\\\#
+if(duped()|dupefinished()) {reset()}
+if(first())
+{
+}
