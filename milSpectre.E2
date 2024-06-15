@@ -1,5 +1,6 @@
 @name milSpectre
 @inputs [MILCAN]:table
+@persist [VERSION]:string
 @trigger [MILCAN]
 @model models/props_lab/reciever01a.mdl
 #[
@@ -40,4 +41,10 @@ if(first())
         [ANGLE] - Heading (Elevation, Bearing) of the Missile to This.
     ]#
     function angle vector:missileHeading(Pos:vector, Vel:vector) {return heading(Pos, Vel:normalized():toAngle(vec(0, 0, 1)), This)}
+
+
+
+    #// FINALIZE \\#
+    VERSION = "v0"
+    setName("milSpectre "+VERSION)
 }
