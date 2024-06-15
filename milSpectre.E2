@@ -3,6 +3,7 @@
 @inputs [RadarWarner LaserWarner]:wirelink 
 @inputs [Position1]:vector [Velocity1]:vector [Distance1]:number
 @outputs [Active]:number [Smoke Flares Chaff]:number
+@persist [Aimpos Position Target_Speed]:vector [Gunner]:entity
 @persist [Alert_Level]:number [Threat_Data Radar_Data]:table [Counter_Target Counter_Speed]:vector
 @persist [ManualDeploy]:number
 @persist [ACTIVATIONS]:array [VERSION]:string
