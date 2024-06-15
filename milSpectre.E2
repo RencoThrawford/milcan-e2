@@ -6,7 +6,7 @@
 @persist [Aimpos Position Target_Speed]:vector [Gunner]:entity
 @persist [Alert_Level]:number [Threat_Data Radar_Data]:table [Counter_Target Counter_Speed]:vector
 @persist [ManualDeploy]:number
-@persist [MIN_VELOCITY MIN_CIWS WEIGHT_SPEED WEIGHT_DIST]:number [MIN_HEADING]:angle
+@persist [MIN_VELOCITY MIN_CIWS WEIGHT_SPEED WEIGHT_DIST]:number [MIN_HEADING MIN_SENSOR_LASER MIN_SENSOR_RADAR]:angle
 @persist [ACTIVATIONS]:array [VERSION]:string
 @trigger [MILCAN]
 @model models/props_lab/reciever01a.mdl
@@ -51,6 +51,10 @@ if(first())
     # Minimum distance to even attempt shooting down Missiles.
     MIN_CIWS = 1000 # Default: 1000
 
+    # Heading threshold to determine if a missile is radar/laser guided.
+    MIN_SENSOR_LASER = ang(5, 5, 0) # Default: ang(5, 5, 0)
+    MIN_SENSOR_RADAR = ang(35, 35, 0) # Default: ang(35, 35, 0)
+
     # Defines target prioritizations for CIWS.
     WEIGHT_SPEED = -2 # Default: -2
     WEIGHT_DIST = -4 # Default: -4
@@ -69,7 +73,7 @@ if(first())
 
 
     #// INIT \\#
-    Alert_Level = 0
+    Alert_Level=ManualDeploy = 0
     Threat_Data = table()
     Counter_Target=Counter_Speed = vec(0)
     Radar_Data = table()
@@ -168,6 +172,9 @@ elseif(clk("search"))
 
     Alert_Level = 0
     local ThreatWeights = array()
+    local Smoking = 0
+    local Flaring = 0
+    local Chaffing = 0
 
     foreach(I:number, Pos:vector = Position1)
     {
@@ -183,9 +190,15 @@ elseif(clk("search"))
                 Alert_Level++
 
                 if(Dist > MIN_CIWS) {ThreatWeights[I,number] = (VelL*WEIGHT_SPEED) + (Dist*WEIGHT_DIST)}
+
+                if(RadarDetected & inrange(heading(Position, RadarAng, Pos), -MIN_SENSOR_RADAR, MIN_SENSOR_RADAR)) {Chaffing++}
+                elseif(LaserDetected & inrange(heading(Position, LaserAng, Pos), -MIN_SENSOR_LASER, MIN_SENSOR_LASER)) {Smoking++}
+                else{Smoking++ Flaring++} # ¯\_(ツ)_/¯
             }
         }
     }
+
+    if(ManualDeploy) {Smoke=Flares=Chaff = ManualDeploy} else{Smoke = Smoking Flares = Flaring Chaff = Chaffing}
 
     soundVolume("warning", Alert_Level, 0.1)
 }
