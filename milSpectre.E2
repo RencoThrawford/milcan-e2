@@ -133,6 +133,7 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 if(Pressed)
                 {
                     Active = !Active
+                    soundToggle()
                 }
             break
         }
