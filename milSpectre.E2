@@ -1,7 +1,7 @@
 @name milSpectre
 @inputs [MILCAN]:table
 @inputs [RadarWarner LaserWarner]:wirelink 
-@inputs [Position1 Position2 Position3 Position4 Position5]:array [Velocity1 Velocity2 Velocity3 Velocity4 Velocity5]:array [Distance1 Distance2 Distance3 Distance4 Distance5]:array
+@inputs [Position1 Velocity1 Distance1]:array [Position2 Velocity2 Distance2]:array [Position3 Velocity3 Distance3]:array [Position4 Velocity4 Distance4]:array [Position5 Velocity5 Distance5]:array
 @outputs [Active]:number [Smoke Flares Chaff]:number
 @persist [Aimpos Position Target_Speed]:vector [Gunner]:entity
 @persist [Alert_Level]:number [Threat_Data Radar_Data]:table [Counter_Target Counter_Speed]:vector
@@ -153,7 +153,7 @@ elseif(clk("search"))
 
             if(inrange(Position:missileHeading(Pos, Vel), -MIN_HEADING, MIN_HEADING))
             {
-                
+
             }
         }
     }
