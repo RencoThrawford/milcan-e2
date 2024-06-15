@@ -1,6 +1,6 @@
 @name milSpectre
 @inputs [MILCAN]:table
-@inputs [RadarWarner LaserWarner]:wirelink 
+@inputs [RadarAng]:angle [RadarDetected]:number [LaserAng]:angle [LaserDetected]:number
 @inputs [Position1 Velocity1 Distance1]:array [Position2 Velocity2 Distance2]:array [Position3 Velocity3 Distance3]:array [Position4 Velocity4 Distance4]:array [Position5 Velocity5 Distance5]:array
 @outputs [Active]:number [Smoke Flares Chaff]:number
 @persist [Aimpos Position Target_Speed]:vector [Gunner]:entity
