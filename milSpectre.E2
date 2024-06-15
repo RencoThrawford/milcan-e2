@@ -191,8 +191,8 @@ elseif(clk("search"))
 
                 if(Dist > MIN_CIWS) {ThreatWeights[I,number] = (VelL*WEIGHT_SPEED) + (Dist*WEIGHT_DIST)}
 
-                if(RadarDetected & inrange(heading(Position, RadarAng, Pos), -MIN_SENSOR_RADAR, MIN_SENSOR_RADAR)) {Chaffing++}
-                elseif(LaserDetected & inrange(heading(Position, LaserAng, Pos), -MIN_SENSOR_LASER, MIN_SENSOR_LASER)) {Smoking++}
+                if(RadarDetected & inrange(heading(Position, RadarAng, Pos), -MIN_SENSOR_RADAR, MIN_SENSOR_RADAR) & !Chaffing) {Chaffing++}
+                elseif(LaserDetected & inrange(heading(Position, LaserAng, Pos), -MIN_SENSOR_LASER, MIN_SENSOR_LASER) & !Smoking) {Smoking++}
                 else{Smoking++ Flaring++} # ¯\_(ツ)_/¯
             }
         }
