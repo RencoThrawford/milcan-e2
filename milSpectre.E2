@@ -6,7 +6,7 @@
 @persist [Aimpos Position Target_Speed]:vector [Gunner]:entity
 @persist [Alert_Level]:number [Threat_Data Radar_Data]:table [Counter_Target Counter_Speed]:vector
 @persist [ManualDeploy]:number
-@persist [MIN_VELOCITY]:number [MIN_HEADING]:angle
+@persist [MIN_VELOCITY MIN_CIWS WEIGHT_SPEED WEIGHT_DIST]:number [MIN_HEADING]:angle
 @persist [ACTIVATIONS]:array [VERSION]:string
 @trigger [MILCAN]
 @model models/props_lab/reciever01a.mdl
@@ -47,6 +47,13 @@ if(first())
 
     # Heading threshold for even consider a Missile a threat.
     MIN_HEADING = ang(50, 15, 0) # Default: ang(50, 15, 0)
+
+    # Minimum distance to even attempt shooting down Missiles.
+    MIN_CIWS = 1000 # Default: 1000
+
+    # Defines target prioritizations for CIWS.
+    WEIGHT_SPEED = -2 # Default: -2
+    WEIGHT_DIST = -4 # Default: -4
 
 
     # You really shouldn't mess with these.
@@ -160,18 +167,22 @@ elseif(clk("search"))
     local Position = entity():pos()
 
     Alert_Level = 0
+    local ThreatWeights = array()
 
     foreach(I:number, Pos:vector = Position1)
     {
         local Vel = Velocity1[I,vector]
+        local VelL = Vel:length()
 
-        if(Vel:length() > MIN_VELOCITY)
+        if(VelL > MIN_VELOCITY)
         {
-            local Distance = Distance1[I,number]
+            local Dist = Distance1[I,number]
 
             if(inrange(Position:missileHeading(Pos, Vel), -MIN_HEADING, MIN_HEADING))
             {
                 Alert_Level++
+
+                if(Dist > MIN_CIWS) {ThreatWeights[I,number] = (VelL*WEIGHT_SPEED) + (Dist*WEIGHT_DIST)}
             }
         }
     }
