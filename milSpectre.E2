@@ -121,7 +121,7 @@ if(first())
 
 
     #// FINALIZE \\#
-    if(Active) {timer("radar", RADAR_FREQUENCY) timer("search", ALERT_FREQUENCY)}
+    if(Active) {timer("radar", RADAR_FREQUENCY) timer("search", ALERT_FREQUENCY) entity():soundPlay("warning", 0, "acf_extra/airfx/heatseeker_warning.wav") soundVolume("warning", 0)}
     VERSION = "v0"
     setName("milSpectre "+VERSION)
 }
@@ -153,10 +153,12 @@ elseif(clk("search"))
 
             if(inrange(Position:missileHeading(Pos, Vel), -MIN_HEADING, MIN_HEADING))
             {
-
+                Alert_Level++
             }
         }
     }
+
+    soundVolume("warning", Alert_Level, 0.1)
 }
 
 
@@ -177,8 +179,8 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                     Active = !Active
                     soundToggle()
 
-                    if(Active) {timer("radar", RADAR_FREQUENCY) timer("search", ALERT_FREQUENCY)}
-                    else {stopAllTimers()}
+                    if(Active) {timer("radar", RADAR_FREQUENCY) timer("search", ALERT_FREQUENCY) entity():soundPlay("warning", 0, "acf_extra/airfx/heatseeker_warning.wav") soundVolume("warning", 0)}
+                    else {stopAllTimers() soundStop("warning")}
                 }
             break
         }
