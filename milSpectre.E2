@@ -5,7 +5,7 @@
 @outputs [Active]:number [Smoke Flares Chaff]:number
 @persist [Alert_Level]:number [Threat_Data Radar_Data]:table [Counter_Target Counter_Speed]:vector
 @persist [ManualDeploy]:number
-@persist [VERSION]:string
+@persist [ACTIVATIONS]:array [VERSION]:string
 @trigger [MILCAN]
 @model models/props_lab/reciever01a.mdl
 #[
@@ -58,6 +58,8 @@ if(first())
     Threat_Data = table()
     Counter_Target=Counter_Speed = vec(0)
     Radar_Data = table()
+    ACTIVATIONS[0, string] = "off"
+    ACTIVATIONS[1, string] = "on"
 
 
 
