@@ -44,7 +44,7 @@ if(first())
 
     # You really shouldn't mess with these.
     RADAR_FREQUENCY = 50 # Default: 50 Updates the bus, and creates a table of all detected Missiles.
-    ALERT_FREQUNECY = 60 # Default: 60 Frequency for active threat sorting.
+    ALERT_FREQUENCY = 60 # Default: 60 Frequency for active threat sorting.
     IDLE_FREQUENCY = 100 # Default: 100 Frequency for no threats.
 
 
@@ -120,6 +120,21 @@ if(first())
 
 
 
+elseif(clk("radar"))
+{
+    timer("radar", RADAR_FREQUENCY)
+
+    milCANOut()
+}
+
+
+elseif(clk("search"))
+{
+    timer("search", Alert_Level ? ALERT_FREQUENCY : IDLE_FREQUENCY)
+}
+
+
+
 event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
 {
     if(Keyer == Gunner & !Gunner:isTyping() & Gunner:inVehicle())
@@ -135,6 +150,9 @@ event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
                 {
                     Active = !Active
                     soundToggle()
+
+                    if(Active) {timer("radar", RADAR_FREQUENCY) timer("search", ALERT_FREQUENCY)}
+                    else {stopAllTimers()}
                 }
             break
         }
