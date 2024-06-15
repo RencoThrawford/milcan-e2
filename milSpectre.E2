@@ -114,6 +114,7 @@ if(first())
 
 
     #// FINALIZE \\#
+    if(Active) {timer("radar", RADAR_FREQUENCY) timer("search", ALERT_FREQUENCY)}
     VERSION = "v0"
     setName("milSpectre "+VERSION)
 }
