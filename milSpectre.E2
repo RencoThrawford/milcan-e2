@@ -33,6 +33,14 @@ V0 (2024-06-15):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// SETTINGS \\#
+    # You really shouldn't mess with these.
+    RADAR_FREQUENCY = 50 # Default: 50 Updates the bus, and creates a table of all detected Missiles.
+    ALERT_FREQUNECY = 60 # Default: 60 Frequency for active threat sorting.
+    IDLE_FREQUENCY = 100 # Default: 100 Frequency for no threats.
+
+
+
     #// INIT \\#
     Alert_Level = 0
     Threat_Data = table()
