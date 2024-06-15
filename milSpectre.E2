@@ -87,6 +87,9 @@ if(first())
     ]#
     function angle vector:missileHeading(Pos:vector, Vel:vector) {return heading(Pos, Vel:normalized():toAngle(vec(0, 0, 1)), This)}
 
+    #[Plays a clicky sound when you toggle things.
+    ]#
+    function soundToggle() {entity():soundPlay("toggle", 0.6, "buttons/lightswitch2.wav")}
 
 
     #// FINALIZE \\#
