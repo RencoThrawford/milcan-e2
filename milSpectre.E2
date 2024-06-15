@@ -3,6 +3,7 @@
 @inputs [Position1]:vector [Velocity1]:vector [Distance1]:number
 @outputs [Active]:number [Smoke Flares Chaff]:number
 @persist [Alert_Level]:number [Threat_Data Radar_Data]:table [Counter_Target Counter_Speed]:vector
+@persist [ManualDeploy]:number
 @persist [VERSION]:string
 @trigger [MILCAN]
 @model models/props_lab/reciever01a.mdl
@@ -35,10 +36,19 @@ if(duped()|dupefinished()) {reset()}
 if(first())
 {
     #// SETTINGS \\#
+    # Do you want the radar(s) on by default?
+    Active = 1 # Default: 0
+
+
     # You really shouldn't mess with these.
     RADAR_FREQUENCY = 50 # Default: 50 Updates the bus, and creates a table of all detected Missiles.
     ALERT_FREQUNECY = 60 # Default: 60 Frequency for active threat sorting.
     IDLE_FREQUENCY = 100 # Default: 100 Frequency for no threats.
+
+
+
+    #// LIBRARIES \\#
+    #include "milKeysLib"
 
 
 
@@ -96,6 +106,28 @@ if(first())
     #// FINALIZE \\#
     VERSION = "v0"
     setName("milSpectre "+VERSION)
+}
+
+
+
+event keyPressed(Keyer:entity, Key:string, Pressed:number, _:string)
+{
+    if(Keyer == Gunner & !Gunner:isTyping() & Gunner:inVehicle())
+    {
+        switch(Key)
+        {
+            case MilKL_KEYS["COUNTERMEASURES",string],
+                ManualDeploy = Pressed
+            break
+
+            case MilKL_KEYS["RADAR-TOGGLE",string],
+                if(Pressed)
+                {
+                    Active = !Active
+                }
+            break
+        }
+    }
 }
 
 
