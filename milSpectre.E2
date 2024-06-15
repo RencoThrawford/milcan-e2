@@ -30,4 +30,14 @@ V0 (2024-06-15):
 if(duped()|dupefinished()) {reset()}
 if(first())
 {
+    #// FUNCTIONS \\#
+    #[Outputs a heading to a second position (This) given a positition and velocity.
+    Inputs:
+        This [VECTOR] - Position to caculate heading to.
+        Pos  [VECTOR] - Position of the Missile.
+        Vel  [VECTOR] - Velocity of the Missile.
+    Outputs:
+        [ANGLE] - Heading (Elevation, Bearing) of the Missile to This.
+    ]#
+    function angle vector:missileHeading(Pos:vector, Vel:vector) {return heading(Pos, Vel:normalized():toAngle(vec(0, 0, 1)), This)}
 }
