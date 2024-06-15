@@ -1,5 +1,6 @@
 @name milSpectre
 @inputs [MILCAN]:table
+@inputs [Position1]:vector [Velocity1]:vector [Distance1]:number
 @persist [VERSION]:string
 @trigger [MILCAN]
 @model models/props_lab/reciever01a.mdl
