@@ -129,7 +129,7 @@ if(first())
             timer("search", ALERT_FREQUENCY)
             entity():soundPlay("warning", 0, "acf_extra/airfx/heatseeker_warning.wav") soundVolume("warning", 0)
         }
-        elseif
+        else
         {
             stopAllTimers()
             soundStop("warning")
